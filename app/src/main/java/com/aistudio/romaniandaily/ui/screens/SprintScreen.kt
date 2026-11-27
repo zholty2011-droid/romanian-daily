@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -99,7 +100,7 @@ fun SprintScreen(
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -183,7 +184,7 @@ fun SprintScreen(
             ) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = if (timeLeft < 10) BadRedSoftLight else MaterialTheme.colorScheme.surfaceVariant
+                    color = if (timeLeft < 10) AppPalette.dangerContainer else MaterialTheme.colorScheme.surfaceVariant
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -192,7 +193,7 @@ fun SprintScreen(
                         Icon(
                             imageVector = Icons.Default.Timer,
                             contentDescription = "Таймер",
-                            tint = if (timeLeft < 10) BadRedLight else MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = if (timeLeft < 10) AppPalette.danger else MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -200,7 +201,7 @@ fun SprintScreen(
                             text = "${timeLeft}s",
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (timeLeft < 10) BadRedLight else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (timeLeft < 10) AppPalette.danger else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -226,7 +227,7 @@ fun SprintScreen(
                 shape = RoundedCornerShape(26.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(
                     modifier = Modifier.padding(28.dp),
@@ -295,8 +296,8 @@ fun SprintScreen(
                     .height(64.dp),
                 shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = BadRedSoftLight,
-                    contentColor = BadRedLight
+                    containerColor = AppPalette.dangerContainer,
+                    contentColor = AppPalette.danger
                 )
             ) {
                 Icon(imageVector = Icons.Default.Close, contentDescription = "Неверно", modifier = Modifier.size(26.dp))
@@ -321,8 +322,8 @@ fun SprintScreen(
                     .height(64.dp),
                 shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = GoodGreenSoftLight,
-                    contentColor = GoodGreenLight
+                    containerColor = AppPalette.successContainer,
+                    contentColor = AppPalette.success
                 )
             ) {
                 Icon(imageVector = Icons.Default.Check, contentDescription = "Верно", modifier = Modifier.size(26.dp))

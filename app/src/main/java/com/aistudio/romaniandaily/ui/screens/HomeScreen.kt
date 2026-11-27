@@ -1,28 +1,50 @@
 package com.aistudio.romaniandaily.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.ui.components.AppCard
+import com.aistudio.romaniandaily.ui.components.DailySteps
+import com.aistudio.romaniandaily.ui.components.IconBadge
+import com.aistudio.romaniandaily.ui.components.SectionLabel
 import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
@@ -36,264 +58,457 @@ fun HomeScreen(
     onSelectDay: (Int) -> Unit,
     onStartDay: () -> Unit,
     onNavigate: (String) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    streak: Int = 0,
+    wrongCount: Int = 0
 ) {
-    var showDays by remember { mutableStateOf(false) }
-    val currentDayLearned = dailyWords.count { w -> learnedCount > 0 } // handled by parent
-    val dayLearnedCount = remember(dailyWords, learnedCount) {
-        // approximate or pass directly
-        dailyWords.size.coerceAtMost(10)
-    }
-
     val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        // Hero Card
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("home_hero_card"),
-            shadowElevation = 2.dp
+        HeroCard(
+            currentDay = currentDay,
+            totalDays = allDays.size,
+            allWordsCount = allWordsCount,
+            learnedCount = learnedCount,
+            onStartDay = onStartDay
+        )
+
+        // Быстрые показатели
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Column(
-                modifier = Modifier.padding(24.dp)
-            ) {
-                Text(
-                    text = "ROMANIAN DAILY",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.5.sp,
-                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f)
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = "День $currentDay",
-                    style = MaterialTheme.typography.displayMedium,
-                    color = MaterialTheme.colorScheme.background
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = "7 этапов: Слова • Письмо • Грамматика • Аудирование • Конструктор • Диалог • Предложения",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.background.copy(alpha = 0.85f)
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Text(
-                        text = "В курсе: $allWordsCount слов",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f)
-                    )
-                    Text(
-                        text = "$learnedCount выучено",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.background.copy(alpha = 0.6f)
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-                val pct = if (allWordsCount > 0) learnedCount.toFloat() / allWordsCount.toFloat() else 0f
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(6.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.15f))
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(pct.coerceIn(0.02f, 1f))
-                            .clip(CircleShape)
-                            .background(Color(0xFFE8C9A2))
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(18.dp))
-                if (dueSrsCount > 0) {
-                    Text(
-                        text = "Сегодня к повторению: $dueSrsCount слов",
-                        fontSize = 13.sp,
-                        color = Color(0xFFE8C9A2),
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.padding(bottom = 10.dp)
-                    )
-                }
-
-                Button(
-                    onClick = onStartDay,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .testTag("start_day_button"),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.background,
-                        contentColor = MaterialTheme.colorScheme.onBackground
-                    ),
-                    shape = CircleShape
-                ) {
-                    Text(
-                        text = "Начать день",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
+            QuickStat(
+                value = "$dueSrsCount",
+                label = "к повторению",
+                accent = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.weight(1f),
+                onClick = { onNavigate("practice") }
+            )
+            QuickStat(
+                value = "$streak",
+                label = if (streak == 1) "день подряд" else "дней подряд",
+                accent = MaterialTheme.colorScheme.secondary,
+                modifier = Modifier.weight(1f),
+                onClick = { onNavigate("stats") }
+            )
+            QuickStat(
+                value = "$wrongCount",
+                label = "трудных слов",
+                accent = AppPalette.danger,
+                modifier = Modifier.weight(1f),
+                onClick = { onNavigate("practice") }
+            )
         }
 
-        // Days Grid Toggle
-        AnimatedVisibility(visible = showDays) {
-            Surface(
-                shape = RoundedCornerShape(20.dp),
-                color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 220.dp)
-                    .padding(vertical = 4.dp),
-                shadowElevation = 1.dp
-            ) {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(6),
-                    contentPadding = PaddingValues(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+        // Выбор дня
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionLabel("Курс · ${allDays.size} дней")
+            DayPicker(
+                days = allDays,
+                currentDay = currentDay,
+                onSelectDay = onSelectDay
+            )
+        }
+
+        // Слова дня
+        if (dailyWords.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    items(allDays) { day ->
-                        val isSelected = day == currentDay
-                        Surface(
-                            shape = RoundedCornerShape(10.dp),
-                            color = if (isSelected) MaterialTheme.colorScheme.onBackground
-                            else MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier
-                                .aspectRatio(1f)
-                                .clickable {
-                                    onSelectDay(day)
-                                    showDays = false
-                                }
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Text(
-                                    text = "$day",
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (isSelected) MaterialTheme.colorScheme.background
-                                    else MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                        }
+                    SectionLabel("Слова дня")
+                    Text(
+                        text = "Все слова",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable { onNavigate("dictionary") }
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(end = 4.dp)
+                ) {
+                    items(dailyWords, key = { it.id }) { w ->
+                        WordChip(word = w)
                     }
                 }
             }
         }
 
-        // Action Buttons list
-        Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            ActionTile(
-                title = "🇷🇴 Присяга и Гражданство (ANC)",
-                subtitle = "Текст присяги, произношение, вопросы комиссии",
-                onClick = { onNavigate("citizenship") },
-                testTag = "action_citizenship"
+        // Разделы
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SectionLabel("Разделы")
+            val tiles = listOf(
+                HomeTile("citizenship", "Гражданство", "Присяга и вопросы ANC", Icons.Rounded.AccountBalance, TileTone.Primary, "action_citizenship"),
+                HomeTile("dialogs", "Диалоги", "Кафе, врач, магазин", Icons.AutoMirrored.Rounded.Chat, TileTone.Tertiary, "action_dialogs"),
+                HomeTile("phrases", "Фразы", "100 фраз на каждый день", Icons.Rounded.FormatQuote, TileTone.Secondary, "action_phrases"),
+                HomeTile("dictionary", "Словарь", "$allWordsCount слов с озвучкой", Icons.AutoMirrored.Rounded.MenuBook, TileTone.Success, "action_dictionary"),
+                HomeTile("import", "Свои слова", "Импорт своих списков", Icons.Rounded.UploadFile, TileTone.Neutral, "action_custom_words"),
+                HomeTile("settings", "Настройки", "Озвучка, тема, сброс", Icons.Rounded.Settings, TileTone.Neutral, "action_settings")
             )
-            ActionTile(
-                title = "💬 Живые диалоги",
-                subtitle = "В кафе, аэропорту, у врача, в магазине",
-                onClick = { onNavigate("dialogs") },
-                testTag = "action_dialogs"
-            )
-            ActionTile(
-                title = if (showDays) "Скрыть список дней" else "Выбрать день ($currentDay)",
-                onClick = { showDays = !showDays },
-                testTag = "action_toggle_days"
-            )
-            ActionTile(
-                title = "Проверка",
-                subtitle = "Тесты, карточки, письмо, грамматика",
-                onClick = { onNavigate("practice") },
-                testTag = "action_practice"
-            )
-            ActionTile(
-                title = "Все фразы",
-                subtitle = "100 фраз для дома и улицы",
-                onClick = { onNavigate("phrases") },
-                testTag = "action_phrases"
-            )
-            ActionTile(
-                title = "Словарь",
-                subtitle = "Все слова с озвучкой и поиском",
-                onClick = { onNavigate("dictionary") },
-                testTag = "action_dictionary"
-            )
-            ActionTile(
-                title = "Свои слова",
-                subtitle = "Добавь свои списки слов",
-                onClick = { onNavigate("import") },
-                testTag = "action_custom_words"
-            )
-            ActionTile(
-                title = "Статистика",
-                subtitle = "Интервалы повторений и календарь 8 недель",
-                onClick = { onNavigate("stats") },
-                testTag = "action_stats"
-            )
-            ActionTile(
-                title = "Настройки",
-                subtitle = "Скорость озвучки, озвучка и тема",
-                onClick = { onNavigate("settings") },
-                testTag = "action_settings"
-            )
+            tiles.chunked(2).forEach { row ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    row.forEach { tile ->
+                        FeatureTile(
+                            tile = tile,
+                            onClick = { onNavigate(tile.route) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (row.size == 1) Spacer(modifier = Modifier.weight(1f))
+                }
+            }
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(12.dp))
+    }
+}
+
+// ---------------------------------------------------------------------------
+
+@Composable
+private fun HeroCard(
+    currentDay: Int,
+    totalDays: Int,
+    allWordsCount: Int,
+    learnedCount: Int,
+    onStartDay: () -> Unit
+) {
+    val pct = if (allWordsCount > 0) learnedCount.toFloat() / allWordsCount else 0f
+    val onHero = AppPalette.onHero
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(28.dp))
+            .background(
+                Brush.linearGradient(listOf(AppPalette.heroStart, AppPalette.heroEnd))
+            )
+            .testTag("home_hero_card")
+    ) {
+        // Декоративные круги
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = 60.dp, y = (-70).dp)
+                .size(200.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.07f))
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .offset(x = (-40).dp, y = 50.dp)
+                .size(130.dp)
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.05f))
+        )
+
+        Column(modifier = Modifier.padding(22.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "УРОК НА СЕГОДНЯ",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = FlagYellow
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "День $currentDay",
+                        style = MaterialTheme.typography.displayLarge,
+                        color = onHero
+                    )
+                    Text(
+                        text = "из $totalDays · 10 слов · ${DailySteps.size} этапов",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = onHero.copy(alpha = 0.75f)
+                    )
+                }
+                ProgressRing(progress = pct, label = "${(pct * 100).toInt()}%", sub = "курса")
+            }
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            // Этапы урока
+            Text(
+                text = DailySteps.joinToString("  ›  "),
+                style = MaterialTheme.typography.bodySmall,
+                color = onHero.copy(alpha = 0.72f),
+                lineHeight = 18.sp
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            Button(
+                onClick = onStartDay,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+                    .testTag("start_day_button"),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color.White,
+                    contentColor = PrimaryDeepLight
+                ),
+                shape = RoundedCornerShape(18.dp),
+                elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PlayArrow,
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Начать урок",
+                    fontSize = 16.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun ActionTile(
-    title: String,
-    subtitle: String? = null,
-    onClick: () -> Unit,
-    testTag: String
+private fun ProgressRing(progress: Float, label: String, sub: String) {
+    val animated by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = tween(700),
+        label = "ring"
+    )
+    Box(modifier = Modifier.size(84.dp), contentAlignment = Alignment.Center) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val stroke = 8.dp.toPx()
+            drawArc(
+                color = Color.White.copy(alpha = 0.18f),
+                startAngle = -90f,
+                sweepAngle = 360f,
+                useCenter = false,
+                style = Stroke(width = stroke)
+            )
+            drawArc(
+                color = FlagYellow,
+                startAngle = -90f,
+                sweepAngle = 360f * animated.coerceAtLeast(0.01f),
+                useCenter = false,
+                style = Stroke(width = stroke, cap = StrokeCap.Round)
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = label,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = Color.White
+            )
+            Text(
+                text = sub,
+                fontSize = 10.sp,
+                color = Color.White.copy(alpha = 0.7f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickStat(
+    value: String,
+    label: String,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
 ) {
-    Surface(
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.surface,
+    AppCard(modifier = modifier, shape = RoundedCornerShape(18.dp), onClick = onClick) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Text(
+                text = value,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.ExtraBold,
+                color = accent
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun DayPicker(
+    days: List<Int>,
+    currentDay: Int,
+    onSelectDay: (Int) -> Unit
+) {
+    val startIndex = (days.indexOf(currentDay) - 2).coerceAtLeast(0)
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = startIndex)
+
+    LazyRow(
+        state = listState,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .testTag(testTag),
-        shadowElevation = 1.dp
+            .testTag("action_toggle_days")
     ) {
+        items(days) { day ->
+            val selected = day == currentDay
+            val passed = day < currentDay
+            val shape = RoundedCornerShape(16.dp)
+            Column(
+                modifier = Modifier
+                    .width(52.dp)
+                    .clip(shape)
+                    .background(
+                        when {
+                            selected -> MaterialTheme.colorScheme.primary
+                            else -> MaterialTheme.colorScheme.surface
+                        }
+                    )
+                    .border(
+                        width = 1.dp,
+                        color = if (selected) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.outline,
+                        shape = shape
+                    )
+                    .clickable { onSelectDay(day) }
+                    .padding(vertical = 10.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "день",
+                    fontSize = 10.sp,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.75f)
+                    else MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    text = "$day",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary
+                    else MaterialTheme.colorScheme.onSurface
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                if (passed) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = "Пройден",
+                        tint = AppPalette.success,
+                        modifier = Modifier.size(12.dp)
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .size(6.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (selected) FlagYellow
+                                else MaterialTheme.colorScheme.outline
+                            )
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordChip(word: Word) {
+    AppCard(shape = RoundedCornerShape(16.dp)) {
         Column(
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp)
+            modifier = Modifier
+                .widthIn(min = 96.dp, max = 180.dp)
+                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
             Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
+                text = word.word,
+                style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Serif),
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            if (!subtitle.isNullOrEmpty()) {
+            Text(
+                text = word.translation,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+
+private enum class TileTone { Primary, Secondary, Tertiary, Success, Neutral }
+
+private data class HomeTile(
+    val route: String,
+    val title: String,
+    val subtitle: String,
+    val icon: ImageVector,
+    val tone: TileTone,
+    val testTag: String
+)
+
+@Composable
+private fun FeatureTile(
+    tile: HomeTile,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scheme = MaterialTheme.colorScheme
+    val (tint, bg) = when (tile.tone) {
+        TileTone.Primary -> scheme.primary to scheme.primaryContainer
+        TileTone.Secondary -> scheme.secondary to scheme.secondaryContainer
+        TileTone.Tertiary -> scheme.tertiary to scheme.tertiaryContainer
+        TileTone.Success -> AppPalette.success to AppPalette.successContainer
+        TileTone.Neutral -> scheme.onSurfaceVariant to scheme.surfaceVariant
+    }
+    AppCard(
+        modifier = modifier.testTag(tile.testTag),
+        shape = RoundedCornerShape(20.dp),
+        onClick = onClick
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 120.dp)
+                .padding(14.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            IconBadge(icon = tile.icon, tint = tint, background = bg, size = 40.dp)
+            Spacer(modifier = Modifier.height(14.dp))
+            Column {
                 Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 12.sp
+                    text = tile.title,
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = scheme.onSurface
+                )
+                Text(
+                    text = tile.subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
         }

@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -190,7 +191,7 @@ fun SentenceBuilderScreen(
                 shape = RoundedCornerShape(22.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
@@ -218,7 +219,7 @@ fun SentenceBuilderScreen(
                                     text = puzzle.sentenceRo,
                                     fontSize = 15.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = if (isCorrect) GoodGreenLight else BadRedLight
+                                    color = if (isCorrect) AppPalette.success else AppPalette.danger
                                 )
                                 if (puzzle.transcription.isNotEmpty()) {
                                     Text(
@@ -381,7 +382,7 @@ fun SentenceBuilderScreen(
                     Surface(
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surface,
-                        shadowElevation = 1.dp,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
                         modifier = Modifier
                             .clickable(enabled = !isChecked) {
                                 availableTokens = availableTokens.filter { it.first != tokenPair.first }
@@ -438,7 +439,7 @@ fun SentenceBuilderScreen(
                         .height(52.dp),
                     shape = CircleShape,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isCorrect) GoodGreenLight else MaterialTheme.colorScheme.primary,
+                        containerColor = if (isCorrect) AppPalette.success else MaterialTheme.colorScheme.primary,
                         contentColor = Color.White
                     )
                 ) {

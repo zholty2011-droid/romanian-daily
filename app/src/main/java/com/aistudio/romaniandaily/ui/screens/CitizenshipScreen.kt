@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -159,7 +160,7 @@ private fun OathSection(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(modifier = Modifier.padding(18.dp)) {
                     Row(
@@ -216,7 +217,7 @@ private fun OathSection(
                 shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 1.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(
@@ -372,7 +373,7 @@ private fun InterviewSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSelectTopic(topic.id) },
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Row(
                         modifier = Modifier
@@ -427,7 +428,7 @@ private fun QuestionAnswerCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { isExpanded = !isExpanded },
-        shadowElevation = 1.dp
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             // Question Row
@@ -496,7 +497,7 @@ private fun QuestionAnswerCard(
                         text = "ВАШ ОТВЕТ",
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
-                        color = GoodGreenLight,
+                        color = AppPalette.success,
                         letterSpacing = 1.sp
                     )
                     Spacer(modifier = Modifier.height(4.dp))
@@ -525,12 +526,12 @@ private fun QuestionAnswerCard(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(GoodGreenSoftLight)
+                        .background(AppPalette.successContainer)
                 ) {
                     Icon(
                         imageVector = Icons.Default.VolumeUp,
                         contentDescription = "Озвучить ответ",
-                        tint = GoodGreenLight,
+                        tint = AppPalette.success,
                         modifier = Modifier.size(18.dp)
                     )
                 }

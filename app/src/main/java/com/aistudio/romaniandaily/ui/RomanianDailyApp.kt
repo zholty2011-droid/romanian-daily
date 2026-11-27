@@ -1,15 +1,27 @@
 package com.aistudio.romaniandaily.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.*
@@ -17,6 +29,8 @@ import com.aistudio.romaniandaily.data.repository.CitizenshipData
 import com.aistudio.romaniandaily.data.repository.RomanianRepository
 import com.aistudio.romaniandaily.ui.components.AppBottomNavigation
 import com.aistudio.romaniandaily.ui.components.AppHeader
+import com.aistudio.romaniandaily.ui.components.DailyStepper
+import com.aistudio.romaniandaily.ui.components.IconBadge
 import com.aistudio.romaniandaily.ui.screens.*
 import com.aistudio.romaniandaily.ui.theme.RomanianDailyTheme
 import com.aistudio.romaniandaily.util.TtsManager
@@ -30,7 +44,8 @@ fun RomanianDailyApp(
 ) {
     val coroutineScope = rememberCoroutineScope()
 
-    var isDarkTheme by remember { mutableStateOf(false) }
+    val systemDark = isSystemInDarkTheme()
+    var isDarkTheme by rememberSaveable { mutableStateOf(systemDark) }
     var currentScreen by remember { mutableStateOf("home") }
 
     // Repository states
@@ -125,14 +140,26 @@ fun RomanianDailyApp(
             modifier = modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                // Persistent Top Header
-                AppHeader(
-                    streak = streak,
-                    isDarkTheme = isDarkTheme,
-                    onToggleTheme = { isDarkTheme = !isDarkTheme },
-                    onTitleClick = { currentScreen = "home" }
-                )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .safeDrawingPadding()
+            ) {
+                // Шапка: на ежедневном уроке — индикатор этапов, иначе — бренд и серия
+                if (currentScreen == "daily_flow") {
+                    DailyStepper(
+                        day = currentDay,
+                        step = dailyStep,
+                        onClose = { currentScreen = "home" }
+                    )
+                } else {
+                    AppHeader(
+                        streak = streak,
+                        isDarkTheme = isDarkTheme,
+                        onToggleTheme = { isDarkTheme = !isDarkTheme },
+                        onTitleClick = { currentScreen = "home" }
+                    )
+                }
 
                 // Screen body
                 Box(
@@ -140,7 +167,20 @@ fun RomanianDailyApp(
                         .weight(1f)
                         .fillMaxWidth()
                 ) {
-                    when (currentScreen) {
+                    val navKey = if (currentScreen == "daily_flow") "daily_flow:$dailyStep" else currentScreen
+                    AnimatedContent(
+                        targetState = navKey,
+                        transitionSpec = {
+                            (fadeIn(tween(220, delayMillis = 60)) +
+                                slideInVertically(tween(260)) { it / 24 }) togetherWith
+                                fadeOut(tween(120))
+                        },
+                        label = "screen",
+                        modifier = Modifier.fillMaxSize()
+                    ) { key ->
+                    val screen = key.substringBefore(':')
+                    val step = key.substringAfter(':', "1").toIntOrNull() ?: 1
+                    when (screen) {
                         "home" -> {
                             HomeScreen(
                                 currentDay = currentDay,
@@ -153,12 +193,14 @@ fun RomanianDailyApp(
                                     coroutineScope.launch { repository.setDay(day) }
                                 },
                                 onStartDay = { startDailyFlow() },
-                                onNavigate = { screen -> currentScreen = screen }
+                                onNavigate = { route -> currentScreen = route },
+                                streak = streak,
+                                wrongCount = wrongIds.size
                             )
                         }
 
                         "daily_flow" -> {
-                            when (dailyStep) {
+                            when (step) {
                                 1 -> {
                                     LessonScreen(
                                         words = dailyWords,
@@ -582,35 +624,48 @@ fun RomanianDailyApp(
                             )
                         }
                     }
+                    }
                 }
 
-                // Persistent Bottom Nav Bar (shown on primary tabs)
-                val isTabScreen = currentScreen in listOf("home", "practice", "dictionary")
+                // Нижняя навигация на основных вкладках
+                val isTabScreen = currentScreen in listOf("home", "practice", "dictionary", "stats")
                 if (isTabScreen) {
                     AppBottomNavigation(
                         currentRoute = currentScreen,
-                        onNavigate = { route -> currentScreen = route },
-                        onStartDaily = { startDailyFlow() }
+                        onNavigate = { route -> currentScreen = route }
                     )
                 }
             }
 
-            // Day Finished Celebration Dialog
+            // Поздравление по завершении дня
             if (showDayFinishedDialog) {
                 AlertDialog(
                     onDismissRequest = {
                         showDayFinishedDialog = false
                         currentScreen = "home"
                     },
+                    icon = {
+                        IconBadge(
+                            icon = Icons.Rounded.EmojiEvents,
+                            tint = MaterialTheme.colorScheme.secondary,
+                            background = MaterialTheme.colorScheme.secondaryContainer,
+                            size = 64.dp
+                        )
+                    },
                     title = {
-                        Text("День успешно завершён!", style = MaterialTheme.typography.headlineMedium)
+                        Text(
+                            "День завершён!",
+                            style = MaterialTheme.typography.headlineMedium,
+                            textAlign = TextAlign.Center
+                        )
                     },
                     text = {
-                        Column {
-                            Text("Отличная работа! Ударный режим: $streak дней 🔥.")
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text("Вы продвинулись к следующему дню курса.")
-                        }
+                        Text(
+                            "Отличная работа! Серия: $streak 🔥\nСледующий день курса уже открыт.",
+                            style = MaterialTheme.typography.bodyLarge,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
                     },
                     confirmButton = {
                         Button(
@@ -618,11 +673,14 @@ fun RomanianDailyApp(
                                 showDayFinishedDialog = false
                                 currentScreen = "home"
                             },
-                            shape = RoundedCornerShape(12.dp)
+                            shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Продолжить", fontWeight = FontWeight.Bold)
                         }
-                    }
+                    },
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    shape = RoundedCornerShape(28.dp)
                 )
             }
         }
@@ -685,7 +743,7 @@ fun PhrasesStudyScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(
                 modifier = Modifier

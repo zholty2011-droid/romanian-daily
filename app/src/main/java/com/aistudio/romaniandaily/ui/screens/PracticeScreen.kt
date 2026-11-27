@@ -1,19 +1,43 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.ShortText
+import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Quiz
+import androidx.compose.material.icons.rounded.Replay
+import androidx.compose.material.icons.rounded.Spellcheck
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.ui.components.AppCard
+import com.aistudio.romaniandaily.ui.components.ListDivider
+import com.aistudio.romaniandaily.ui.components.ListRow
+import com.aistudio.romaniandaily.ui.components.SectionLabel
 import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
@@ -42,300 +66,324 @@ fun PracticeScreen(
     var selectedCount by remember { mutableIntStateOf(12) }
     var choicesCount by remember { mutableIntStateOf(4) }
 
+    val scheme = MaterialTheme.colorScheme
     val scrollState = rememberScrollState()
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(scrollState)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .padding(horizontal = 20.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
-            text = "Проверка",
+            text = "Практика",
             style = MaterialTheme.typography.displayMedium,
-            color = MaterialTheme.colorScheme.onBackground
+            color = scheme.onBackground
+        )
+        Text(
+            text = "Выберите формат — прогресс по словам сохраняется во всех режимах.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = scheme.onSurfaceVariant
         )
 
-        // Configuration Card: Direction & Options
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 1.dp
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = "НАПРАВЛЕНИЕ",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    letterSpacing = 1.sp
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    SelectPill(
-                        text = "Румынский → Русский",
-                        selected = isRoToRu,
-                        onClick = { isRoToRu = true },
-                        modifier = Modifier.weight(1f)
-                    )
-                    SelectPill(
-                        text = "Русский → Румынский",
-                        selected = !isRoToRu,
-                        onClick = { isRoToRu = false },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-
-                Divider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Вопросов: $selectedCount",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(8, 12, 20).forEach { cnt ->
-                            SelectMiniPill(
-                                text = "$cnt",
-                                selected = selectedCount == cnt,
-                                onClick = { selectedCount = cnt }
-                            )
-                        }
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Вариантов: $choicesCount",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        listOf(4, 6).forEach { opt ->
-                            SelectMiniPill(
-                                text = "$opt",
-                                selected = choicesCount == opt,
-                                onClick = { choicesCount = opt }
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Action Options List
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // New High-Priority modes: Citizenship & Dialogs
-            PracticeOptionTile(
-                title = "🇷🇴 Присяга и Гражданство (ANC)",
-                subtitle = "Текст присяги, транскрипция, вопросы комиссии",
-                onClick = onStartCitizenship,
-                isHighlight = true,
-                testTag = "btn_citizenship"
-            )
-            PracticeOptionTile(
-                title = "💬 Живые диалоги по ролям",
-                subtitle = "В кафе, аэропорту, у врача, в магазине",
-                onClick = onStartDialogs,
-                testTag = "btn_dialogs"
-            )
-            PracticeOptionTile(
-                title = "🎧 Аудирование (Слушай и выбирай)",
-                subtitle = "Определение румынских слов на слух",
-                onClick = onStartListening,
-                testTag = "btn_listening"
-            )
-            PracticeOptionTile(
-                title = "🧩 Конструктор предложений",
-                subtitle = "Сборка румынских фраз из блоков-слов",
-                onClick = onStartSentenceBuilder,
-                testTag = "btn_sentence_builder"
-            )
-            PracticeOptionTile(
-                title = "⚡ Блиц-спринт (60 сек)",
-                subtitle = "Быстрая игра: Верно или Неверно",
-                onClick = onStartSprint,
-                testTag = "btn_sprint"
-            )
-
-            PracticeOptionTile(
-                title = "Тест дня — $choicesCount варианта",
-                subtitle = "День $currentDay, $selectedCount вопросов",
-                onClick = { onStartTestDay(isRoToRu, selectedCount, choicesCount) },
-                testTag = "btn_test_day"
-            )
-            PracticeOptionTile(
-                title = "Тест по открытым дням",
-                subtitle = "Случайные слова по всем пройденным дням",
-                onClick = { onStartTestAllDays(isRoToRu, selectedCount, choicesCount) },
-                testTag = "btn_test_all"
-            )
-            PracticeOptionTile(
-                title = "Примеры дня",
-                subtitle = "Предложения с контекстом и озвучкой",
-                onClick = { onStartExamplesDay(false) },
-                testTag = "btn_examples_day"
-            )
-            if (unknownExamplesCount > 0) {
-                PracticeOptionTile(
-                    title = "Примеры, которые не помню ($unknownExamplesCount)",
-                    subtitle = "Повторить отмеченные предложения",
-                    onClick = { onStartExamplesDay(true) },
-                    testTag = "btn_examples_unknown"
-                )
-            }
-            PracticeOptionTile(
-                title = "Карточки дня",
-                subtitle = "Флешкарты: слово → перевод",
-                onClick = onStartCardsDay,
-                testTag = "btn_cards_day"
-            )
-            PracticeOptionTile(
-                title = "Написание — введи слово по-румынски",
-                subtitle = "Тренировка с буквами и диакритикой",
-                onClick = { onStartWrite(false) },
-                testTag = "btn_write_ro"
-            )
-            PracticeOptionTile(
-                title = "Написать перевод",
-                subtitle = "Румынское слово → введи русский перевод",
-                onClick = { onStartWrite(true) },
-                testTag = "btn_write_ru"
-            )
-            PracticeOptionTile(
-                title = "Тест по грамматике",
-                subtitle = "Вопросы с объяснением правил",
-                onClick = onStartGrammarQuiz,
-                testTag = "btn_grammar_quiz"
-            )
-            PracticeOptionTile(
-                title = "Грамматика по дням",
-                subtitle = "Справочник правил",
-                onClick = onStartGrammarOverview,
-                testTag = "btn_grammar_rules"
-            )
-            PracticeOptionTile(
-                title = "100 фраз на каждый день",
-                subtitle = "Разговорные фразы для жизни",
-                onClick = onStartPhrases,
-                testTag = "btn_phrases"
-            )
-            if (wrongCount > 0) {
-                PracticeOptionTile(
-                    title = "Разобрать ошибки ($wrongCount)",
-                    subtitle = "Только слова, где были неверные ответы",
+        // Ошибки — заметный баннер сверху
+        if (wrongCount > 0) {
+            AppCard(color = AppPalette.dangerContainer) {
+                ListRow(
+                    icon = Icons.Rounded.Replay,
+                    title = "Разобрать ошибки",
+                    subtitle = "$wrongCount слов с неверными ответами",
+                    tint = Color.White,
+                    iconBackground = AppPalette.danger,
+                    titleColor = AppPalette.danger,
                     onClick = onRetryWrong,
-                    isHighlight = true,
                     testTag = "btn_retry_wrong"
                 )
             }
-            PracticeOptionTile(
-                title = "Экзамен — 20 слов без подсказок",
-                subtitle = "Строгая проверка знаний",
+        }
+
+        // Настройки теста
+        SectionLabel("Настройки теста")
+        AppCard {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Segmented(
+                    options = listOf("RO → RU", "RU → RO"),
+                    selectedIndex = if (isRoToRu) 0 else 1,
+                    onSelect = { isRoToRu = it == 0 }
+                )
+                OptionRow(
+                    label = "Вопросов",
+                    options = listOf(8, 12, 20),
+                    selected = selectedCount,
+                    onSelect = { selectedCount = it }
+                )
+                OptionRow(
+                    label = "Вариантов ответа",
+                    options = listOf(4, 6),
+                    selected = choicesCount,
+                    onSelect = { choicesCount = it }
+                )
+            }
+        }
+
+        // Тесты
+        SectionLabel("Тесты")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.Quiz,
+                title = "Тест дня",
+                subtitle = "День $currentDay · $selectedCount вопросов · $choicesCount варианта",
+                onClick = { onStartTestDay(isRoToRu, selectedCount, choicesCount) },
+                testTag = "btn_test_day"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Translate,
+                title = "Тест по открытым дням",
+                subtitle = "Случайные слова из всех пройденных дней",
+                onClick = { onStartTestAllDays(isRoToRu, selectedCount, choicesCount) },
+                testTag = "btn_test_all"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.EmojiEvents,
+                title = "Экзамен",
+                subtitle = "20 слов без подсказок",
+                tint = scheme.secondary,
+                iconBackground = scheme.secondaryContainer,
                 onClick = onStartExam,
                 testTag = "btn_exam"
             )
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        // Слова
+        SectionLabel("Слова и письмо")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.Style,
+                title = "Карточки дня",
+                subtitle = "Слово → перевод, «знаю / не знаю»",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = onStartCardsDay,
+                testTag = "btn_cards_day"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Spellcheck,
+                title = "Написание по-румынски",
+                subtitle = "Буквы и диакритика: ă â î ș ț",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = { onStartWrite(false) },
+                testTag = "btn_write_ro"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Edit,
+                title = "Написать перевод",
+                subtitle = "Румынское слово → русский перевод",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = { onStartWrite(true) },
+                testTag = "btn_write_ru"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.AutoMirrored.Rounded.ShortText,
+                title = "Примеры дня",
+                subtitle = "Предложения с контекстом и озвучкой",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = { onStartExamplesDay(false) },
+                testTag = "btn_examples_day"
+            )
+            if (unknownExamplesCount > 0) {
+                ListDivider()
+                ListRow(
+                    icon = Icons.AutoMirrored.Rounded.HelpOutline,
+                    title = "Примеры, которые не помню",
+                    subtitle = "Повторить отмеченные предложения",
+                    tint = AppPalette.success,
+                    iconBackground = AppPalette.successContainer,
+                    badge = "$unknownExamplesCount",
+                    onClick = { onStartExamplesDay(true) },
+                    testTag = "btn_examples_unknown"
+                )
+            }
+        }
+
+        // Слух и речь
+        SectionLabel("Слух и речь")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.Headphones,
+                title = "Аудирование",
+                subtitle = "Слушай и выбирай слово",
+                tint = scheme.tertiary,
+                iconBackground = scheme.tertiaryContainer,
+                onClick = onStartListening,
+                testTag = "btn_listening"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Extension,
+                title = "Конструктор предложений",
+                subtitle = "Собери фразу из блоков",
+                tint = scheme.tertiary,
+                iconBackground = scheme.tertiaryContainer,
+                onClick = onStartSentenceBuilder,
+                testTag = "btn_sentence_builder"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.AutoMirrored.Rounded.Chat,
+                title = "Живые диалоги",
+                subtitle = "Кафе, аэропорт, врач, магазин",
+                tint = scheme.tertiary,
+                iconBackground = scheme.tertiaryContainer,
+                onClick = onStartDialogs,
+                testTag = "btn_dialogs"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Bolt,
+                title = "Блиц-спринт",
+                subtitle = "60 секунд: верно или неверно",
+                tint = scheme.secondary,
+                iconBackground = scheme.secondaryContainer,
+                onClick = onStartSprint,
+                testTag = "btn_sprint"
+            )
+        }
+
+        // Грамматика
+        SectionLabel("Грамматика")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.Psychology,
+                title = "Тест по грамматике",
+                subtitle = "Вопросы с объяснением правил",
+                onClick = onStartGrammarQuiz,
+                testTag = "btn_grammar_quiz"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.AutoMirrored.Rounded.MenuBook,
+                title = "Грамматика по дням",
+                subtitle = "Справочник правил",
+                onClick = onStartGrammarOverview,
+                testTag = "btn_grammar_rules"
+            )
+        }
+
+        // Жизнь в Румынии
+        SectionLabel("Жизнь в Румынии")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.AccountBalance,
+                title = "Присяга и гражданство (ANC)",
+                subtitle = "Текст присяги, транскрипция, вопросы комиссии",
+                onClick = onStartCitizenship,
+                testTag = "btn_citizenship"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.FormatQuote,
+                title = "100 фраз на каждый день",
+                subtitle = "Разговорные фразы для дома и улицы",
+                tint = scheme.secondary,
+                iconBackground = scheme.secondaryContainer,
+                onClick = onStartPhrases,
+                testTag = "btn_phrases"
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
 @Composable
-private fun SelectPill(
-    text: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+private fun Segmented(
+    options: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit
 ) {
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = if (selected) MaterialTheme.colorScheme.primaryContainer
-        else MaterialTheme.colorScheme.surfaceVariant,
-        modifier = modifier.clickable(onClick = onClick)
-    ) {
-        Text(
-            text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (selected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(vertical = 10.dp, horizontal = 12.dp)
-        )
-    }
-}
-
-@Composable
-private fun SelectMiniPill(
-    text: String,
-    selected: Boolean,
-    onClick: () -> Unit
-) {
-    Surface(
-        shape = CircleShape,
-        color = if (selected) MaterialTheme.colorScheme.onBackground
-        else MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier.clickable(onClick = onClick)
-    ) {
-        Text(
-            text = text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (selected) MaterialTheme.colorScheme.background
-            else MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-        )
-    }
-}
-
-@Composable
-private fun PracticeOptionTile(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-    isHighlight: Boolean = false,
-    testTag: String
-) {
-    Surface(
-        shape = RoundedCornerShape(18.dp),
-        color = if (isHighlight) BadRedSoftLight else MaterialTheme.colorScheme.surface,
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .testTag(testTag),
-        shadowElevation = 1.dp
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = if (isHighlight) BadRedLight else MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                fontSize = 12.sp,
-                color = if (isHighlight) BadRedLight.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant
-            )
+        options.forEachIndexed { i, text ->
+            val selected = i == selectedIndex
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(11.dp))
+                    .background(if (selected) MaterialTheme.colorScheme.surface else Color.Transparent)
+                    .clickable { onSelect(i) }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = text,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun OptionRow(
+    label: String,
+    options: List<Int>,
+    selected: Int,
+    onSelect: (Int) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            options.forEach { opt ->
+                val isSel = opt == selected
+                Box(
+                    modifier = Modifier
+                        .size(width = 44.dp, height = 34.dp)
+                        .clip(CircleShape)
+                        .background(
+                            if (isSel) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.surfaceVariant
+                        )
+                        .clickable { onSelect(opt) },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "$opt",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isSel) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
         }
     }
 }

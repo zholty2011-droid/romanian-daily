@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -178,7 +179,7 @@ fun QuizScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 6.dp),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(
                 modifier = Modifier
@@ -221,8 +222,8 @@ fun QuizScreen(
 
                 val (bgColor, textColor) = when {
                     selectedId == null -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                    isRight -> GoodGreenSoftLight to GoodGreenLight
-                    isPicked -> BadRedSoftLight to BadRedLight
+                    isRight -> AppPalette.successContainer to AppPalette.success
+                    isPicked -> AppPalette.dangerContainer to AppPalette.danger
                     else -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                 }
 
@@ -236,7 +237,7 @@ fun QuizScreen(
                             val correct = opt.id == word.id
                             onAnswer(currentIndex, opt.id, correct)
                         },
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Text(
                         text = label,

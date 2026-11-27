@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -132,7 +133,7 @@ fun DictionaryScreen(
                     shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.fillMaxWidth(),
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Row(
                         modifier = Modifier
@@ -148,7 +149,7 @@ fun DictionaryScreen(
                                 Icon(
                                     Icons.Default.CheckCircle,
                                     contentDescription = "Выучено",
-                                    tint = GoodGreenLight
+                                    tint = AppPalette.success
                                 )
                             } else {
                                 Icon(

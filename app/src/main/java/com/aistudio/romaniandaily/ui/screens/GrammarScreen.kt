@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -67,7 +68,7 @@ fun GrammarRulesOverviewScreen(
                     shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.fillMaxWidth(),
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
@@ -188,7 +189,7 @@ fun GrammarQuizScreen(
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
@@ -206,8 +207,8 @@ fun GrammarQuizScreen(
                 val isCorrect = idx == q.a
                 val (bgColor, textColor) = when {
                     selectedOpt == null -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                    isCorrect -> GoodGreenSoftLight to GoodGreenLight
-                    isPicked -> BadRedSoftLight to BadRedLight
+                    isCorrect -> AppPalette.successContainer to AppPalette.success
+                    isPicked -> AppPalette.dangerContainer to AppPalette.danger
                     else -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                 }
 
@@ -220,7 +221,7 @@ fun GrammarQuizScreen(
                             selectedOpt = idx
                             if (idx == q.a) correctAnswers++
                         },
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Text(
                         text = opt,
@@ -339,7 +340,7 @@ fun DailyGrammarStepScreen(
                     .fillMaxWidth()
                     .weight(1f)
                     .padding(vertical = 12.dp),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(
                     modifier = Modifier
@@ -499,7 +500,7 @@ fun DailyGrammarStepScreen(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Text(
                     text = q.q,
@@ -518,8 +519,8 @@ fun DailyGrammarStepScreen(
                     val isCorrect = idx == q.a
                     val (bgColor, textColor) = when {
                         selectedOpt == null -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                        isCorrect -> GoodGreenSoftLight to GoodGreenLight
-                        isPicked -> BadRedSoftLight to BadRedLight
+                        isCorrect -> AppPalette.successContainer to AppPalette.success
+                        isPicked -> AppPalette.dangerContainer to AppPalette.danger
                         else -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
                     }
 
@@ -531,7 +532,7 @@ fun DailyGrammarStepScreen(
                             .clickable(enabled = selectedOpt == null) {
                                 selectedOpt = idx
                             },
-                        shadowElevation = 1.dp
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                     ) {
                         Text(
                             text = opt,

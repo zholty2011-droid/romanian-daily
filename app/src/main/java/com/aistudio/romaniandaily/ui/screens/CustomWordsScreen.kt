@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -48,7 +49,7 @@ fun CustomWordsScreen(
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 1.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(modifier = Modifier.padding(18.dp)) {
                 Text(
@@ -123,12 +124,12 @@ fun CustomWordsScreen(
         if (message != null) {
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = GoodGreenSoftLight,
+                color = AppPalette.successContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
                     text = message ?: "",
-                    color = GoodGreenLight,
+                    color = AppPalette.success,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(12.dp)
                 )

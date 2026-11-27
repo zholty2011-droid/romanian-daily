@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -60,7 +61,7 @@ fun StatsScreen(
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 1.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Row(
                 modifier = Modifier
@@ -115,7 +116,7 @@ fun StatsScreen(
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 1.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),
@@ -143,7 +144,7 @@ fun StatsScreen(
                     Text(
                         text = "Сложных слов: $wrongCount (снимаются после 3 верных ответов подряд)",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = BadRedLight
+                        color = AppPalette.danger
                     )
                 }
             }
@@ -154,7 +155,7 @@ fun StatsScreen(
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 1.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Text(
@@ -185,7 +186,7 @@ private fun StatMetricTile(
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
         modifier = modifier,
-        shadowElevation = 1.dp
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -244,7 +245,7 @@ private fun CalendarHeatmap(studyDays: Set<String>) {
                             .size(18.dp)
                             .clip(RoundedCornerShape(4.dp))
                             .background(
-                                if (isStudied) GoodGreenLight
+                                if (isStudied) AppPalette.success
                                 else MaterialTheme.colorScheme.surfaceVariant
                             )
                     )

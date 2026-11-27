@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -137,7 +138,7 @@ fun ExamplesScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .padding(vertical = 12.dp),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Box(
                 modifier = Modifier
@@ -208,7 +209,7 @@ fun ExamplesScreen(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = BadRedSoftLight,
+                    color = AppPalette.dangerContainer,
                     modifier = Modifier
                         .weight(1f)
                         .height(50.dp)
@@ -217,13 +218,13 @@ fun ExamplesScreen(
                             currentIndex++
                             isRevealed = false
                         },
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = "Не знаю",
                             fontWeight = FontWeight.Bold,
-                            color = BadRedLight,
+                            color = AppPalette.danger,
                             fontSize = 16.sp
                         )
                     }
@@ -231,7 +232,7 @@ fun ExamplesScreen(
 
                 Surface(
                     shape = CircleShape,
-                    color = GoodGreenSoftLight,
+                    color = AppPalette.successContainer,
                     modifier = Modifier
                         .weight(1f)
                         .height(50.dp)
@@ -240,13 +241,13 @@ fun ExamplesScreen(
                             currentIndex++
                             isRevealed = false
                         },
-                    shadowElevation = 1.dp
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = "Знаю",
                             fontWeight = FontWeight.Bold,
-                            color = GoodGreenLight,
+                            color = AppPalette.success,
                             fontSize = 16.sp
                         )
                     }

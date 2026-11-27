@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -157,7 +158,7 @@ fun WriteScreen(
             shape = RoundedCornerShape(22.dp),
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(),
-            shadowElevation = 2.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Column(
                 modifier = Modifier
@@ -261,14 +262,14 @@ fun WriteScreen(
         if (isChecked) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = if (isSuccess) GoodGreenSoftLight else BadRedSoftLight,
+                color = if (isSuccess) AppPalette.successContainer else AppPalette.dangerContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
                         text = if (isSuccess) "Правильно!" else "Неверно. Правильный ответ: $target",
                         fontWeight = FontWeight.Bold,
-                        color = if (isSuccess) GoodGreenLight else BadRedLight,
+                        color = if (isSuccess) AppPalette.success else AppPalette.danger,
                         fontSize = 15.sp
                     )
                 }

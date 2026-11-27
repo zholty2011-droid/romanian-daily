@@ -1,5 +1,8 @@
 package com.aistudio.romaniandaily.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -7,27 +10,42 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Book
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.FitnessCenter
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.ui.theme.*
+
+// ---------------------------------------------------------------------------
+// Шапка
+// ---------------------------------------------------------------------------
 
 @Composable
 fun AppHeader(
@@ -37,190 +55,253 @@ fun AppHeader(
     onTitleClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.background.copy(alpha = 0.95f),
-        modifier = modifier.fillMaxWidth()
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(start = 20.dp, end = 14.dp, top = 10.dp, bottom = 6.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onTitleClick)
+                .padding(vertical = 4.dp)
+                .testTag("header_brand")
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier
-                    .clickable(onClick = onTitleClick)
-                    .testTag("header_brand")
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clip(RoundedCornerShape(9.dp))
-                        .background(MaterialTheme.colorScheme.primary),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "R",
-                        color = Color.White,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 15.sp
-                    )
-                }
+            BrandMark()
+            Column {
                 Text(
                     text = "Romanian Daily",
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
+                Text(
+                    text = "румынский каждый день",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
+        }
 
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(start = 8.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)
+                    .testTag("streak_badge")
             ) {
-                IconButton(
-                    onClick = onToggleTheme,
-                    modifier = Modifier
-                        .size(38.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surface)
-                        .testTag("theme_toggle_button")
-                ) {
-                    Icon(
-                        imageVector = if (isDarkTheme) Icons.Default.LightMode else Icons.Default.DarkMode,
-                        contentDescription = "Сменить тему",
-                        modifier = Modifier.size(20.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                }
+                Icon(
+                    imageVector = Icons.Rounded.LocalFireDepartment,
+                    contentDescription = "Серия дней",
+                    tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Text(
+                    text = "$streak",
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surface)
-                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                        .testTag("streak_badge")
-                ) {
-                    Text(text = "🔥", fontSize = 14.sp)
-                    Text(
-                        text = "$streak",
-                        color = MaterialTheme.colorScheme.secondary,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
-                    )
-                }
+            IconButton(
+                onClick = onToggleTheme,
+                modifier = Modifier
+                    .size(40.dp)
+                    .testTag("theme_toggle_button")
+            ) {
+                Icon(
+                    imageVector = if (isDarkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
+                    contentDescription = "Сменить тему",
+                    modifier = Modifier.size(22.dp),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
 }
+
+/** Логотип: синий скруглённый квадрат с тонкой триколор-полосой снизу. */
+@Composable
+fun BrandMark(size: Dp = 36.dp) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(RoundedCornerShape(size * 0.3f))
+            .background(
+                Brush.linearGradient(listOf(AppPalette.heroStart, AppPalette.heroEnd))
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "Ro",
+            color = Color.White,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = (size.value * 0.4f).sp,
+            letterSpacing = (-0.5).sp
+        )
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(size * 0.1f)
+        ) {
+            Box(Modifier.weight(1f).fillMaxHeight().background(FlagBlue))
+            Box(Modifier.weight(1f).fillMaxHeight().background(FlagYellow))
+            Box(Modifier.weight(1f).fillMaxHeight().background(FlagRed))
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Нижняя навигация
+// ---------------------------------------------------------------------------
+
+private data class NavTab(
+    val route: String,
+    val label: String,
+    val selectedIcon: ImageVector,
+    val icon: ImageVector,
+    val testTag: String
+)
+
+private val navTabs = listOf(
+    NavTab("home", "Сегодня", Icons.Rounded.Home, Icons.Outlined.Home, "nav_home"),
+    NavTab("practice", "Практика", Icons.Rounded.FitnessCenter, Icons.Outlined.FitnessCenter, "nav_practice"),
+    NavTab("dictionary", "Словарь", Icons.AutoMirrored.Rounded.MenuBook, Icons.AutoMirrored.Rounded.MenuBook, "nav_dictionary"),
+    NavTab("stats", "Прогресс", Icons.Rounded.BarChart, Icons.Outlined.BarChart, "nav_stats")
+)
 
 @Composable
 fun AppBottomNavigation(
     currentRoute: String,
     onNavigate: (String) -> Unit,
-    onStartDaily: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.background.copy(alpha = 0.95f),
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceAround,
-            verticalAlignment = Alignment.CenterVertically
+    Column(modifier = modifier.fillMaxWidth()) {
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f), thickness = 0.5.dp)
+        NavigationBar(
+            containerColor = MaterialTheme.colorScheme.surface,
+            tonalElevation = 0.dp,
+            windowInsets = WindowInsets(0, 0, 0, 0)
         ) {
-            // Home
-            val isHome = currentRoute == "home"
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onNavigate("home") }
-                    .padding(8.dp)
-                    .testTag("nav_home")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Home,
-                    contentDescription = "Главная",
-                    tint = if (isHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Главная",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isHome) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            // Central Lesson FAB
-            IconButton(
-                onClick = onStartDaily,
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.onBackground)
-                    .testTag("nav_start_daily")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = "Начать урок",
-                    tint = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.size(28.dp)
-                )
-            }
-
-            // Practice
-            val isPractice = currentRoute == "practice"
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onNavigate("practice") }
-                    .padding(8.dp)
-                    .testTag("nav_practice")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.CheckCircle,
-                    contentDescription = "Проверка",
-                    tint = if (isPractice) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Проверка",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isPractice) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            // Dictionary
-            val isDict = currentRoute == "dictionary"
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onNavigate("dictionary") }
-                    .padding(8.dp)
-                    .testTag("nav_dictionary")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Book,
-                    contentDescription = "Слова",
-                    tint = if (isDict) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Text(
-                    text = "Слова",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = if (isDict) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            navTabs.forEach { tab ->
+                val selected = currentRoute == tab.route
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { onNavigate(tab.route) },
+                    icon = {
+                        Icon(
+                            imageVector = if (selected) tab.selectedIcon else tab.icon,
+                            contentDescription = tab.label
+                        )
+                    },
+                    label = {
+                        Text(
+                            text = tab.label,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                        )
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    modifier = Modifier.testTag(tab.testTag)
                 )
             }
         }
     }
 }
+
+// ---------------------------------------------------------------------------
+// Ежедневный урок: индикатор этапов
+// ---------------------------------------------------------------------------
+
+val DailySteps = listOf(
+    "Слова", "Письмо", "Грамматика", "Аудирование", "Конструктор", "Диалог", "Предложения"
+)
+
+@Composable
+fun DailyStepper(
+    day: Int,
+    step: Int,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val total = DailySteps.size
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(start = 20.dp, end = 10.dp, top = 6.dp, bottom = 4.dp)
+            .testTag("daily_stepper"),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "ДЕНЬ $day · ЭТАП $step ИЗ $total",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = DailySteps.getOrElse(step - 1) { "" },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            }
+            IconButton(onClick = onClose, modifier = Modifier.testTag("daily_close")) {
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = "Выйти из урока",
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(end = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            for (i in 1..total) {
+                val color by animateColorAsState(
+                    targetValue = when {
+                        i < step -> MaterialTheme.colorScheme.primary
+                        i == step -> MaterialTheme.colorScheme.secondary
+                        else -> MaterialTheme.colorScheme.surfaceVariant
+                    },
+                    animationSpec = tween(300),
+                    label = "stepColor"
+                )
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(5.dp)
+                        .clip(CircleShape)
+                        .background(color)
+                )
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Базовые элементы
+// ---------------------------------------------------------------------------
 
 @Composable
 fun SpeakerButton(
@@ -231,7 +312,7 @@ fun SpeakerButton(
     IconButton(
         onClick = onClick,
         modifier = modifier
-            .size(42.dp)
+            .size(44.dp)
             .clip(CircleShape)
             .background(
                 if (isGhost) Color.Transparent
@@ -240,10 +321,10 @@ fun SpeakerButton(
             .testTag("speaker_button")
     ) {
         Icon(
-            imageVector = Icons.Default.VolumeUp,
+            imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
             contentDescription = "Прослушать произношение",
             tint = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(20.dp)
+            modifier = Modifier.size(22.dp)
         )
     }
 }
@@ -256,33 +337,33 @@ fun TopBackButton(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        TextButton(
-            onClick = onBack,
-            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
-            modifier = Modifier.testTag("back_button")
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                .clickable(onClick = onBack)
+                .testTag("back_button"),
+            contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                 contentDescription = "Назад",
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(
-                text = "Назад",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(20.dp)
             )
         }
         if (title.isNotEmpty()) {
-            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onBackground,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -291,24 +372,172 @@ fun TopBackButton(
 @Composable
 fun ProgressBar(
     progress: Float,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.primary,
+    trackColor: Color = MaterialTheme.colorScheme.surfaceVariant,
+    height: Dp = 8.dp
 ) {
+    val animated by animateFloatAsState(
+        targetValue = progress.coerceIn(0f, 1f),
+        animationSpec = tween(400),
+        label = "progress"
+    )
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(6.dp)
+            .height(height)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
+            .background(trackColor)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxHeight()
-                .fillMaxWidth(progress.coerceIn(0f, 1f))
+                .fillMaxWidth(animated)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
+                .background(color)
         )
     }
 }
+
+/** Мелкая подпись секции капсом. */
+@Composable
+fun SectionLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onSurfaceVariant
+) {
+    Text(
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelSmall,
+        color = color,
+        modifier = modifier.padding(start = 4.dp, top = 6.dp, bottom = 2.dp)
+    )
+}
+
+/** Иконка в цветной скруглённой «плашке». */
+@Composable
+fun IconBadge(
+    icon: ImageVector,
+    tint: Color,
+    background: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(RoundedCornerShape(size * 0.32f))
+            .background(background),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(size * 0.52f)
+        )
+    }
+}
+
+/** Плоская карточка с тонкой обводкой — базовый контейнер нового интерфейса. */
+@Composable
+fun AppCard(
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.surface,
+    shape: RoundedCornerShape = RoundedCornerShape(22.dp),
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val base = modifier
+        .clip(shape)
+        .background(color)
+        .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f), shape)
+    Column(
+        modifier = if (onClick != null) base.clickable(onClick = onClick) else base,
+        content = content
+    )
+}
+
+/** Строка списка: иконка, заголовок, подзаголовок, шеврон или бейдж. */
+@Composable
+fun ListRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String? = null,
+    tint: Color = MaterialTheme.colorScheme.primary,
+    iconBackground: Color = MaterialTheme.colorScheme.primaryContainer,
+    badge: String? = null,
+    badgeColor: Color = MaterialTheme.colorScheme.secondary,
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    testTag: String = ""
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .then(if (testTag.isNotEmpty()) Modifier.testTag(testTag) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        IconBadge(icon = icon, tint = tint, background = iconBackground, size = 42.dp)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = titleColor,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (!subtitle.isNullOrEmpty()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        if (badge != null) {
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(badgeColor)
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+            modifier = Modifier.size(22.dp)
+        )
+    }
+}
+
+/** Разделитель между строками внутри AppCard (с отступом под иконку). */
+@Composable
+fun ListDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 70.dp),
+        color = MaterialTheme.colorScheme.outline.copy(alpha = 0.6f),
+        thickness = 0.5.dp
+    )
+}
+
+// ---------------------------------------------------------------------------
+// Буквенная клавиатура
+// ---------------------------------------------------------------------------
 
 @Composable
 fun LetterPad(
@@ -325,11 +554,19 @@ fun LetterPad(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // Display typed text
-        Surface(
-            shape = RoundedCornerShape(14.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth()
+        // Поле с набранным текстом
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surface)
+                .border(
+                    width = 1.5.dp,
+                    color = if (currentText.isEmpty()) MaterialTheme.colorScheme.outline
+                    else MaterialTheme.colorScheme.primary,
+                    shape = RoundedCornerShape(16.dp)
+                ),
+            contentAlignment = Alignment.Center
         ) {
             Text(
                 text = currentText.ifEmpty { "слово появится здесь" },
@@ -339,91 +576,85 @@ fun LetterPad(
                 ),
                 color = if (currentText.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 else MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(14.dp),
+                modifier = Modifier.padding(16.dp),
                 textAlign = TextAlign.Center
             )
         }
 
-        // Letter bank tiles
         if (bankLetters.isNotEmpty()) {
             OptFlowRow(letters = bankLetters, onSelect = onLetterClick)
         }
 
-        // Diacritics row
+        // Диакритика
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
             diacritics.forEach { ch ->
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier
-                        .size(44.dp)
-                        .padding(horizontal = 3.dp)
-                        .clickable { onLetterClick(ch) },
-                    shadowElevation = 1.dp
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
-                            text = ch,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
+                PadKey(
+                    text = ch,
+                    background = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.size(46.dp),
+                    onClick = { onLetterClick(ch) }
+                )
             }
         }
 
-        // Control buttons: Space bar and Backspace
+        // Пробел и удаление
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
+            PadKey(
+                text = "пробел",
+                background = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 14.sp,
                 modifier = Modifier
                     .weight(1f)
-                    .height(44.dp)
-                    .clickable { onSpaceClick() }
+                    .height(46.dp)
                     .testTag("letterpad_space_button"),
-                shadowElevation = 1.dp
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = "␣  ПРОБЕЛ",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp,
-                        letterSpacing = 1.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
-
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.onBackground,
+                onClick = onSpaceClick
+            )
+            PadKey(
+                text = "⌫",
+                background = MaterialTheme.colorScheme.onBackground,
+                contentColor = MaterialTheme.colorScheme.background,
                 modifier = Modifier
-                    .width(68.dp)
-                    .height(44.dp)
-                    .clickable { onBackspace() }
+                    .width(72.dp)
+                    .height(46.dp)
                     .testTag("letterpad_backspace_button"),
-                shadowElevation = 1.dp
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Text(
-                        text = "⌫",
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 18.sp,
-                        color = MaterialTheme.colorScheme.background
-                    )
-                }
-            }
+                onClick = onBackspace
+            )
         }
+    }
+}
+
+@Composable
+private fun PadKey(
+    text: String,
+    background: Color,
+    contentColor: Color,
+    modifier: Modifier = Modifier,
+    fontSize: androidx.compose.ui.unit.TextUnit = 18.sp,
+    onClick: () -> Unit
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(background)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            fontWeight = FontWeight.Bold,
+            fontSize = fontSize,
+            color = contentColor
+        )
     }
 }
 
@@ -432,7 +663,6 @@ private fun OptFlowRow(
     letters: List<String>,
     onSelect: (String) -> Unit
 ) {
-    // Break into chunks of up to 7 letters for clean visual display
     val chunks = letters.chunked(7)
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -445,23 +675,16 @@ private fun OptFlowRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 rowLetters.forEach { ch ->
-                    Surface(
-                        shape = RoundedCornerShape(10.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant,
+                    PadKey(
+                        text = ch,
+                        background = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp,
                         modifier = Modifier
-                            .size(38.dp)
-                            .clickable { onSelect(ch) },
-                        shadowElevation = 1.dp
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = ch,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 16.sp,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                    }
+                            .size(40.dp)
+                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp)),
+                        onClick = { onSelect(ch) }
+                    )
                 }
             }
         }

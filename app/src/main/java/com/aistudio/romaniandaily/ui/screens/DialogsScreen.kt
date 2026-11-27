@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -119,7 +120,7 @@ fun DialogsScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { selectedScenarioId = item.id },
-                        shadowElevation = 1.dp
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                     ) {
                         Row(
                             modifier = Modifier
@@ -190,7 +191,7 @@ private fun DialogBubble(
             ),
             color = if (isUser) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
             modifier = Modifier.fillMaxWidth(0.92f),
-            shadowElevation = 1.dp
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Row(
                 modifier = Modifier

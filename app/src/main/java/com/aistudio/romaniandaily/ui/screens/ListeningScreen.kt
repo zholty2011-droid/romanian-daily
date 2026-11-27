@@ -1,5 +1,6 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -142,7 +143,7 @@ fun ListeningScreen(
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface,
                 modifier = Modifier.fillMaxWidth(),
-                shadowElevation = 2.dp
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -209,15 +210,15 @@ fun ListeningScreen(
 
                     val (bgColor, textColor) = when {
                         !isAnswered -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface
-                        isTarget -> GoodGreenSoftLight to GoodGreenLight
-                        isSelected -> BadRedSoftLight to BadRedLight
+                        isTarget -> AppPalette.successContainer to AppPalette.success
+                        isSelected -> AppPalette.dangerContainer to AppPalette.danger
                         else -> MaterialTheme.colorScheme.surface to MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
                     }
 
                     Surface(
                         shape = RoundedCornerShape(16.dp),
                         color = bgColor,
-                        shadowElevation = 1.dp,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable(enabled = !isAnswered) {
@@ -248,7 +249,7 @@ fun ListeningScreen(
                                     text = "✓",
                                     fontSize = 18.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = GoodGreenLight
+                                    color = AppPalette.success
                                 )
                             }
                         }
