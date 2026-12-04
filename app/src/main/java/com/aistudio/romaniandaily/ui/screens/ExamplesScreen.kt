@@ -37,6 +37,7 @@ fun ExamplesScreen(
     onFinish: (() -> Unit)? = null,
     onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Завершить день",
+    showWordForms: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     if (items.isEmpty()) {
@@ -183,14 +184,14 @@ fun ExamplesScreen(
 
                     val isRomanian = !item.word.id.startsWith("en-") && !item.word.id.startsWith("de-")
                     val wordForms = item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null
-                    if (wordForms != null) {
+                    if (showWordForms && wordForms != null) {
                         Spacer(modifier = Modifier.height(12.dp))
                         WordFormsPanel(
                             forms = wordForms,
                             onSpeak = onSpeak
                         )
                     }
-                    if (isRomanian) {
+                    if (showWordForms && isRomanian) {
                         Spacer(modifier = Modifier.height(12.dp))
                         SentenceWordFormsSection(
                             sentence = ex.ro,

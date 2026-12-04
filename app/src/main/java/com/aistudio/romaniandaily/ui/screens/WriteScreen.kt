@@ -519,53 +519,8 @@ private fun buildWriteTasks(
             )
         )
 
-        val sg1 = verb.present.getOrNull(0)?.split("/")?.firstOrNull()?.trim()?.lowercase().orEmpty()
-        if (sg1.isNotEmpty()) {
-            verbTasks.add(
-                WriteTask(
-                    id = "v_sg1_$inf",
-                    sourceWord = wordObj,
-                    prompt = "Ед. ч. (я — eu) • «$inf» (${verb.translation})",
-                    badge = "Глагол • Ед. число",
-                    target = "eu $sg1",
-                    acceptedAnswers = listOf("eu $sg1", sg1),
-                    speakText = "eu $sg1",
-                    forms = wf
-                )
-            )
-        }
-
-        val sg3 = verb.present.getOrNull(2)?.split("/")?.firstOrNull()?.trim()?.lowercase().orEmpty()
-        if (sg3.isNotEmpty() && sg3 != sg1) {
-            verbTasks.add(
-                WriteTask(
-                    id = "v_sg3_$inf",
-                    sourceWord = wordObj,
-                    prompt = "Ед. ч. (он/она — el/ea) • «$inf»",
-                    badge = "Глагол • Ед. число (3-е лицо)",
-                    target = "el $sg3",
-                    acceptedAnswers = listOf("el $sg3", "ea $sg3", sg3),
-                    speakText = "el $sg3",
-                    forms = wf
-                )
-            )
-        }
-
-        val pl1 = verb.present.getOrNull(3)?.split("/")?.firstOrNull()?.trim()?.lowercase().orEmpty()
-        if (pl1.isNotEmpty()) {
-            verbTasks.add(
-                WriteTask(
-                    id = "v_pl1_$inf",
-                    sourceWord = wordObj,
-                    prompt = "Мн. ч. (мы — noi) • «$inf» (${verb.translation})",
-                    badge = "Глагол • Множественное число",
-                    target = "noi $pl1",
-                    acceptedAnswers = listOf("noi $pl1", pl1),
-                    speakText = "noi $pl1",
-                    forms = wf
-                )
-            )
-        }
+        // Формы по лицам здесь не спрашиваем: «ед./мн. число» у глагола — это спряжение,
+        // его тренирует этап «Глагол» и раздел «Глаголы».
 
         candidates.addAll(verbTasks.shuffled())
     }
@@ -780,45 +735,8 @@ private fun addWordFormVerbBundle(
         )
     )
 
-    val sgForms = wf.singular.split(",")
-        .map { it.replace(Regex("\\([^)]*\\)"), "").trim().lowercase() }
-        .filter { it.isNotEmpty() }
-    val sgTarget = sgForms.getOrNull(2) ?: sgForms.getOrNull(0).orEmpty()
-    if (sgTarget.isNotEmpty() && sgTarget != base) {
-        val bare = sgTarget.substringAfter(" ").trim()
-        verbTasks.add(
-            WriteTask(
-                id = "wf_v_sg_$base",
-                sourceWord = w,
-                prompt = "Ед. число • «$base» (${w.translation})",
-                badge = "Глагол • Ед. число",
-                target = sgTarget,
-                acceptedAnswers = listOf(sgTarget, bare).filter { it.isNotEmpty() }.distinct(),
-                speakText = sgTarget,
-                forms = wf
-            )
-        )
-    }
-
-    val plForms = wf.plural.split(",")
-        .map { it.replace(Regex("\\([^)]*\\)"), "").trim().lowercase() }
-        .filter { it.isNotEmpty() }
-    val plTarget = plForms.getOrNull(0).orEmpty()
-    if (plTarget.isNotEmpty() && plTarget != base && plTarget != sgTarget) {
-        val bare = plTarget.substringAfter(" ").trim()
-        verbTasks.add(
-            WriteTask(
-                id = "wf_v_pl_$base",
-                sourceWord = w,
-                prompt = "Множ. число • «$base» (${w.translation})",
-                badge = "Глагол • Множественное число",
-                target = plTarget,
-                acceptedAnswers = listOf(plTarget, bare).filter { it.isNotEmpty() }.distinct(),
-                speakText = plTarget,
-                forms = wf
-            )
-        )
-    }
+    // Только основная форма: у глагольных выражений вроде «am nevoie» нет
+    // единственного/множественного числа, а спряжение тренируется на этапе «Глагол».
 
     tasks.addAll(verbTasks.shuffled())
 }

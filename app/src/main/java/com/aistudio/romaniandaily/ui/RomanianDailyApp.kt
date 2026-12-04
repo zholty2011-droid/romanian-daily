@@ -541,6 +541,7 @@ fun RomanianDailyApp(
                                     ExamplesScreen(
                                         items = dailyExamples,
                                         title = "День $currentDay • Этап 8/8: Предложения",
+                                        showWordForms = false,
                                         finishButtonText = "Завершить день 🎉",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMark = { wordId, exRo, isKnown ->

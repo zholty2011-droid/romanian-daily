@@ -1258,11 +1258,13 @@ fun SentenceWordFormsSection(
     sentence: String,
     onSpeak: (String) -> Unit,
     excludeWordForms: WordForms? = null,
+    includeVerbs: Boolean = true,
     modifier: Modifier = Modifier
 ) {
-    val extracted = androidx.compose.runtime.remember(sentence, excludeWordForms) {
+    val extracted = androidx.compose.runtime.remember(sentence, excludeWordForms, includeVerbs) {
         RomanianWordForms.extractNounsFromSentence(sentence, limit = 5)
             .filter { (_, f) -> excludeWordForms == null || f.singular != excludeWordForms.singular }
+            .filter { (_, f) -> includeVerbs || f.kind != "verb" }
     }
     if (extracted.isEmpty()) return
 
@@ -1282,7 +1284,12 @@ fun SentenceWordFormsSection(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                WordFormsInlineBar(forms = forms, onSpeak = onSpeak)
+                val fullAdj = if (forms.kind == "adj") AdjectiveFullForms.get(forms.singular) else null
+                if (fullAdj != null) {
+                    AdjectiveFormsTable(forms = fullAdj, onSpeak = onSpeak)
+                } else {
+                    WordFormsInlineBar(forms = forms, onSpeak = onSpeak)
+                }
             }
         }
     }

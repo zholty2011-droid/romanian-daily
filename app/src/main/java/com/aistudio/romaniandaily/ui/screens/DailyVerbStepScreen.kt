@@ -27,6 +27,8 @@ import com.aistudio.romaniandaily.data.model.VerbConjugation
 import com.aistudio.romaniandaily.data.model.VerbTense
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.TopBackButton
+import com.aistudio.romaniandaily.ui.components.VerbWriteDrill
+import com.aistudio.romaniandaily.ui.components.verbTasksForTense
 import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
@@ -55,12 +57,11 @@ fun DailyVerbStepScreen(
         VerbTense.VIITOR -> verb.viitor
     }
 
-    // Mini test state: 3 questions for this verb
-    val quizPronounIndices = remember(verb) { listOf(0, 1, 3) } // Eu, Tu, Noi
-    var quizStep by remember { mutableIntStateOf(0) }
-    var selectedQuizAnswer by remember(quizStep) { mutableStateOf<String?>(null) }
-    var isQuizCorrect by remember(quizStep) { mutableStateOf<Boolean?>(null) }
-    var quizCompleted by remember { mutableStateOf(false) }
+    // Письменная тренировка: все 6 лиц выбранного времени, ответ набирается буквами
+    var drillRound by remember { mutableIntStateOf(0) }
+    var drillActive by remember(verb, selectedTense) { mutableStateOf(false) }
+    var drillDone by remember(verb, selectedTense, drillRound) { mutableStateOf(false) }
+    val drillTasks = remember(verb, selectedTense, drillRound) { verbTasksForTense(verb, selectedTense) }
 
     val scrollState = rememberScrollState()
 
@@ -199,7 +200,13 @@ fun DailyVerbStepScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     // 2-Column Conjugation Grid (Left: 0,1,2 Singular, Right: 3,4,5 Plural)
-                    Row(
+                    if (drillActive && !drillDone) {
+                        Text(
+                            text = "Таблица скрыта на время письма",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -283,112 +290,42 @@ fun DailyVerbStepScreen(
                 }
             }
 
-            // Quick Interactive Check
+            // Письменная тренировка спряжения
             Surface(
                 shape = RoundedCornerShape(18.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.12f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Column(modifier = Modifier.padding(14.dp)) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text(
-                        text = "🎯 Быстрая проверка: Спряжение глагола",
+                        text = "✍️ Напиши формы: ${selectedTense.titleRo} (${selectedTense.titleRu.lowercase()})",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
-
-                    if (quizCompleted) {
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.CheckCircle,
-                                contentDescription = null,
-                                tint = GoodGreenLight,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Text(
-                                text = "Отлично! Формы спряжения успешно усвоены!",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = GoodGreenLight
-                            )
-                        }
-                    } else {
-                        val currentPronounIndex = quizPronounIndices[quizStep]
-                        val expectedPronoun = pronouns.getOrElse(currentPronounIndex) { "" }
-                        val expectedPronounRu = VerbsData.pronounsRu.getOrElse(currentPronounIndex) { "" }
-                        val correctForm = verb.present[currentPronounIndex]
-
-                        val quizOptions = remember(quizStep, verb) {
-                            val wrong = verb.present.filter { it != correctForm }.shuffled().take(2)
-                            (wrong + correctForm).shuffled()
-                        }
-
-                        Spacer(modifier = Modifier.height(6.dp))
+                    if (!drillActive) {
                         Text(
-                            text = "Выберите правильную форму для: «$expectedPronoun» ($expectedPronounRu)",
+                            text = "Таблица спрячется — впиши все 6 форм по памяти. Время можно сменить вкладками выше.",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            quizOptions.forEach { opt ->
-                                val isSelected = selectedQuizAnswer == opt
-                                val isCorrect = opt == correctForm
-                                val chipColor = when {
-                                    isSelected && isCorrect -> GoodGreenSoftLight
-                                    isSelected && !isCorrect -> BadRedSoftLight
-                                    else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                                }
-                                val border = when {
-                                    isSelected && isCorrect -> GoodGreenLight
-                                    isSelected && !isCorrect -> BadRedLight
-                                    else -> Color.Transparent
-                                }
-
-                                Surface(
-                                    shape = RoundedCornerShape(10.dp),
-                                    color = chipColor,
-                                    border = BorderStroke(1.dp, border),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(40.dp)
-                                        .clickable {
-                                            selectedQuizAnswer = opt
-                                            if (isCorrect) {
-                                                isQuizCorrect = true
-                                                onSpeak("$expectedPronoun $opt")
-                                                if (quizStep + 1 < quizPronounIndices.size) {
-                                                    quizStep++
-                                                    selectedQuizAnswer = null
-                                                } else {
-                                                    quizCompleted = true
-                                                }
-                                            } else {
-                                                isQuizCorrect = false
-                                            }
-                                        }
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Text(
-                                            text = opt,
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                        Button(
+                            onClick = { drillActive = true },
+                            modifier = Modifier.fillMaxWidth().height(46.dp).testTag("btn_verb_drill_start"),
+                            shape = CircleShape
+                        ) { Text("Начать письмо", fontWeight = FontWeight.Bold) }
+                    } else {
+                        VerbWriteDrill(
+                            tasks = drillTasks,
+                            pronouns = pronouns,
+                            onSpeak = onSpeak,
+                            onFinished = { _, _ -> drillDone = true },
+                            onRestart = { drillRound++ }
+                        )
                     }
                 }
             }

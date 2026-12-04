@@ -36,6 +36,8 @@ import com.aistudio.romaniandaily.data.model.VerbConjugation
 import com.aistudio.romaniandaily.data.model.VerbTense
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.TopBackButton
+import com.aistudio.romaniandaily.ui.components.VerbWriteDrill
+import com.aistudio.romaniandaily.ui.components.VerbWriteTask
 import com.aistudio.romaniandaily.ui.theme.*
 import kotlin.random.Random
 
@@ -55,7 +57,7 @@ fun VerbsScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var selectedTab by remember { mutableIntStateOf(0) } // 0 = Справочник, 1 = Тренажёр
+    var selectedTab by remember { mutableIntStateOf(0) } // 0 = Справочник, 1 = Тренажёр, 2 = Письмо
     var searchQuery by remember { mutableStateOf("") }
     var selectedTense by remember { mutableStateOf(VerbTense.PRESENT) }
     var filterCategory by remember { mutableIntStateOf(0) } // 0 = Все, 1 = Выученные, 2 = На изучении
@@ -79,6 +81,22 @@ fun VerbsScreen(
             allVerbs
         }
         generateQuizQuestions(pool, currentLanguage)
+    }
+
+    // Письмо: 10 случайных форм (глагол × время × лицо)
+    var writeTense by remember { mutableStateOf<VerbTense?>(null) }
+    var writeSeed by remember { mutableIntStateOf(0) }
+    val writeTasks = remember(writeSeed, writeTense, quizOnlyUnlearned, currentLanguage) {
+        val pool = if (quizOnlyUnlearned) {
+            allVerbs.filter { !learnedVerbs.contains(it.infinitive) }.ifEmpty { allVerbs }
+        } else allVerbs
+        pool.shuffled().take(10).map { v ->
+            VerbWriteTask(
+                verb = v,
+                tense = writeTense ?: VerbTense.values().random(),
+                person = (0..5).random()
+            )
+        }.filter { it.form.isNotBlank() }
     }
 
     // Quiz state
@@ -180,6 +198,24 @@ fun VerbsScreen(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (selectedTab == 1) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 9.dp, horizontal = 8.dp),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = if (selectedTab == 2) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { selectedTab = 2 }
+                    .testTag("tab_verbs_write")
+            ) {
+                Text(
+                    text = "✍️ Письмо",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (selectedTab == 2) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 9.dp, horizontal = 8.dp),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center
                 )
@@ -367,7 +403,7 @@ fun VerbsScreen(
                     }
                 }
             }
-        } else {
+        } else if (selectedTab == 1) {
             // Practice Quiz tab
             if (currentQuestionIndex < quizQuestions.size) {
                 val q = quizQuestions[currentQuestionIndex]
@@ -688,6 +724,39 @@ fun VerbsScreen(
                         Text("Пройти ещё раз")
                     }
                 }
+            }
+        } else {
+            // Письмо: набрать форму глагола по памяти
+            val writeScroll = rememberScrollState()
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(writeScroll),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf<VerbTense?>(null, VerbTense.PRESENT, VerbTense.PERFECT_COMPUS, VerbTense.VIITOR).forEach { t ->
+                        FilterChip(
+                            selected = writeTense == t,
+                            onClick = { writeTense = t; writeSeed++ },
+                            label = { Text(t?.titleRo ?: "Все", fontSize = 11.sp) }
+                        )
+                    }
+                }
+                FilterChip(
+                    selected = quizOnlyUnlearned,
+                    onClick = { quizOnlyUnlearned = !quizOnlyUnlearned; writeSeed++ },
+                    label = { Text("Только невыученные (${allVerbsCount - learnedCount})", fontSize = 11.sp) }
+                )
+                VerbWriteDrill(
+                    tasks = writeTasks,
+                    pronouns = VerbsData.getPronouns(currentLanguage),
+                    onSpeak = onSpeak,
+                    onRestart = { writeSeed++ },
+                    showVerbName = true
+                )
+                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }

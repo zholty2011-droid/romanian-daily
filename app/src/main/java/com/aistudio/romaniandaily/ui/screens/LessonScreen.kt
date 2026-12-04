@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import com.aistudio.romaniandaily.data.model.Word
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.ProgressBar
+import com.aistudio.romaniandaily.ui.components.SentenceWordFormsSection
 import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.components.WordFormsPanel
@@ -133,12 +134,24 @@ fun LessonScreen(
                     }
 
                     val isRomanian = !word.id.startsWith("en-") && !word.id.startsWith("de-")
-                    val wordForms = word.forms ?: if (isRomanian) RomanianWordForms.getForms(word.word) else null
+                    // Этап «Слова»: склонение существительных и прилагательных.
+                    // Глаголы здесь не спрягаются — для них есть этап «Глагол».
+                    val wordForms = (word.forms ?: if (isRomanian) RomanianWordForms.getForms(word.word) else null)
+                        ?.takeIf { it.kind != "verb" }
                     if (wordForms != null) {
                         Spacer(modifier = Modifier.height(14.dp))
                         WordFormsPanel(
                             forms = wordForms,
                             onSpeak = onSpeak
+                        )
+                    }
+                    if (isRomanian && word.word.trim().contains(' ')) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        SentenceWordFormsSection(
+                            sentence = word.word,
+                            onSpeak = onSpeak,
+                            excludeWordForms = wordForms,
+                            includeVerbs = false
                         )
                     }
 
