@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Spellcheck
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Translate
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -69,6 +70,7 @@ fun PracticeScreen(
     onStartPairs: () -> Unit = {},
     onStartPronunciation: () -> Unit = {},
     onStartVerbs: () -> Unit = {},
+    onStartFormsTrainer: () -> Unit = {},
     onStartNumbers: () -> Unit = {},
     onStartNaturalHub: () -> Unit = {},
     onStartStories: () -> Unit = {},
@@ -320,6 +322,14 @@ fun PracticeScreen(
                 subtitle = "Спряжение в настоящем, прошлом и будущем",
                 onClick = onStartVerbs,
                 testTag = "btn_verbs"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Tune,
+                title = "Формы прилагательных",
+                subtitle = "Род, число и артикль: bun → bună, bunii, bunele",
+                onClick = onStartFormsTrainer,
+                testTag = "btn_forms_trainer"
             )
             ListDivider()
             ListRow(

@@ -143,3 +143,17 @@ val DAILY_LESSON_STAGES = listOf(
     DailyLessonStage(13, "Спринт", "Блиц-спринт", "🚀")
 )
 
+/** Одна строка таблицы прилагательного: ед. и мн. число, без артикля и с определённым артиклем. */
+data class GenderForms(
+    val sg: String,
+    val sgDef: String,
+    val pl: String,
+    val plDef: String
+)
+
+/** Полные формы прилагательного: мужской, женский и средний род. */
+data class AdjectiveForms(
+    val m: GenderForms,
+    val f: GenderForms,
+    val n: GenderForms
+)

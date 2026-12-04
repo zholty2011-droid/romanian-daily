@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.WordForms
+import com.aistudio.romaniandaily.data.repository.AdjectiveFullForms
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.theme.*
 
@@ -260,7 +261,7 @@ fun AppBottomNavigation(
 // ---------------------------------------------------------------------------
 
 val DailySteps = listOf(
-    "Слова", "Письмо", "Грамматика", "Аудирование", "Конструктор", "Диалог", "Предложения"
+    "Слова", "Письмо", "Грамматика", "Глагол", "Аудирование", "Конструктор", "Диалог", "Предложения"
 )
 
 @Composable
@@ -830,6 +831,14 @@ fun WordFormsPanel(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Прилагательные: полная таблица — 3 рода × 2 числа, с артиклем и без
+    if (forms.kind == "adj") {
+        val full = AdjectiveFullForms.get(forms.singular)
+        if (full != null) {
+            AdjectiveFormsTable(forms = full, onSpeak = onSpeak, modifier = modifier)
+            return
+        }
+    }
     val scheme = MaterialTheme.colorScheme
     val stackSgPl = forms.kind == "verb" ||
         forms.singular.length > 16 ||

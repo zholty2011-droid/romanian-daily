@@ -164,7 +164,7 @@ fun RomanianDailyApp(
                 currentScreen = if (naturalReturnRoute == "practice") "practice" else "home"
             }
             "cards", "quiz", "write", "examples", "listening", "sentence_builder", "sprint",
-            "grammar_overview", "grammar_quiz", "pairs_game", "verbs", "numbers", "pronunciation",
+            "grammar_overview", "grammar_quiz", "pairs_game", "verbs", "forms_trainer", "numbers", "pronunciation",
             "citizenship", "dialogs", "phrases" -> {
                 currentScreen = practiceReturnRoute
             }
@@ -318,7 +318,7 @@ fun RomanianDailyApp(
                                 1 -> {
                                     LessonScreen(
                                         words = dailyWords,
-                                        stepTitle = "День $currentDay • Этап 1/7: Новые слова",
+                                        stepTitle = "День $currentDay • Этап 1/8: Новые слова",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMarkWord = { wordId, isKnown ->
                                             coroutineScope.launch {
@@ -341,7 +341,7 @@ fun RomanianDailyApp(
                                         currentLanguage = currentLanguage,
                                         targetCount = 20,
                                         isWriteRussian = false,
-                                        stepTitle = "День $currentDay • Этап 2/7: Правописание",
+                                        stepTitle = "День $currentDay • Этап 2/8: Правописание",
                                         finishButtonText = "Далее: Грамматика",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { wordId, isCorrect ->
@@ -436,8 +436,8 @@ fun RomanianDailyApp(
                                         questions = dayQuestions,
                                         ruleExamples = dayRuleExamples,
                                         onSpeak = { text -> ttsManager.speak(text) },
-                                        stepLabel = "День $currentDay • Этап 3/7: Грамматика",
-                                        finishButtonText = "Далее: Аудирование",
+                                        stepLabel = "День $currentDay • Этап 3/8: Грамматика",
+                                        finishButtonText = "Далее: Глагол дня",
                                         onFinishStep = {
                                             repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 5, reasonRu = "Этап 3: Грамматика")
                                             dailyStep = 4
@@ -447,14 +447,30 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 4 -> {
-                                    // Step 4: Listening comprehension (18 questions > 15)
+                                    // Step 4: Verb of the day — conjugation (Prezent / Perfect compus / Viitor) + mini test
+                                    DailyVerbStepScreen(
+                                        currentDay = currentDay,
+                                        currentLanguage = currentLanguage,
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        stepLabel = "День $currentDay • Этап 4/8: Глагол дня",
+                                        finishButtonText = "Далее: Аудирование",
+                                        onFinishStep = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Глагол дня")
+                                            dailyStep = 5
+                                        },
+                                        onSkipStep = { dailyStep = 5 },
+                                        onBack = { dailyStep = 3 }
+                                    )
+                                }
+                                5 -> {
+                                    // Step 5: Listening comprehension (18 questions > 15)
                                     val dailyIds = dailyWords.map { it.id }.toSet()
                                     val extraWords = words.filter { it.id !in dailyIds }.shuffled().take(20)
                                     ListeningScreen(
                                         wordsPool = (dailyWords + extraWords).distinctBy { it.id },
                                         maxQuestions = 18,
                                         prioritizeFirst = true,
-                                        stepTitle = "День $currentDay • Этап 4/7: Слух",
+                                        stepTitle = "День $currentDay • Этап 5/8: Слух",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { wordId, isCorrect ->
                                             coroutineScope.launch {
@@ -465,18 +481,18 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Конструктор фраз",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Аудирование")
-                                            dailyStep = 5
+                                            dailyStep = 6
                                         },
-                                        onSkipStep = { dailyStep = 5 },
-                                        onBack = { dailyStep = 3 }
+                                        onSkipStep = { dailyStep = 6 },
+                                        onBack = { dailyStep = 4 }
                                     )
                                 }
-                                5 -> {
+                                6 -> {
                                     // Step 5: Sentence Builder
                                     SentenceBuilderScreen(
                                         wordsPool = dailyWords.ifEmpty { words.take(10) },
                                         maxPuzzles = 5,
-                                        stepTitle = "День $currentDay • Этап 5/7: Конструктор",
+                                        stepTitle = "День $currentDay • Этап 6/8: Конструктор",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { sentenceRo, isCorrect ->
                                             coroutineScope.launch {
@@ -486,13 +502,13 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Живой диалог",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 5: Конструктор")
-                                            dailyStep = 6
+                                            dailyStep = 7
                                         },
-                                        onSkipStep = { dailyStep = 6 },
-                                        onBack = { dailyStep = 4 }
+                                        onSkipStep = { dailyStep = 7 },
+                                        onBack = { dailyStep = 5 }
                                     )
                                 }
-                                6 -> {
+                                7 -> {
                                     // Step 6: Dialog of the day
                                     val scenarioIndex = ((currentDay - 1) % CitizenshipData.dialogs.size.coerceAtLeast(1))
                                     val scenario = CitizenshipData.dialogs.getOrNull(scenarioIndex)
@@ -504,12 +520,12 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Разбор предложений",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 6: Живой диалог")
-                                            dailyStep = 7
+                                            dailyStep = 8
                                         },
-                                        onBack = { dailyStep = 5 }
+                                        onBack = { dailyStep = 6 }
                                     )
                                 }
-                                7 -> {
+                                8 -> {
                                     // Step 7: Final Daily Examples & Sentences
                                     val dailyExamples = dailyWords.flatMap { w ->
                                         w.examples.map { ex -> ExampleItem(word = w, example = ex) }
@@ -524,7 +540,7 @@ fun RomanianDailyApp(
 
                                     ExamplesScreen(
                                         items = dailyExamples,
-                                        title = "День $currentDay • Этап 7/7: Предложения",
+                                        title = "День $currentDay • Этап 8/8: Предложения",
                                         finishButtonText = "Завершить день 🎉",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMark = { wordId, exRo, isKnown ->
@@ -547,7 +563,7 @@ fun RomanianDailyApp(
                                             showDayFinishedDialog = true
                                             currentScreen = "home"
                                         },
-                                        onBack = { dailyStep = 6 }
+                                        onBack = { dailyStep = 7 }
                                     )
                                 }
                             }
@@ -650,6 +666,10 @@ fun RomanianDailyApp(
                                 onStartVerbs = {
                                     practiceReturnRoute = "practice"
                                     currentScreen = "verbs"
+                                },
+                                onStartFormsTrainer = {
+                                    practiceReturnRoute = "practice"
+                                    currentScreen = "forms_trainer"
                                 },
                                 onStartNumbers = {
                                     practiceReturnRoute = "practice"
@@ -892,6 +912,14 @@ fun RomanianDailyApp(
                                     )
                                     currentScreen = practiceReturnRoute
                                 },
+                                onBack = { currentScreen = practiceReturnRoute }
+                            )
+                        }
+
+                        "forms_trainer" -> {
+                            FormsTrainerScreen(
+                                words = words,
+                                onSpeak = { text -> ttsManager.speak(text) },
                                 onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
