@@ -142,15 +142,18 @@ fun QuizScreen(
     val prompt = if (isRoToRu) word.word else word.translation
     val progress = (currentIndex + 1).toFloat() / items.size.toFloat()
     val scrollState = rememberScrollState()
+    LaunchedEffect(currentIndex) {
+        scrollState.scrollTo(0)
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+            .padding(horizontal = 18.dp, vertical = 12.dp)
     ) {
         TopBackButton(onBack = onBack)
+
+        Spacer(modifier = Modifier.height(6.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -170,8 +173,19 @@ fun QuizScreen(
             )
         }
 
+        Spacer(modifier = Modifier.height(6.dp))
+
         ProgressBar(progress = progress)
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
         // Question card
         Surface(
             shape = RoundedCornerShape(22.dp),
@@ -248,10 +262,11 @@ fun QuizScreen(
                 }
             }
         }
-
-        Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(6.dp))
+        }
 
         if (selectedId != null) {
+            Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = {
                     currentIndex++
@@ -259,7 +274,7 @@ fun QuizScreen(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(52.dp)
                     .testTag("quiz_next_button"),
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(

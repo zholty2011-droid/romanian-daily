@@ -40,6 +40,8 @@ fun SprintScreen(
     onSpeak: (String) -> Unit,
     onFinish: (score: Int) -> Unit,
     onBack: () -> Unit,
+    stepTitle: String? = null,
+    onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Вернуться в меню",
     durationSeconds: Int = 60,
     modifier: Modifier = Modifier
@@ -121,7 +123,7 @@ fun SprintScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "баллов за 60 секунд",
+                        text = "баллов за $totalTimeSeconds секунд",
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -130,34 +132,66 @@ fun SprintScreen(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            Button(
-                onClick = {
-                    timeLeft = totalTimeSeconds
-                    score = 0
-                    streak = 0
-                    currentTaskIndex = 0
-                    isRunning = true
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = CircleShape
-            ) {
-                Text("Сыграть ещё раз", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
+            if (stepTitle != null) {
+                Button(
+                    onClick = { onFinish(score) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .testTag("sprint_finish_day_button"),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(containerColor = QuizletBlue)
+                ) {
+                    Text(finishButtonText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                }
 
-            Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-            OutlinedButton(
-                onClick = {
-                    onFinish(score)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = CircleShape
-            ) {
-                Text(finishButtonText, fontSize = 16.sp)
+                OutlinedButton(
+                    onClick = {
+                        timeLeft = totalTimeSeconds
+                        score = 0
+                        streak = 0
+                        currentTaskIndex = 0
+                        isRunning = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = CircleShape
+                ) {
+                    Text("Сыграть ещё раз", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                }
+            } else {
+                Button(
+                    onClick = {
+                        timeLeft = totalTimeSeconds
+                        score = 0
+                        streak = 0
+                        currentTaskIndex = 0
+                        isRunning = true
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = CircleShape
+                ) {
+                    Text("Сыграть ещё раз", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedButton(
+                    onClick = {
+                        onFinish(score)
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = CircleShape
+                ) {
+                    Text(finishButtonText, fontSize = 16.sp)
+                }
             }
         }
         return
@@ -172,7 +206,7 @@ fun SprintScreen(
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column {
-            TopBackButton(onBack = onBack)
+            TopBackButton(onBack = onBack, title = stepTitle ?: "", onSkip = onSkipStep)
 
             Spacer(modifier = Modifier.height(8.dp))
 

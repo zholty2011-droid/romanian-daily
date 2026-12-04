@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.Flow
 data class ProgressEntity(
     @PrimaryKey val id: Int = 1,
     val currentDay: Int = 1,
+    val currentStep: Int = 1,
+    val lastScreen: String = "home",
     val streak: Int = 0,
     val lastStudyDate: String? = null,
     val attempts: Int = 0,
@@ -40,13 +42,53 @@ data class CustomPhraseEntity(
     val ru: String
 )
 
+@Entity(tableName = "skill_metrics")
+data class SkillMetricsEntity(
+    @PrimaryKey val skillKey: String,
+    val attempts: Int = 0,
+    val correct: Int = 0,
+    val lastUpdatedAt: Long = 0L
+)
+
+@Entity(tableName = "natural_item_states")
+data class NaturalItemStateEntity(
+    @PrimaryKey val itemId: String,
+    val state: String = "NEW",
+    val contextsSeen: Int = 0,
+    val contextTagsJson: String = "[]",
+    val correctCount: Int = 0,
+    val wrongCount: Int = 0,
+    val intervalMinutes: Int = 5,
+    val nextDueAt: Long = 0L,
+    val lastReviewedAt: Long = 0L
+)
+
+@Entity(tableName = "natural_lesson_progress")
+data class NaturalLessonProgressEntity(
+    @PrimaryKey val lessonId: String,
+    val completedSteps: Int = 0,
+    val totalSteps: Int = 0,
+    val isCompleted: Boolean = false,
+    val lastScorePct: Int = 0,
+    val completedAt: Long = 0L
+)
+
+@Entity(tableName = "imported_content_packs")
+data class ImportedContentPackEntity(
+    @PrimaryKey val packId: String,
+    val version: Int = 1,
+    val title: String,
+    val jsonContent: String,
+    val importedAt: Long = 0L
+)
+
 @Dao
 interface ProgressDao {
-    @Query("SELECT * FROM user_progress WHERE id = 1")
-    fun getProgressFlow(): Flow<ProgressEntity?>
+    @Query("SELECT * FROM user_progress WHERE id = :id")
+    fun getProgressFlow(id: Int = 1): Flow<ProgressEntity?>
 
-    @Query("SELECT * FROM user_progress WHERE id = 1")
-    suspend fun getProgress(): ProgressEntity?
+    @Query("SELECT * FROM user_progress WHERE id = :id")
+    suspend fun getProgress(id: Int = 1): ProgressEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveProgress(progress: ProgressEntity)
@@ -69,6 +111,12 @@ interface ProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCustomWords(words: List<CustomWordEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCustomWord(word: CustomWordEntity)
+
+    @Query("DELETE FROM custom_words WHERE id = :id")
+    suspend fun deleteCustomWord(id: String)
+
     @Query("DELETE FROM custom_words")
     suspend fun clearCustomWords()
 
@@ -77,4 +125,62 @@ interface ProgressDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCustomPhrase(phrase: CustomPhraseEntity)
+
+    // Romanian Naturally: 5 Skills
+    @Query("SELECT * FROM skill_metrics")
+    fun getSkillMetricsFlow(): Flow<List<SkillMetricsEntity>>
+
+    @Query("SELECT * FROM skill_metrics")
+    suspend fun getSkillMetrics(): List<SkillMetricsEntity>
+
+    @Query("SELECT * FROM skill_metrics WHERE skillKey = :skillKey")
+    suspend fun getSkillMetric(skillKey: String): SkillMetricsEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSkillMetric(metric: SkillMetricsEntity)
+
+    @Query("DELETE FROM skill_metrics")
+    suspend fun clearSkillMetrics()
+
+    // Romanian Naturally: 6-State Item Tracking
+    @Query("SELECT * FROM natural_item_states")
+    fun getAllItemStatesFlow(): Flow<List<NaturalItemStateEntity>>
+
+    @Query("SELECT * FROM natural_item_states")
+    suspend fun getAllItemStates(): List<NaturalItemStateEntity>
+
+    @Query("SELECT * FROM natural_item_states WHERE itemId = :itemId")
+    suspend fun getItemState(itemId: String): NaturalItemStateEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertItemState(state: NaturalItemStateEntity)
+
+    @Query("DELETE FROM natural_item_states")
+    suspend fun clearItemStates()
+
+    // Romanian Naturally: Lesson Progress
+    @Query("SELECT * FROM natural_lesson_progress")
+    fun getAllLessonProgressFlow(): Flow<List<NaturalLessonProgressEntity>>
+
+    @Query("SELECT * FROM natural_lesson_progress")
+    suspend fun getAllLessonProgress(): List<NaturalLessonProgressEntity>
+
+    @Query("SELECT * FROM natural_lesson_progress WHERE lessonId = :lessonId")
+    suspend fun getLessonProgress(lessonId: String): NaturalLessonProgressEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertLessonProgress(progress: NaturalLessonProgressEntity)
+
+    @Query("DELETE FROM natural_lesson_progress")
+    suspend fun clearLessonProgress()
+
+    // Romanian Naturally: Imported Content Packs
+    @Query("SELECT * FROM imported_content_packs ORDER BY importedAt DESC")
+    suspend fun getImportedPacks(): List<ImportedContentPackEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertImportedPack(pack: ImportedContentPackEntity)
+
+    @Query("DELETE FROM imported_content_packs WHERE packId = :packId")
+    suspend fun deleteImportedPack(packId: String)
 }

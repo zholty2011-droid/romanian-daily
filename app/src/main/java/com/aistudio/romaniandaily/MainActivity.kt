@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
@@ -15,6 +16,8 @@ import androidx.compose.ui.Modifier
 import com.aistudio.romaniandaily.data.repository.RomanianRepository
 import com.aistudio.romaniandaily.ui.RomanianDailyApp
 import com.aistudio.romaniandaily.ui.theme.RomanianDailyTheme
+import com.aistudio.romaniandaily.util.NotificationHelper
+import com.aistudio.romaniandaily.util.ThemePreferences
 import com.aistudio.romaniandaily.util.TtsManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -22,6 +25,7 @@ import kotlinx.coroutines.withContext
 class MainActivity : ComponentActivity() {
     private lateinit var repository: RomanianRepository
     private lateinit var ttsManager: TtsManager
+    private var hasResumedOnce = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,8 +33,13 @@ class MainActivity : ComponentActivity() {
 
         repository = RomanianRepository(this)
         ttsManager = TtsManager(this)
+        NotificationHelper.syncSchedulesIfEnabled(this)
 
         setContent {
+            val systemInDark = isSystemInDarkTheme()
+            var isDarkTheme by remember {
+                mutableStateOf(ThemePreferences.isDarkTheme(this@MainActivity, systemInDark))
+            }
             var isReady by remember { mutableStateOf(false) }
 
             LaunchedEffect(Unit) {
@@ -40,7 +49,7 @@ class MainActivity : ComponentActivity() {
                 isReady = true
             }
 
-            RomanianDailyTheme {
+            RomanianDailyTheme(darkTheme = isDarkTheme) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -50,6 +59,12 @@ class MainActivity : ComponentActivity() {
                         RomanianDailyApp(
                             repository = repository,
                             ttsManager = ttsManager,
+                            isDarkTheme = isDarkTheme,
+                            onToggleTheme = {
+                                val next = !isDarkTheme
+                                isDarkTheme = next
+                                ThemePreferences.setDarkTheme(this@MainActivity, next)
+                            },
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
@@ -61,6 +76,21 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::repository.isInitialized) {
+            repository.refreshPetElapsedTime()
+        }
+        if (hasResumedOnce && ::ttsManager.isInitialized) {
+            ttsManager.refreshDiagnostics()
+        } else {
+            hasResumedOnce = true
+            if (::ttsManager.isInitialized) {
+                ttsManager.checkMediaVolume()
             }
         }
     }

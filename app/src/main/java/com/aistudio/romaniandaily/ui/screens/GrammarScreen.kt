@@ -1,23 +1,35 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.data.model.Example
 import com.aistudio.romaniandaily.data.model.GrammarQuestion
 import com.aistudio.romaniandaily.data.model.GrammarRule
+import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
@@ -27,6 +39,8 @@ fun GrammarRulesOverviewScreen(
     rules: List<GrammarRule>,
     onStartQuiz: () -> Unit,
     onBack: () -> Unit,
+    words: List<Word> = emptyList(),
+    onSpeak: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -63,7 +77,12 @@ fun GrammarRulesOverviewScreen(
             modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            items(rules) { rule ->
+            items(rules, key = { it.day }) { rule ->
+                var expandedExamples by remember(rule.day) { mutableStateOf(false) }
+                val ruleExamples = remember(rule.day, words) {
+                    buildRuleExamples(day = rule.day, words = words, targetCount = 15)
+                }
+
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surface,
@@ -93,10 +112,135 @@ fun GrammarRulesOverviewScreen(
                                 modifier = Modifier.padding(vertical = 2.dp)
                             )
                         }
+
+                        if (ruleExamples.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = 48.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f))
+                                    .clickable { expandedExamples = !expandedExamples }
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Примеры по теме (${ruleExamples.size})",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Icon(
+                                    imageVector = if (expandedExamples) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                                    contentDescription = if (expandedExamples) "Скрыть примеры" else "Показать примеры",
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+
+                            if (expandedExamples) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    ruleExamples.forEachIndexed { idx, ex ->
+                                        GrammarExampleRow(
+                                            index = idx + 1,
+                                            example = ex,
+                                            onClick = { onSpeak(ex.ro) }
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+private fun buildRuleExamples(
+    day: Int,
+    words: List<Word>,
+    targetCount: Int = 15
+): List<Example> {
+    if (words.isEmpty()) return emptyList()
+    val dayWords = words.filter { it.day == day }
+    val otherWords = words.filter { it.day != day }
+    val collected = LinkedHashMap<String, Example>()
+
+    fun addExample(ex: Example) {
+        if (ex.ro.isNotBlank() && !collected.containsKey(ex.ro)) {
+            collected[ex.ro] = ex
+        }
+    }
+
+    dayWords.forEach { w ->
+        w.examples.forEach { addExample(it) }
+        RomanianWordForms.getDeclinedSentenceExamples(w.word, w.forms).forEach { addExample(it) }
+    }
+    if (collected.size < targetCount) {
+        val rotated = otherWords.drop((day * 5) % otherWords.size.coerceAtLeast(1)) +
+            otherWords.take((day * 5) % otherWords.size.coerceAtLeast(1))
+        for (w in rotated) {
+            if (collected.size >= targetCount) break
+            w.examples.forEach { if (collected.size < targetCount) addExample(it) }
+            if (collected.size < targetCount) {
+                RomanianWordForms.getDeclinedSentenceExamples(w.word, w.forms)
+                    .forEach { if (collected.size < targetCount) addExample(it) }
+            }
+        }
+    }
+    return collected.values.take(targetCount)
+}
+
+@Composable
+private fun GrammarExampleRow(
+    index: Int,
+    example: Example,
+    onClick: () -> Unit
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(scheme.surfaceVariant.copy(alpha = 0.45f))
+            .border(1.dp, scheme.outline.copy(alpha = 0.5f), RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = "$index.",
+            style = MaterialTheme.typography.labelMedium,
+            color = scheme.primary,
+            fontWeight = FontWeight.Bold
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = example.ro,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Bold
+                ),
+                color = scheme.onSurface
+            )
+            if (example.ru.isNotEmpty()) {
+                Text(
+                    text = example.ru,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant
+                )
+            }
+        }
+        Icon(
+            imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+            contentDescription = "Озвучить пример",
+            tint = scheme.primary,
+            modifier = Modifier.size(18.dp)
+        )
     }
 }
 
@@ -288,7 +432,11 @@ fun DailyGrammarStepScreen(
     questions: List<GrammarQuestion>,
     onFinishStep: () -> Unit,
     onBack: () -> Unit,
-    finishButtonText: String = "Далее: Предложения",
+    onSkipStep: (() -> Unit)? = null,
+    ruleExamples: List<Example> = emptyList(),
+    onSpeak: (String) -> Unit = {},
+    stepLabel: String = "День $currentDay • Грамматика",
+    finishButtonText: String = "Далее: Глагол дня",
     modifier: Modifier = Modifier
 ) {
     var showingRule by remember { mutableStateOf(rule != null) }
@@ -303,7 +451,7 @@ fun DailyGrammarStepScreen(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                TopBackButton(onBack = onBack)
+                TopBackButton(onBack = onBack, onSkip = onSkipStep)
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -311,7 +459,7 @@ fun DailyGrammarStepScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "День $currentDay • Шаг 3/4: Грамматика",
+                        text = stepLabel,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -345,8 +493,9 @@ fun DailyGrammarStepScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
                         .padding(20.dp),
-                    verticalArrangement = Arrangement.Center
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
                         text = "ПРАВИЛО ДНЯ",
@@ -355,7 +504,6 @@ fun DailyGrammarStepScreen(
                         color = MaterialTheme.colorScheme.primary,
                         letterSpacing = 1.sp
                     )
-                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = rule.title,
                         style = MaterialTheme.typography.headlineMedium.copy(
@@ -364,21 +512,37 @@ fun DailyGrammarStepScreen(
                         ),
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
 
                     rule.notes.forEach { note ->
                         Surface(
                             shape = RoundedCornerShape(12.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp)
+                            modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
                                 text = "• $note",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                            )
+                        }
+                    }
+
+                    if (ruleExamples.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "ПРИМЕРЫ ПО ТЕМЕ (${ruleExamples.size})",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 0.8.sp
+                        )
+                        ruleExamples.forEachIndexed { idx, ex ->
+                            GrammarExampleRow(
+                                index = idx + 1,
+                                example = ex,
+                                onClick = { onSpeak(ex.ro) }
                             )
                         }
                     }
@@ -462,9 +626,12 @@ fun DailyGrammarStepScreen(
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TopBackButton(onBack = {
-                if (rule != null) showingRule = true else onBack()
-            })
+            TopBackButton(
+                onBack = {
+                    if (rule != null) showingRule = true else onBack()
+                },
+                onSkip = onSkipStep
+            )
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -472,7 +639,7 @@ fun DailyGrammarStepScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "День $currentDay • Шаг 3/4: Грамматика",
+                    text = stepLabel,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -492,6 +659,7 @@ fun DailyGrammarStepScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
+                .verticalScroll(rememberScrollState())
                 .padding(vertical = 10.dp),
             verticalArrangement = Arrangement.Center
         ) {
@@ -591,7 +759,7 @@ fun DailyGrammarStepScreen(
                 )
             ) {
                 Text(
-                    text = if (isLastQuestion) "Далее: Предложения" else "Следующий вопрос",
+                    text = if (isLastQuestion) finishButtonText else "Следующий вопрос",
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp
                 )

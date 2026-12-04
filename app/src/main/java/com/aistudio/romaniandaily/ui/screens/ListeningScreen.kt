@@ -24,8 +24,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.TopBackButton
+import com.aistudio.romaniandaily.ui.components.WordFormsInlineBar
 import com.aistudio.romaniandaily.ui.theme.*
 
 data class ListeningQuizItem(
@@ -40,13 +42,19 @@ fun ListeningScreen(
     onAnswer: (wordId: String, isCorrect: Boolean) -> Unit,
     onBack: () -> Unit,
     onFinish: (() -> Unit)? = null,
+    onSkipStep: (() -> Unit)? = null,
+    stepTitle: String? = null,
     finishButtonText: String = "Вернуться в меню",
-    maxQuestions: Int = 12,
+    maxQuestions: Int = 18,
+    prioritizeFirst: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val items = remember(wordsPool, maxQuestions) {
-        val shuffled = wordsPool.shuffled()
-        val questions = shuffled.take(maxQuestions)
+    val items = remember(wordsPool, maxQuestions, prioritizeFirst) {
+        val questions = if (prioritizeFirst) {
+            wordsPool.take(maxQuestions).shuffled()
+        } else {
+            wordsPool.shuffled().take(maxQuestions)
+        }
         questions.map { target ->
             val wrong = wordsPool.filter { it.id != target.id }.shuffled().take(3)
             val allOptions = (wrong + target).shuffled()
@@ -106,16 +114,17 @@ fun ListeningScreen(
 
     val item = items[currentIndex]
     val correctIndex = item.options.indexOfFirst { it.id == item.word.id }
+    LaunchedEffect(currentIndex) {
+        scrollState.scrollTo(0)
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 18.dp, vertical = 12.dp)
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            TopBackButton(onBack = onBack)
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            TopBackButton(onBack = onBack, title = stepTitle ?: "", onSkip = onSkipStep)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -137,7 +146,17 @@ fun ListeningScreen(
             }
 
             ProgressBar(progress = (currentIndex + 1).toFloat() / items.size.toFloat())
+        }
 
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scrollState),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
             // Listening Audio Card
             Surface(
                 shape = RoundedCornerShape(24.dp),
@@ -198,6 +217,15 @@ fun ListeningScreen(
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
+                        val isRomanian = !item.word.id.startsWith("en-") && !item.word.id.startsWith("de-")
+                        val wordForms = item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null
+                        if (wordForms != null) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            WordFormsInlineBar(
+                                forms = wordForms,
+                                onSpeak = onSpeak
+                            )
+                        }
                     }
                 }
             }
@@ -256,18 +284,20 @@ fun ListeningScreen(
                     }
                 }
             }
+
+            Spacer(modifier = Modifier.height(6.dp))
         }
 
-        // Bottom Action Button
+        // Fixed Bottom Action Button (always visible)
         if (isAnswered) {
+            Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = {
                     currentIndex++
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp)
-                    .padding(top = 16.dp),
+                    .height(52.dp),
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
@@ -280,8 +310,6 @@ fun ListeningScreen(
                     fontSize = 16.sp
                 )
             }
-        } else {
-            Spacer(modifier = Modifier.height(68.dp))
         }
     }
 }

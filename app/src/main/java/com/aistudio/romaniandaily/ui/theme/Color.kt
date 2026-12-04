@@ -51,3 +51,21 @@ val DangerContainerDark = Color(0xFF41201F)
 val FlagBlue = Color(0xFF002B7F)
 val FlagYellow = Color(0xFFFCD116)
 val FlagRed = Color(0xFFCE1126)
+
+// Совместимые семантические токены в палитре «Albastru»
+val GoodGreenLight = SuccessLight
+val GoodGreenSoftLight = SuccessContainerLight
+val BadRedLight = DangerLight
+val BadRedSoftLight = DangerContainerLight
+
+val QuizletBlue = PrimaryLight
+val QuizletBlueSoft = PrimaryContainerLight
+val QuizletGreen = SuccessLight
+val QuizletGreenSoft = SuccessContainerLight
+val QuizletGreenDark = Color(0xFF146336)
+val QuizletCoral = DangerLight
+val QuizletCoralSoft = DangerContainerLight
+val QuizletCoralDark = Color(0xFF991B1B)
+val QuizletYellow = FlagYellow
+val QuizletYellowSoft = SecondaryContainerLight
+val QuizletYellowDark = SecondaryLight

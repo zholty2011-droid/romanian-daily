@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.ui.components.ReminderSettingsCard
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
 import kotlin.math.roundToInt
@@ -27,6 +28,7 @@ fun SettingsScreen(
     onToggleTheme: () -> Unit,
     onResetProgress: () -> Unit,
     onBack: () -> Unit,
+    petName: String = "",
     modifier: Modifier = Modifier
 ) {
     var rate by remember { mutableFloatStateOf(currentSpeechRate) }
@@ -145,6 +147,8 @@ fun SettingsScreen(
                 )
             }
         }
+
+        ReminderSettingsCard(petName = petName)
 
         // Reset progress Card
         Surface(

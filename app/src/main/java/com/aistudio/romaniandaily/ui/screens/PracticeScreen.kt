@@ -13,12 +13,18 @@ import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.ShortText
 import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.Inventory2
+import androidx.compose.material.icons.rounded.LinearScale
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.Replay
@@ -60,6 +66,14 @@ fun PracticeScreen(
     onStartPhrases: () -> Unit,
     onStartExam: () -> Unit,
     onRetryWrong: () -> Unit,
+    onStartPairs: () -> Unit = {},
+    onStartPronunciation: () -> Unit = {},
+    onStartVerbs: () -> Unit = {},
+    onStartNumbers: () -> Unit = {},
+    onStartNaturalHub: () -> Unit = {},
+    onStartStories: () -> Unit = {},
+    onStartPhraseExpansion: () -> Unit = {},
+    onStartContentPacks: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var isRoToRu by remember { mutableStateOf(true) }
@@ -174,9 +188,19 @@ fun PracticeScreen(
             )
             ListDivider()
             ListRow(
+                icon = Icons.Rounded.GridView,
+                title = "Подбор пар",
+                subtitle = "Соедини слова с переводом на время",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = onStartPairs,
+                testTag = "btn_pairs_game"
+            )
+            ListDivider()
+            ListRow(
                 icon = Icons.Rounded.Spellcheck,
                 title = "Написание по-румынски",
-                subtitle = "Буквы и диакритика: ă â î ș ț",
+                subtitle = "Буквы ă â î ș ț и склонения слов дня",
                 tint = AppPalette.success,
                 iconBackground = AppPalette.successContainer,
                 onClick = { onStartWrite(false) },
@@ -186,7 +210,7 @@ fun PracticeScreen(
             ListRow(
                 icon = Icons.Rounded.Edit,
                 title = "Написать перевод",
-                subtitle = "Румынское слово → русский перевод",
+                subtitle = "Склонения, формы и перевод",
                 tint = AppPalette.success,
                 iconBackground = AppPalette.successContainer,
                 onClick = { onStartWrite(true) },
@@ -196,7 +220,7 @@ fun PracticeScreen(
             ListRow(
                 icon = Icons.AutoMirrored.Rounded.ShortText,
                 title = "Примеры дня",
-                subtitle = "Предложения с контекстом и озвучкой",
+                subtitle = "Предложения со склонёнными словами и озвучкой",
                 tint = AppPalette.success,
                 iconBackground = AppPalette.successContainer,
                 onClick = { onStartExamplesDay(false) },
@@ -223,11 +247,21 @@ fun PracticeScreen(
             ListRow(
                 icon = Icons.Rounded.Headphones,
                 title = "Аудирование",
-                subtitle = "Слушай и выбирай слово",
+                subtitle = "18 заданий · слушай и выбирай слово",
                 tint = scheme.tertiary,
                 iconBackground = scheme.tertiaryContainer,
                 onClick = onStartListening,
                 testTag = "btn_listening"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Mic,
+                title = "Произношение",
+                subtitle = "Говори вслух с проверкой микрофоном",
+                tint = scheme.tertiary,
+                iconBackground = scheme.tertiaryContainer,
+                onClick = onStartPronunciation,
+                testTag = "btn_pronunciation"
             )
             ListDivider()
             ListRow(
@@ -275,9 +309,67 @@ fun PracticeScreen(
             ListRow(
                 icon = Icons.AutoMirrored.Rounded.MenuBook,
                 title = "Грамматика по дням",
-                subtitle = "Справочник правил",
+                subtitle = "Справочник правил и по 15 примеров к теме",
                 onClick = onStartGrammarOverview,
                 testTag = "btn_grammar_rules"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Translate,
+                title = "Глаголы дня",
+                subtitle = "Спряжение в настоящем, прошлом и будущем",
+                onClick = onStartVerbs,
+                testTag = "btn_verbs"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Calculate,
+                title = "Числа и цены",
+                subtitle = "Счёт, время и покупки на рынке",
+                onClick = onStartNumbers,
+                testTag = "btn_numbers"
+            )
+        }
+
+        // Romanian Naturally
+        SectionLabel("Romanian Naturally")
+        AppCard {
+            ListRow(
+                icon = Icons.Rounded.AutoAwesome,
+                title = "Естественный курс (A0–B1)",
+                subtitle = "Уроки с контекстом, историями и диагностикой",
+                onClick = onStartNaturalHub,
+                testTag = "btn_natural_hub"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.AutoMirrored.Rounded.MenuBook,
+                title = "Мини-истории",
+                subtitle = "Чтение и понимание на слух по уровням",
+                tint = scheme.tertiary,
+                iconBackground = scheme.tertiaryContainer,
+                onClick = onStartStories,
+                testTag = "btn_stories"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.LinearScale,
+                title = "Цепочки фраз",
+                subtitle = "От короткого ядра к живой фразе",
+                tint = AppPalette.success,
+                iconBackground = AppPalette.successContainer,
+                onClick = onStartPhraseExpansion,
+                testTag = "btn_phrase_expansion"
+            )
+            ListDivider()
+            ListRow(
+                icon = Icons.Rounded.Inventory2,
+                title = "Контент-паки",
+                subtitle = "Импорт и управление учебными модулями",
+                tint = scheme.secondary,
+                iconBackground = scheme.secondaryContainer,
+                onClick = onStartContentPacks,
+                testTag = "btn_content_packs"
             )
         }
 

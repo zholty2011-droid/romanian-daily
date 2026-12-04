@@ -15,10 +15,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
+import com.aistudio.romaniandaily.ui.components.WordFormsPanel
 import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
@@ -29,6 +33,7 @@ fun LessonScreen(
     onMarkWord: (wordId: String, isKnown: Boolean) -> Unit,
     onFinishStep: () -> Unit,
     onBack: () -> Unit,
+    onSkipStep: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     if (words.isEmpty()) {
@@ -60,7 +65,7 @@ fun LessonScreen(
     ) {
         // Top Section: Back button, Step counter, Progress
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TopBackButton(onBack = onBack)
+            TopBackButton(onBack = onBack, onSkip = onSkipStep)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -91,7 +96,8 @@ fun LessonScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(24.dp),
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Column(
@@ -126,7 +132,17 @@ fun LessonScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(26.dp))
+                    val isRomanian = !word.id.startsWith("en-") && !word.id.startsWith("de-")
+                    val wordForms = word.forms ?: if (isRomanian) RomanianWordForms.getForms(word.word) else null
+                    if (wordForms != null) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        WordFormsPanel(
+                            forms = wordForms,
+                            onSpeak = onSpeak
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(22.dp))
 
                     if (isRevealed) {
                         Text(

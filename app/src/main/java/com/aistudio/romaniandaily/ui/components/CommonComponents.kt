@@ -14,9 +14,11 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Pets
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DarkMode
@@ -24,6 +26,7 @@ import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,6 +44,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.data.model.WordForms
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.theme.*
 
 // ---------------------------------------------------------------------------
@@ -53,6 +58,8 @@ fun AppHeader(
     isDarkTheme: Boolean,
     onToggleTheme: () -> Unit,
     onTitleClick: () -> Unit,
+    coins: Int = 0,
+    onPetClick: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -93,11 +100,29 @@ fun AppHeader(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+                    .clickable(onClick = onPetClick)
+                    .padding(horizontal = 9.dp, vertical = 6.dp)
+                    .testTag("header_coins_badge")
+            ) {
+                Text(text = "🪙", fontSize = 13.sp)
+                Text(
+                    text = "$coins",
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(start = 8.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)
+                    .padding(start = 8.dp, end = 10.dp, top = 6.dp, bottom = 6.dp)
                     .testTag("streak_badge")
             ) {
                 Icon(
@@ -176,6 +201,7 @@ private data class NavTab(
 
 private val navTabs = listOf(
     NavTab("home", "Сегодня", Icons.Rounded.Home, Icons.Outlined.Home, "nav_home"),
+    NavTab("pet", "Питомец", Icons.Rounded.Pets, Icons.Outlined.Pets, "nav_pet"),
     NavTab("practice", "Практика", Icons.Rounded.FitnessCenter, Icons.Outlined.FitnessCenter, "nav_practice"),
     NavTab("dictionary", "Словарь", Icons.AutoMirrored.Rounded.MenuBook, Icons.AutoMirrored.Rounded.MenuBook, "nav_dictionary"),
     NavTab("stats", "Прогресс", Icons.Rounded.BarChart, Icons.Outlined.BarChart, "nav_stats")
@@ -208,8 +234,11 @@ fun AppBottomNavigation(
                     label = {
                         Text(
                             text = tab.label,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp),
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis
                         )
                     },
                     colors = NavigationBarItemDefaults.colors(
@@ -333,12 +362,14 @@ fun SpeakerButton(
 fun TopBackButton(
     onBack: () -> Unit,
     title: String = "",
+    onSkip: (() -> Unit)? = null,
+    skipText: String = "Пропустить",
     modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Box(
             modifier = Modifier
@@ -363,8 +394,24 @@ fun TopBackButton(
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
+        } else if (onSkip != null) {
+            Spacer(modifier = Modifier.weight(1f))
+        }
+        if (onSkip != null) {
+            TextButton(
+                onClick = onSkip,
+                modifier = Modifier.testTag("skip_step_button")
+            ) {
+                Text(
+                    text = skipText,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1
+                )
+            }
         }
     }
 }
@@ -686,6 +733,547 @@ private fun OptFlowRow(
                         onClick = { onSelect(ch) }
                     )
                 }
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Двойная скорость озвучки и таблицы словоформ (склонение / артикли / числа)
+// ---------------------------------------------------------------------------
+
+@Composable
+fun DualSpeedAudioBar(
+    onSpeakNormal: () -> Unit,
+    onSpeakSlow: () -> Unit,
+    normalLabel: String = "Обычно",
+    slowLabel: String = "Медленно",
+    modifier: Modifier = Modifier
+) {
+    val scheme = MaterialTheme.colorScheme
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Surface(
+            onClick = onSpeakNormal,
+            shape = RoundedCornerShape(14.dp),
+            color = scheme.primaryContainer,
+            modifier = Modifier
+                .weight(1f)
+                .height(48.dp)
+                .testTag("btn_speak_normal")
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                    contentDescription = normalLabel,
+                    tint = scheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = normalLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = scheme.onPrimaryContainer,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+
+        Surface(
+            onClick = onSpeakSlow,
+            shape = RoundedCornerShape(14.dp),
+            color = scheme.surfaceVariant,
+            modifier = Modifier
+                .weight(1f)
+                .height(48.dp)
+                .border(1.dp, scheme.outline.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+                .testTag("btn_speak_slow")
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.SlowMotionVideo,
+                    contentDescription = slowLabel,
+                    tint = scheme.onSurface,
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = slowLabel,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = scheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun WordFormsPanel(
+    forms: WordForms,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scheme = MaterialTheme.colorScheme
+    val stackSgPl = forms.kind == "verb" ||
+        forms.singular.length > 16 ||
+        forms.plural.length > 16
+    val showDefSection = forms.kind != "noun"
+    val hasDefSg = showDefSection && forms.definiteSg.isNotEmpty()
+    val hasDefPl = showDefSection && forms.definitePl.isNotEmpty() && !forms.definitePl.startsWith("—")
+    val defSgLabel = when (forms.kind) {
+        "adj" -> "${forms.defLabel} (м.р.)"
+        "verb", "pron" -> forms.defLabel
+        else -> "${forms.defLabel} (ед.)"
+    }
+    val defPlLabel = if (forms.kind == "adj") {
+        "${forms.defLabel} (ж.р.)"
+    } else {
+        "${forms.defLabel} (мн.)"
+    }
+    val stackDef = forms.kind == "verb" ||
+        forms.definiteSg.length > 16 ||
+        forms.definitePl.length > 16
+
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = scheme.surfaceVariant.copy(alpha = 0.45f),
+        modifier = modifier
+            .fillMaxWidth()
+            .border(1.dp, scheme.outline.copy(alpha = 0.7f), RoundedCornerShape(18.dp))
+            .testTag("word_forms_panel")
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = forms.headerRu,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                if (forms.genderRu.isNotEmpty()) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(scheme.primaryContainer)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = forms.genderRu,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = scheme.onPrimaryContainer
+                        )
+                    }
+                }
+            }
+
+            if (stackSgPl) {
+                WordFormCell(
+                    label = forms.sgLabel,
+                    value = forms.singular,
+                    onClick = { onSpeak(forms.singular) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (forms.plural.isNotEmpty()) {
+                    WordFormCell(
+                        label = forms.plLabel,
+                        value = forms.plural,
+                        onClick = {
+                            if (!forms.plural.startsWith("—")) onSpeak(forms.plural)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    WordFormCell(
+                        label = forms.sgLabel,
+                        value = forms.singular,
+                        onClick = { onSpeak(forms.singular) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                    WordFormCell(
+                        label = forms.plLabel,
+                        value = forms.plural,
+                        onClick = {
+                            if (!forms.plural.startsWith("—")) onSpeak(forms.plural)
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    )
+                }
+            }
+
+            val caseForms = RomanianWordForms.getCaseDeclensions(forms)
+
+            if (hasDefSg || hasDefPl) {
+                if (stackDef || !hasDefSg || !hasDefPl) {
+                    if (hasDefSg) {
+                        WordFormCell(
+                            label = defSgLabel,
+                            value = forms.definiteSg,
+                            highlighted = true,
+                            onClick = { onSpeak(forms.definiteSg) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    if (hasDefPl) {
+                        WordFormCell(
+                            label = defPlLabel,
+                            value = forms.definitePl,
+                            highlighted = true,
+                            onClick = { onSpeak(forms.definitePl) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        WordFormCell(
+                            label = defSgLabel,
+                            value = forms.definiteSg,
+                            highlighted = true,
+                            onClick = { onSpeak(forms.definiteSg) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+                        WordFormCell(
+                            label = defPlLabel,
+                            value = forms.definitePl,
+                            highlighted = true,
+                            onClick = { onSpeak(forms.definitePl) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+                    }
+                }
+            }
+
+            if (caseForms != null) {
+                val (genSg, genPl) = caseForms
+                val stackCase = genSg.length > 16 || genPl.length > 16
+                if (stackCase || genSg.isEmpty() || genPl.isEmpty()) {
+                    if (genSg.isNotEmpty()) {
+                        WordFormCell(
+                            label = "Род./Дат. (ед.)",
+                            value = genSg,
+                            onClick = { onSpeak(genSg) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                    if (genPl.isNotEmpty()) {
+                        WordFormCell(
+                            label = "Род./Дат. (мн.)",
+                            value = genPl,
+                            onClick = { onSpeak(genPl) },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        WordFormCell(
+                            label = "Род./Дат. (ед.)",
+                            value = genSg,
+                            onClick = { onSpeak(genSg) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+                        WordFormCell(
+                            label = "Род./Дат. (мн.)",
+                            value = genPl,
+                            onClick = { onSpeak(genPl) },
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WordFormCell(
+    label: String,
+    value: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    highlighted: Boolean = false
+) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier = modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .clip(shape)
+            .background(if (highlighted) scheme.primaryContainer.copy(alpha = 0.55f) else scheme.surface)
+            .border(1.dp, scheme.outline.copy(alpha = 0.6f), shape)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = scheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleSmall.copy(
+                fontFamily = FontFamily.Serif,
+                lineHeight = 20.sp
+            ),
+            fontWeight = FontWeight.Bold,
+            color = if (highlighted) scheme.onPrimaryContainer else scheme.onSurface
+        )
+    }
+}
+
+@Composable
+fun WordFormsInlineBar(
+    forms: WordForms,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val scheme = MaterialTheme.colorScheme
+    val items = buildList {
+        add(forms.sgLabel to forms.singular)
+        if (forms.plural.isNotEmpty() && !forms.plural.startsWith("—")) {
+            add(forms.plLabel to forms.plural)
+        }
+        if (forms.kind == "adj") {
+            if (forms.definiteSg.isNotEmpty()) {
+                add("${forms.defLabel} (м.р.)" to forms.definiteSg)
+            }
+            if (forms.definitePl.isNotEmpty() && !forms.definitePl.startsWith("—")) {
+                add("${forms.defLabel} (ж.р.)" to forms.definitePl)
+            }
+        } else if (forms.kind != "noun" && forms.definiteSg.isNotEmpty()) {
+            add(forms.defLabel to forms.definiteSg)
+        }
+    }
+    val useCompactRow = forms.kind != "verb" && items.size <= 3 && items.all { it.second.length <= 14 }
+
+    if (useCompactRow) {
+        Row(
+            modifier = modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally)
+        ) {
+            items.forEach { (label, formText) ->
+                val shape = RoundedCornerShape(12.dp)
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clip(shape)
+                        .background(scheme.surfaceVariant.copy(alpha = 0.6f))
+                        .border(1.dp, scheme.outline.copy(alpha = 0.6f), shape)
+                        .clickable { onSpeak(formText) }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        text = formText,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            lineHeight = 17.sp
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.primary,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+    } else {
+        Column(
+            modifier = modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            items.forEach { (label, formText) ->
+                val shape = RoundedCornerShape(12.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .clip(shape)
+                        .background(scheme.surfaceVariant.copy(alpha = 0.6f))
+                        .border(1.dp, scheme.outline.copy(alpha = 0.6f), shape)
+                        .clickable { onSpeak(formText) }
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = formText,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            lineHeight = 18.sp
+                        ),
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.primary
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DeclinedSentencesSection(
+    word: String,
+    forms: WordForms?,
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val declinedExamples = androidx.compose.runtime.remember(word, forms) {
+        RomanianWordForms.getDeclinedSentenceExamples(word, forms)
+    }
+    if (declinedExamples.isEmpty()) return
+
+    val scheme = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = "ПРЕДЛОЖЕНИЯ СО СКЛОНЁННЫМИ СЛОВАМИ",
+            style = MaterialTheme.typography.labelSmall,
+            color = scheme.primary
+        )
+        declinedExamples.forEach { ex ->
+            val shape = RoundedCornerShape(14.dp)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clip(shape)
+                    .background(scheme.surfaceVariant.copy(alpha = 0.45f))
+                    .border(1.dp, scheme.outline.copy(alpha = 0.6f), shape)
+                    .clickable { onSpeak(ex.ro) }
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = ex.ro,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = 20.sp
+                        ),
+                        color = scheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = ex.ru,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                }
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                    contentDescription = "Озвучить предложение",
+                    tint = scheme.primary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun SentenceWordFormsSection(
+    sentence: String,
+    onSpeak: (String) -> Unit,
+    excludeWordForms: WordForms? = null,
+    modifier: Modifier = Modifier
+) {
+    val extracted = androidx.compose.runtime.remember(sentence, excludeWordForms) {
+        RomanianWordForms.extractNounsFromSentence(sentence, limit = 5)
+            .filter { (_, f) -> excludeWordForms == null || f.singular != excludeWordForms.singular }
+    }
+    if (extracted.isEmpty()) return
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = "СКЛОНЁННЫЕ СЛОВА В ПРЕДЛОЖЕНИИ",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        extracted.forEach { (base, forms) ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "$base (${forms.genderRu})",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                WordFormsInlineBar(forms = forms, onSpeak = onSpeak)
             }
         }
     }

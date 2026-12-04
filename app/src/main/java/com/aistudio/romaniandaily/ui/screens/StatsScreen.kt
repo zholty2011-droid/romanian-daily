@@ -20,6 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.data.local.NaturalItemStateEntity
+import com.aistudio.romaniandaily.data.model.LearningItemState
+import com.aistudio.romaniandaily.data.model.SkillMetricSummary
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
 import java.text.SimpleDateFormat
@@ -35,6 +38,8 @@ fun StatsScreen(
     dueSrsCount: Int,
     wrongCount: Int,
     studyDays: Set<String>,
+    skillMetrics: List<SkillMetricSummary> = emptyList(),
+    itemStates: List<NaturalItemStateEntity> = emptyList(),
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -51,7 +56,7 @@ fun StatsScreen(
         TopBackButton(onBack = onBack)
 
         Text(
-            text = "Статистика",
+            text = "Статистика и навыки",
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.onBackground
         )
@@ -72,7 +77,7 @@ fun StatsScreen(
             ) {
                 Column {
                     Text(
-                        text = "УДАРНЫЙ РЕЖИМ",
+                        text = "АКТИВНОСТЬ",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.secondary,
@@ -106,9 +111,156 @@ fun StatsScreen(
             )
             StatMetricTile(
                 title = "Точность",
-                value = "$accuracy%",
+                value = if (attempts >= 3) "$accuracy%" else "—",
                 modifier = Modifier.weight(1f)
             )
+        }
+
+        // 5 Separate Skills (Romanian Naturally Section 17)
+        if (skillMetrics.isNotEmpty()) {
+            Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("stats_five_skills_card"),
+                shadowElevation = 1.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Text(
+                        text = "ПЯТЬ ОТДЕЛЬНЫХ НАВЫКОВ",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = QuizletBlue,
+                        letterSpacing = 1.sp
+                    )
+
+                    skillMetrics.forEach { metric ->
+                        val pct = metric.accuracyPercent
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = metric.skill.titleRu,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = if (pct != null) "$pct% (${metric.correct}/${metric.attempts})"
+                                    else "Недостаточно данных (${metric.attempts}/3)",
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = when {
+                                        pct == null -> MaterialTheme.colorScheme.onSurfaceVariant
+                                        pct >= 75 -> QuizletGreenDark
+                                        pct >= 50 -> QuizletYellowDark
+                                        else -> QuizletCoralDark
+                                    }
+                                )
+                            }
+                            Text(
+                                text = metric.skill.descriptionRu,
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            LinearProgressIndicator(
+                                progress = { (pct ?: 0) / 100f },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(7.dp)
+                                    .clip(CircleShape),
+                                color = when {
+                                    pct == null -> MaterialTheme.colorScheme.surfaceVariant
+                                    pct >= 75 -> QuizletGreen
+                                    pct >= 50 -> QuizletYellow
+                                    else -> QuizletCoral
+                                },
+                                trackColor = MaterialTheme.colorScheme.surfaceVariant
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = QuizletBlueSoft,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "Как считается: каждый навык учитывается отдельно (минимум 3 попытки для оценки). Результаты показывают прогресс внутри приложения и не являются официальной сертификацией CEFR.",
+                            fontSize = 11.sp,
+                            color = QuizletBlue,
+                            lineHeight = 15.sp,
+                            modifier = Modifier.padding(10.dp)
+                        )
+                    }
+                }
+            }
+        }
+
+        // 6 Learning Item States Breakdown (Section 9.1)
+        if (itemStates.isNotEmpty()) {
+            val stateCounts = remember(itemStates) {
+                LearningItemState.entries.associateWith { st ->
+                    itemStates.count { it.state.equals(st.key, ignoreCase = true) }
+                }
+            }
+            Surface(
+                shape = RoundedCornerShape(22.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("stats_item_states_card"),
+                shadowElevation = 1.dp
+            ) {
+                Column(
+                    modifier = Modifier.padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "СОСТОЯНИЯ УЧЕБНЫХ ЭЛЕМЕНТОВ",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = QuizletBlue,
+                        letterSpacing = 1.sp
+                    )
+                    Text(
+                        text = "Статус «Освоен» присваивается только после подтверждения в нескольких разных контекстах.",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    LearningItemState.entries.forEach { state ->
+                        val count = stateCounts[state] ?: 0
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "${state.titleRu} (${state.key})",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = "$count",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = if (state == LearningItemState.MASTERED && count > 0) QuizletGreenDark else QuizletBlue
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         // Repetition System Card
@@ -130,7 +282,7 @@ fun StatsScreen(
                     letterSpacing = 1.sp
                 )
                 Text(
-                    text = "1 → 3 → 7 → 14 → 30 → 60 дней",
+                    text = "5 мин → 1 → 2 → 4 → 7 → 14+ дней",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -167,7 +319,6 @@ fun StatsScreen(
                 )
                 Spacer(modifier = Modifier.height(14.dp))
 
-                // Build 8 weeks calendar grid (56 days)
                 CalendarHeatmap(studyDays = studyDays)
             }
         }

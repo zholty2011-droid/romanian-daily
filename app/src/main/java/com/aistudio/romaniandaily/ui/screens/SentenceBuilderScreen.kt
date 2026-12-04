@@ -42,7 +42,10 @@ fun SentenceBuilderScreen(
     wordsPool: List<Word>,
     onSpeak: (String) -> Unit,
     onBack: () -> Unit,
+    onAnswer: ((sentenceRo: String, isCorrect: Boolean) -> Unit)? = null,
     onFinish: (() -> Unit)? = null,
+    onSkipStep: (() -> Unit)? = null,
+    stepTitle: String? = null,
     finishButtonText: String = "Вернуться в меню",
     maxPuzzles: Int = 10,
     modifier: Modifier = Modifier
@@ -52,8 +55,8 @@ fun SentenceBuilderScreen(
         val list = mutableListOf<SentencePuzzle>()
         wordsPool.forEach { word ->
             word.examples.forEach { ex ->
-                val cleanRo = ex.ro.trim().replace(Regex("[.,!?]"), "")
-                val tokens = cleanRo.split("\\s+".toRegex()).filter { it.isNotBlank() }
+                val cleanRo = ex.ro.trim().replace(Regex("[.,!?:;\"'«»]"), "")
+                val tokens = cleanRo.split("\\s+".toRegex()).filter { it.isNotBlank() }.map { it.lowercase() }
                 if (tokens.size in 3..8) {
                     list.add(
                         SentencePuzzle(
@@ -68,10 +71,10 @@ fun SentenceBuilderScreen(
         }
         if (list.isEmpty()) {
             listOf(
-                SentencePuzzle("Bună ziua, cum sunteți?", "Добрый день, как вы поживаете?", "Бунэ зиуа, кум сунтець?", listOf("Bună", "ziua", "cum", "sunteți")),
-                SentencePuzzle("O cafea vă rog frumos", "Кофе, пожалуйста", "О кафеа вэ рог фрумос", listOf("O", "cafea", "vă", "rog", "frumos")),
-                SentencePuzzle("Unde este stația de tren?", "Где находится вокзал?", "Унде есте стация де трен?", listOf("Unde", "este", "stația", "de", "tren")),
-                SentencePuzzle("Eu învăț limba română zilnic", "Я учу румынский язык ежедневно", "Еу ынвэц лимба ромынэ зилник", listOf("Eu", "învăț", "limba", "română", "zilnic"))
+                SentencePuzzle("Bună ziua, cum sunteți?", "Добрый день, как вы поживаете?", "Бунэ зиуа, кум сунтець?", listOf("bună", "ziua", "cum", "sunteți")),
+                SentencePuzzle("O cafea vă rog frumos", "Кофе, пожалуйста", "О кафеа вэ рог фрумос", listOf("o", "cafea", "vă", "rog", "frumos")),
+                SentencePuzzle("Unde este stația de tren?", "Где находится вокзал?", "Унде есте стация де трен?", listOf("unde", "este", "stația", "de", "tren")),
+                SentencePuzzle("Eu învăț limba română zilnic", "Я учу румынский язык ежедневно", "Еу ынвэц лимба ромынэ зилник", listOf("eu", "învăț", "limba", "română", "zilnic"))
             )
         } else {
             list.shuffled().take(maxPuzzles)
@@ -88,7 +91,7 @@ fun SentenceBuilderScreen(
     fun loadPuzzle(index: Int) {
         if (index < puzzles.size) {
             val p = puzzles[index]
-            val indexed = p.words.mapIndexed { i, w -> Pair(i, w) }.shuffled()
+            val indexed = p.words.mapIndexed { i, w -> Pair(i, w.lowercase()) }.shuffled()
             availableTokens = indexed
             userSelectedTokens = emptyList()
             isChecked = false
@@ -123,69 +126,99 @@ fun SentenceBuilderScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(28.dp))
-            Button(
-                onClick = {
-                    currentIndex = 0
-                    correctCount = 0
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = CircleShape
-            ) {
-                Text("Пройти ещё раз", fontWeight = FontWeight.Bold)
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            OutlinedButton(
-                onClick = {
-                    if (onFinish != null) onFinish() else onBack()
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = CircleShape
-            ) {
-                Text(finishButtonText)
+            if (onFinish != null) {
+                Button(
+                    onClick = onFinish,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .testTag("sentence_builder_finish_step"),
+                    shape = CircleShape
+                ) {
+                    Text(finishButtonText, fontWeight = FontWeight.Bold)
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = {
+                        currentIndex = 0
+                        correctCount = 0
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = CircleShape
+                ) {
+                    Text("Пройти ещё раз", fontWeight = FontWeight.Bold)
+                }
+            } else {
+                Button(
+                    onClick = {
+                        currentIndex = 0
+                        correctCount = 0
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = CircleShape
+                ) {
+                    Text("Пройти ещё раз", fontWeight = FontWeight.Bold)
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = onBack,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp),
+                    shape = CircleShape
+                ) {
+                    Text(finishButtonText)
+                }
             }
         }
         return
     }
 
     val puzzle = puzzles[currentIndex]
+    LaunchedEffect(currentIndex) {
+        scrollState.scrollTo(0)
+    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(scrollState)
-            .padding(18.dp),
-        verticalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 18.dp, vertical = 12.dp)
     ) {
-        Column {
-            TopBackButton(onBack = onBack)
+        TopBackButton(onBack = onBack, title = stepTitle ?: "", onSkip = onSkipStep)
 
-            Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "Конструктор предложений",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Text(
-                    text = "${currentIndex + 1}/${puzzles.size}",
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Конструктор предложений",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Text(
+                text = "${currentIndex + 1}/${puzzles.size}",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
 
-            Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scrollState)
+        ) {
             // Task Prompt Card
             Surface(
                 shape = RoundedCornerShape(22.dp),
@@ -399,10 +432,11 @@ fun SentenceBuilderScreen(
                     }
                 }
             }
+            Spacer(modifier = Modifier.height(12.dp))
         }
 
-        // Action Button
-        Column(modifier = Modifier.padding(top = 20.dp)) {
+        // Fixed Bottom Action Button (always visible)
+        Column(modifier = Modifier.padding(top = 8.dp)) {
             if (!isChecked) {
                 Button(
                     onClick = {
@@ -412,6 +446,7 @@ fun SentenceBuilderScreen(
 
                         isCorrect = match
                         isChecked = true
+                        onAnswer?.invoke(puzzle.sentenceRo, match)
                         if (match) {
                             correctCount++
                             onSpeak(puzzle.sentenceRo)

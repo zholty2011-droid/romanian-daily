@@ -3,14 +3,17 @@ package com.aistudio.romaniandaily.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -27,28 +30,33 @@ import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.*
 import com.aistudio.romaniandaily.data.repository.CitizenshipData
 import com.aistudio.romaniandaily.data.repository.RomanianRepository
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.AppBottomNavigation
 import com.aistudio.romaniandaily.ui.components.AppHeader
 import com.aistudio.romaniandaily.ui.components.DailyStepper
 import com.aistudio.romaniandaily.ui.components.IconBadge
+import com.aistudio.romaniandaily.ui.components.PetArtwork
 import com.aistudio.romaniandaily.ui.screens.*
+import com.aistudio.romaniandaily.ui.theme.AppPalette
 import com.aistudio.romaniandaily.ui.theme.RomanianDailyTheme
 import com.aistudio.romaniandaily.util.TtsManager
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
 fun RomanianDailyApp(
     repository: RomanianRepository,
     ttsManager: TtsManager,
+    isDarkTheme: Boolean = false,
+    onToggleTheme: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val coroutineScope = rememberCoroutineScope()
 
-    val systemDark = isSystemInDarkTheme()
-    var isDarkTheme by rememberSaveable { mutableStateOf(systemDark) }
     var currentScreen by remember { mutableStateOf("home") }
 
     // Repository states
+    val currentLanguage by repository.currentLanguage.collectAsState()
     val words by repository.wordsFlow.collectAsState()
     val phrases by repository.phrasesFlow.collectAsState()
     val learnedIds by repository.learnedWordIds.collectAsState()
@@ -58,6 +66,33 @@ fun RomanianDailyApp(
     val attempts by repository.attempts.collectAsState()
     val correct by repository.correct.collectAsState()
     val studyDays by repository.studyDays.collectAsState()
+
+    // Romanian Naturally states
+    val naturalLessons by repository.naturalLessonsFlow.collectAsState()
+    val naturalStories by repository.naturalStoriesFlow.collectAsState()
+    val phraseChains by repository.phraseChainsFlow.collectAsState()
+    val activePackMeta by repository.activePackMetaFlow.collectAsState()
+    val importedPacks by repository.importedPacksFlow.collectAsState()
+    val skillMetrics by repository.skillMetricsFlow.collectAsState()
+    val itemStates by repository.itemStatesFlow.collectAsState()
+    val lessonProgress by repository.lessonProgressFlow.collectAsState()
+    val naturalStudyItems by repository.naturalStudyItemsFlow.collectAsState()
+    val detectedNaturalLevel by repository.detectedNaturalLevelFlow.collectAsState()
+    val adaptiveRecommendation by repository.adaptiveRecommendation.collectAsState()
+    val petState by repository.petState.collectAsState()
+    val petBonusEvent by repository.petBonusEvent.collectAsState()
+    var levelUpDialogEvent by remember { mutableStateOf<PetBonusEvent?>(null) }
+
+    LaunchedEffect(petBonusEvent?.id) {
+        val evt = petBonusEvent ?: return@LaunchedEffect
+        if (evt.leveledUpTo != null) {
+            levelUpDialogEvent = evt
+        }
+        delay(3000L)
+        if (petBonusEvent?.id == evt.id) {
+            repository.consumePetBonusEvent()
+        }
+    }
 
     val dueSrsCount = remember(words, repository.dueSrsWords()) {
         repository.dueSrsWords().size
@@ -86,10 +121,28 @@ fun RomanianDailyApp(
 
     var customStudyPhrases by remember { mutableStateOf<List<Phrase>>(emptyList()) }
 
+    var activeNaturalLessonId by remember { mutableStateOf("A0_001") }
+    var naturalReturnRoute by remember { mutableStateOf("home") }
+    var practiceReturnRoute by remember { mutableStateOf("practice") }
+
     // Comprehensive Daily lesson 7-step flow:
     // 1=Words, 2=Write, 3=Grammar, 4=Listening, 5=Sentence Builder, 6=Dialog, 7=Sentences/Examples
     var dailyStep by remember { mutableIntStateOf(1) }
     var showDayFinishedDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(currentLanguage) {
+        ttsManager.setLanguageLocale(currentLanguage.javaLocale)
+    }
+
+    fun launchAdaptiveRecommendation(rec: AdaptiveRecommendation) {
+        if (rec.targetRoute == "natural_lesson" && !rec.targetLessonId.isNullOrBlank()) {
+            activeNaturalLessonId = rec.targetLessonId
+            currentScreen = "natural_lesson"
+        } else {
+            naturalReturnRoute = currentScreen
+            currentScreen = rec.targetRoute
+        }
+    }
 
     // Handle system back navigation to navigate back within the app instead of closing
     BackHandler(enabled = currentScreen != "home") {
@@ -101,8 +154,19 @@ fun RomanianDailyApp(
                     currentScreen = "home"
                 }
             }
-            "cards", "quiz", "write", "examples", "listening", "sentence_builder", "sprint", "grammar_overview", "grammar_quiz" -> {
-                currentScreen = "practice"
+            "natural_lesson" -> {
+                currentScreen = "natural_hub"
+            }
+            "stories", "phrase_expansion", "content_pack", "natural_review", "natural_roleplay", "natural_diagnostic" -> {
+                currentScreen = naturalReturnRoute
+            }
+            "natural_hub" -> {
+                currentScreen = if (naturalReturnRoute == "practice") "practice" else "home"
+            }
+            "cards", "quiz", "write", "examples", "listening", "sentence_builder", "sprint",
+            "grammar_overview", "grammar_quiz", "pairs_game", "verbs", "numbers", "pronunciation",
+            "citizenship", "dialogs", "phrases" -> {
+                currentScreen = practiceReturnRoute
             }
             "phrases_study" -> {
                 currentScreen = "phrases"
@@ -140,6 +204,7 @@ fun RomanianDailyApp(
             modifier = modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
+            Box(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -156,8 +221,10 @@ fun RomanianDailyApp(
                     AppHeader(
                         streak = streak,
                         isDarkTheme = isDarkTheme,
-                        onToggleTheme = { isDarkTheme = !isDarkTheme },
-                        onTitleClick = { currentScreen = "home" }
+                        onToggleTheme = onToggleTheme,
+                        onTitleClick = { currentScreen = "home" },
+                        coins = petState.coins,
+                        onPetClick = { currentScreen = "pet" }
                     )
                 }
 
@@ -193,9 +260,56 @@ fun RomanianDailyApp(
                                     coroutineScope.launch { repository.setDay(day) }
                                 },
                                 onStartDay = { startDailyFlow() },
-                                onNavigate = { route -> currentScreen = route },
+                                onNavigate = { route ->
+                                    when (route) {
+                                        "natural_hub", "stories", "phrase_expansion", "content_pack", "natural_review" -> {
+                                            naturalReturnRoute = "home"
+                                            currentScreen = route
+                                        }
+                                        "verbs", "numbers", "pronunciation", "pairs_game", "citizenship", "dialogs", "phrases" -> {
+                                            practiceReturnRoute = "home"
+                                            currentScreen = route
+                                        }
+                                        else -> {
+                                            currentScreen = route
+                                        }
+                                    }
+                                },
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                petState = petState,
+                                onQuickPet = { repository.petCompanion() },
                                 streak = streak,
                                 wrongCount = wrongIds.size
+                            )
+                        }
+
+                        "pet" -> {
+                            PetScreen(
+                                petState = petState,
+                                wordsPool = dailyWords.ifEmpty { words },
+                                onAdoptPet = { species, customName ->
+                                    repository.adoptPet(species, customName)
+                                },
+                                onRenamePet = { newName ->
+                                    repository.renamePet(newName)
+                                },
+                                onPetCompanion = {
+                                    repository.petCompanion()
+                                },
+                                onFeedPet = { treat ->
+                                    repository.feedPet(treat)
+                                },
+                                onPlayWithPet = { bonusWon ->
+                                    repository.playWithPet(bonusWon)
+                                },
+                                onRestPet = {
+                                    repository.restPet()
+                                },
+                                onEquipAccessory = { acc ->
+                                    repository.equipPetAccessory(acc)
+                                },
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                onStartDailyLesson = { startDailyFlow() }
                             )
                         }
 
@@ -207,27 +321,40 @@ fun RomanianDailyApp(
                                         stepTitle = "День $currentDay • Этап 1/7: Новые слова",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMarkWord = { wordId, isKnown ->
-                                            coroutineScope.launch { repository.markResult(wordId, isKnown) }
+                                            coroutineScope.launch {
+                                                repository.markResult(wordId, isKnown)
+                                                repository.recordSkillAttempt(SkillType.VOCABULARY, wordId, isKnown, "daily_lesson")
+                                            }
                                         },
                                         onFinishStep = {
+                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 1: Новые слова")
                                             dailyStep = 2
                                         },
+                                        onSkipStep = { dailyStep = 2 },
                                         onBack = { currentScreen = "home" }
                                     )
                                 }
                                 2 -> {
                                     WriteScreen(
                                         words = dailyWords,
+                                        allWords = words,
+                                        currentLanguage = currentLanguage,
+                                        targetCount = 20,
                                         isWriteRussian = false,
                                         stepTitle = "День $currentDay • Этап 2/7: Правописание",
                                         finishButtonText = "Далее: Грамматика",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { wordId, isCorrect ->
-                                            coroutineScope.launch { repository.markResult(wordId, isCorrect) }
+                                            coroutineScope.launch {
+                                                repository.markResult(wordId, isCorrect)
+                                                repository.recordSkillAttempt(SkillType.VOCABULARY, wordId, isCorrect, "daily_write")
+                                            }
                                         },
                                         onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 2: Правописание")
                                             dailyStep = 3
                                         },
+                                        onSkipStep = { dailyStep = 3 },
                                         onBack = { dailyStep = 1 }
                                     )
                                 }
@@ -261,41 +388,86 @@ fun RomanianDailyApp(
                                         else -> null
                                     }
 
-                                    val dayQuestions = if (tagForDay != null) {
-                                        repository.grammarQuestions.filter { it.tag == tagForDay }.ifEmpty {
-                                            repository.grammarQuestions.take(3)
+                                    val tagged = if (tagForDay != null) {
+                                        repository.grammarQuestions.filter { it.tag == tagForDay }
+                                    } else emptyList()
+                                    val remaining = repository.grammarQuestions.filter { q ->
+                                        tagged.none { it.id == q.id }
+                                    }
+                                    val offset = if (remaining.isNotEmpty()) {
+                                        ((currentDay - 1) * 5) % remaining.size
+                                    } else 0
+                                    val rotatedRemaining = if (remaining.isNotEmpty()) {
+                                        remaining.drop(offset) + remaining.take(offset)
+                                    } else emptyList()
+                                    val dayQuestions = (tagged + rotatedRemaining).take(15)
+
+                                    val dayRuleExamples = remember(currentDay, dailyWords, words) {
+                                        val collected = LinkedHashMap<String, Example>()
+                                        fun addEx(ex: Example) {
+                                            if (ex.ro.isNotBlank() && !collected.containsKey(ex.ro)) {
+                                                collected[ex.ro] = ex
+                                            }
                                         }
-                                    } else {
-                                        val offset = ((currentDay - 1) * 2) % repository.grammarQuestions.size.coerceAtLeast(1)
-                                        repository.grammarQuestions.drop(offset).take(3).ifEmpty {
-                                            repository.grammarQuestions.take(3)
+                                        dailyWords.forEach { w ->
+                                            w.examples.forEach { addEx(it) }
+                                            RomanianWordForms.getDeclinedSentenceExamples(w.word, w.forms)
+                                                .forEach { addEx(it) }
                                         }
+                                        if (collected.size < 15 && words.isNotEmpty()) {
+                                            val otherWords = words.filter { w -> dailyWords.none { it.id == w.id } }
+                                            val wOffset = ((currentDay - 1) * 5) % otherWords.size.coerceAtLeast(1)
+                                            val rotatedWords = otherWords.drop(wOffset) + otherWords.take(wOffset)
+                                            for (w in rotatedWords) {
+                                                if (collected.size >= 15) break
+                                                w.examples.forEach { if (collected.size < 15) addEx(it) }
+                                                if (collected.size < 15) {
+                                                    RomanianWordForms.getDeclinedSentenceExamples(w.word, w.forms)
+                                                        .forEach { if (collected.size < 15) addEx(it) }
+                                                }
+                                            }
+                                        }
+                                        collected.values.take(15)
                                     }
 
                                     DailyGrammarStepScreen(
                                         currentDay = currentDay,
                                         rule = rule,
                                         questions = dayQuestions,
+                                        ruleExamples = dayRuleExamples,
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        stepLabel = "День $currentDay • Этап 3/7: Грамматика",
                                         finishButtonText = "Далее: Аудирование",
                                         onFinishStep = {
+                                            repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 5, reasonRu = "Этап 3: Грамматика")
                                             dailyStep = 4
                                         },
+                                        onSkipStep = { dailyStep = 4 },
                                         onBack = { dailyStep = 2 }
                                     )
                                 }
                                 4 -> {
-                                    // Step 4: Listening comprehension
+                                    // Step 4: Listening comprehension (18 questions > 15)
+                                    val dailyIds = dailyWords.map { it.id }.toSet()
+                                    val extraWords = words.filter { it.id !in dailyIds }.shuffled().take(20)
                                     ListeningScreen(
-                                        wordsPool = (dailyWords + words.take(15)).distinctBy { it.id },
-                                        maxQuestions = 6,
+                                        wordsPool = (dailyWords + extraWords).distinctBy { it.id },
+                                        maxQuestions = 18,
+                                        prioritizeFirst = true,
+                                        stepTitle = "День $currentDay • Этап 4/7: Слух",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { wordId, isCorrect ->
-                                            coroutineScope.launch { repository.markResult(wordId, isCorrect) }
+                                            coroutineScope.launch {
+                                                repository.markResult(wordId, isCorrect)
+                                                repository.recordSkillAttempt(SkillType.LISTENING, wordId, isCorrect, "daily_listening")
+                                            }
                                         },
                                         finishButtonText = "Далее: Конструктор фраз",
                                         onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Аудирование")
                                             dailyStep = 5
                                         },
+                                        onSkipStep = { dailyStep = 5 },
                                         onBack = { dailyStep = 3 }
                                     )
                                 }
@@ -304,11 +476,19 @@ fun RomanianDailyApp(
                                     SentenceBuilderScreen(
                                         wordsPool = dailyWords.ifEmpty { words.take(10) },
                                         maxPuzzles = 5,
+                                        stepTitle = "День $currentDay • Этап 5/7: Конструктор",
                                         onSpeak = { text -> ttsManager.speak(text) },
+                                        onAnswer = { sentenceRo, isCorrect ->
+                                            coroutineScope.launch {
+                                                repository.recordSkillAttempt(SkillType.SPEAKING, sentenceRo, isCorrect, "daily_sentence_builder")
+                                            }
+                                        },
                                         finishButtonText = "Далее: Живой диалог",
                                         onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 5: Конструктор")
                                             dailyStep = 6
                                         },
+                                        onSkipStep = { dailyStep = 6 },
                                         onBack = { dailyStep = 4 }
                                     )
                                 }
@@ -323,6 +503,7 @@ fun RomanianDailyApp(
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         finishButtonText = "Далее: Разбор предложений",
                                         onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 6: Живой диалог")
                                             dailyStep = 7
                                         },
                                         onBack = { dailyStep = 5 }
@@ -347,9 +528,19 @@ fun RomanianDailyApp(
                                         finishButtonText = "Завершить день 🎉",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMark = { wordId, exRo, isKnown ->
-                                            coroutineScope.launch { repository.markExample(wordId, exRo, isKnown) }
+                                            coroutineScope.launch {
+                                                repository.markExample(wordId, exRo, isKnown)
+                                                repository.recordSkillAttempt(SkillType.COMPREHENSION, wordId, isKnown, "daily_examples")
+                                            }
                                         },
                                         onFinish = {
+                                            coroutineScope.launch {
+                                                repository.advanceDay()
+                                            }
+                                            showDayFinishedDialog = true
+                                            currentScreen = "home"
+                                        },
+                                        onSkipStep = {
                                             coroutineScope.launch {
                                                 repository.advanceDay()
                                             }
@@ -372,17 +563,21 @@ fun RomanianDailyApp(
                                 wrongCount = wrongIds.size,
                                 unknownExamplesCount = unknownCount,
                                 onStartTestDay = { roToRu, cnt, opts ->
+                                    practiceReturnRoute = "practice"
                                     startQuiz(dailyWords, roToRu, cnt, opts)
                                 },
                                 onStartTestAllDays = { roToRu, cnt, opts ->
+                                    practiceReturnRoute = "practice"
                                     val unlocked = words.filter { it.day <= currentDay }
                                     startQuiz(unlocked, roToRu, cnt, opts)
                                 },
                                 onStartCardsDay = {
+                                    practiceReturnRoute = "practice"
                                     cardsWords = dailyWords
                                     currentScreen = "cards"
                                 },
                                 onStartExamplesDay = { onlyUnknown ->
+                                    practiceReturnRoute = "practice"
                                     val list = mutableListOf<ExampleItem>()
                                     val targetPool = if (onlyUnknown) words else dailyWords
                                     targetPool.forEach { w ->
@@ -398,40 +593,83 @@ fun RomanianDailyApp(
                                     currentScreen = "examples"
                                 },
                                 onStartWrite = { isRussian ->
+                                    practiceReturnRoute = "practice"
                                     writeWords = dailyWords
                                     isWriteRussian = isRussian
                                     currentScreen = "write"
                                 },
                                 onStartListening = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "listening"
                                 },
                                 onStartSentenceBuilder = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "sentence_builder"
                                 },
                                 onStartSprint = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "sprint"
                                 },
                                 onStartCitizenship = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "citizenship"
                                 },
                                 onStartDialogs = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "dialogs"
                                 },
                                 onStartGrammarQuiz = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "grammar_quiz"
                                 },
                                 onStartGrammarOverview = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "grammar_overview"
                                 },
                                 onStartPhrases = {
+                                    practiceReturnRoute = "practice"
                                     currentScreen = "phrases"
                                 },
                                 onStartExam = {
+                                    practiceReturnRoute = "practice"
                                     startQuiz(words, isRoToRu = true, count = 20, choicesCount = 4, isExam = true)
                                 },
                                 onRetryWrong = {
+                                    practiceReturnRoute = "practice"
                                     val wrongWords = words.filter { wrongIds.contains(it.id) }
                                     startQuiz(wrongWords, isRoToRu = true, count = wrongWords.size, choicesCount = 4)
+                                },
+                                onStartPairs = {
+                                    practiceReturnRoute = "practice"
+                                    currentScreen = "pairs_game"
+                                },
+                                onStartPronunciation = {
+                                    practiceReturnRoute = "practice"
+                                    currentScreen = "pronunciation"
+                                },
+                                onStartVerbs = {
+                                    practiceReturnRoute = "practice"
+                                    currentScreen = "verbs"
+                                },
+                                onStartNumbers = {
+                                    practiceReturnRoute = "practice"
+                                    currentScreen = "numbers"
+                                },
+                                onStartNaturalHub = {
+                                    naturalReturnRoute = "practice"
+                                    currentScreen = "natural_hub"
+                                },
+                                onStartStories = {
+                                    naturalReturnRoute = "practice"
+                                    currentScreen = "stories"
+                                },
+                                onStartPhraseExpansion = {
+                                    naturalReturnRoute = "practice"
+                                    currentScreen = "phrase_expansion"
+                                },
+                                onStartContentPacks = {
+                                    naturalReturnRoute = "practice"
+                                    currentScreen = "content_pack"
                                 }
                             )
                         }
@@ -451,7 +689,7 @@ fun RomanianDailyApp(
                                         startQuiz(failedWords, isQuizRoToRu, failedWords.size, 4)
                                     }
                                 },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
@@ -462,19 +700,22 @@ fun RomanianDailyApp(
                                 onAnswer = { wordId, isKnown ->
                                     coroutineScope.launch { repository.markResult(wordId, isKnown) }
                                 },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
                         "write" -> {
                             WriteScreen(
                                 words = writeWords,
+                                allWords = words,
+                                currentLanguage = currentLanguage,
+                                targetCount = 20,
                                 isWriteRussian = isWriteRussian,
                                 onSpeak = { text -> ttsManager.speak(text) },
                                 onAnswer = { wordId, isCorrect ->
                                     coroutineScope.launch { repository.markResult(wordId, isCorrect) }
                                 },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
@@ -486,13 +727,15 @@ fun RomanianDailyApp(
                                 onMark = { wordId, exRo, isKnown ->
                                     coroutineScope.launch { repository.markExample(wordId, exRo, isKnown) }
                                 },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
                         "grammar_overview" -> {
                             GrammarRulesOverviewScreen(
                                 rules = repository.grammarRules,
+                                words = words,
+                                onSpeak = { text -> ttsManager.speak(text) },
                                 onStartQuiz = { currentScreen = "grammar_quiz" },
                                 onBack = { currentScreen = "practice" }
                             )
@@ -513,10 +756,8 @@ fun RomanianDailyApp(
                                     customStudyPhrases = selPhrases
                                     currentScreen = "phrases_study"
                                 },
-                                onWritePhrase = { phrase ->
-                                    // can practice
-                                },
-                                onBack = { currentScreen = "home" }
+                                onWritePhrase = { _ -> },
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
@@ -552,6 +793,8 @@ fun RomanianDailyApp(
                                 dueSrsCount = dueSrsCount,
                                 wrongCount = wrongIds.size,
                                 studyDays = studyDays,
+                                skillMetrics = skillMetrics,
+                                itemStates = itemStates,
                                 onBack = { currentScreen = "home" }
                             )
                         }
@@ -562,10 +805,11 @@ fun RomanianDailyApp(
                                 isDarkTheme = isDarkTheme,
                                 onSpeechRateChange = { rate -> ttsManager.setRate(rate) },
                                 onTestSound = { ttsManager.speak("Bună ziua, cum ești?") },
-                                onToggleTheme = { isDarkTheme = !isDarkTheme },
+                                onToggleTheme = onToggleTheme,
                                 onResetProgress = {
                                     coroutineScope.launch { repository.resetToDefaultCourse() }
                                 },
+                                petName = petState.name,
                                 onBack = { currentScreen = "home" }
                             )
                         }
@@ -585,25 +829,26 @@ fun RomanianDailyApp(
                         "citizenship" -> {
                             CitizenshipScreen(
                                 onSpeak = { text -> ttsManager.speak(text) },
-                                onBack = { currentScreen = "home" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
                         "dialogs" -> {
                             DialogsScreen(
                                 onSpeak = { text -> ttsManager.speak(text) },
-                                onBack = { currentScreen = "home" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
                         "listening" -> {
                             ListeningScreen(
                                 wordsPool = words,
+                                maxQuestions = 18,
                                 onSpeak = { text -> ttsManager.speak(text) },
                                 onAnswer = { wordId, isCorrect ->
                                     coroutineScope.launch { repository.markResult(wordId, isCorrect) }
                                 },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
@@ -611,7 +856,7 @@ fun RomanianDailyApp(
                             SentenceBuilderScreen(
                                 wordsPool = words,
                                 onSpeak = { text -> ttsManager.speak(text) },
-                                onBack = { currentScreen = "practice" }
+                                onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
 
@@ -619,8 +864,251 @@ fun RomanianDailyApp(
                             SprintScreen(
                                 wordsPool = words,
                                 onSpeak = { text -> ttsManager.speak(text) },
-                                onFinish = { /* handled in screen */ },
-                                onBack = { currentScreen = "practice" }
+                                onFinish = { score ->
+                                    if (score > 0) {
+                                        repository.grantPetBonus(
+                                            xp = (score * 2).coerceIn(10, 40),
+                                            coins = score.coerceIn(5, 25),
+                                            happinessBoost = 8,
+                                            reasonRu = "Блиц-спринт завершён!"
+                                        )
+                                    }
+                                    currentScreen = practiceReturnRoute
+                                },
+                                onBack = { currentScreen = practiceReturnRoute }
+                            )
+                        }
+
+                        "pairs_game" -> {
+                            PairsGameScreen(
+                                wordsPool = words,
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                onFinish = {
+                                    repository.grantPetBonus(
+                                        xp = 18,
+                                        coins = 10,
+                                        happinessBoost = 8,
+                                        reasonRu = "Подбор пар пройден!"
+                                    )
+                                    currentScreen = practiceReturnRoute
+                                },
+                                onBack = { currentScreen = practiceReturnRoute }
+                            )
+                        }
+
+                        "verbs" -> {
+                            VerbsScreen(
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                onBack = { currentScreen = practiceReturnRoute },
+                                currentLanguage = currentLanguage
+                            )
+                        }
+
+                        "numbers" -> {
+                            NumbersAndPricesScreen(
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                onBack = { currentScreen = practiceReturnRoute }
+                            )
+                        }
+
+                        "pronunciation" -> {
+                            PronunciationScreen(
+                                currentLanguage = currentLanguage,
+                                wordsPool = words,
+                                onSpeak = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onEvaluated = { phraseRo, isGood ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(SkillType.PRONUNCIATION, phraseRo, isGood, "pronunciation")
+                                    }
+                                },
+                                onBack = { currentScreen = practiceReturnRoute }
+                            )
+                        }
+
+                        "natural_hub" -> {
+                            val nowMillis = remember(itemStates) { System.currentTimeMillis() }
+                            val dueNaturalCount = remember(itemStates, nowMillis) {
+                                itemStates.count {
+                                    it.nextDueAt in 1..nowMillis && it.state != LearningItemState.MASTERED.key
+                                }
+                            }
+                            NaturalCourseHubScreen(
+                                lessons = naturalLessons,
+                                storiesCount = naturalStories.size,
+                                chainsCount = phraseChains.size,
+                                dueNaturalCount = dueNaturalCount,
+                                detectedLevel = detectedNaturalLevel,
+                                lessonProgress = lessonProgress,
+                                recommendation = adaptiveRecommendation,
+                                onStartLesson = { lessonId ->
+                                    activeNaturalLessonId = lessonId
+                                    currentScreen = "natural_lesson"
+                                },
+                                onOpenStories = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "stories"
+                                },
+                                onOpenPhraseExpansion = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "phrase_expansion"
+                                },
+                                onOpenReview = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "natural_review"
+                                },
+                                onOpenRoleplay = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "natural_roleplay"
+                                },
+                                onOpenDiagnostic = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "natural_diagnostic"
+                                },
+                                onOpenContentPacks = {
+                                    naturalReturnRoute = "natural_hub"
+                                    currentScreen = "content_pack"
+                                },
+                                onLaunchRecommendation = { rec ->
+                                    launchAdaptiveRecommendation(rec)
+                                },
+                                onBack = {
+                                    currentScreen = if (naturalReturnRoute == "practice") "practice" else "home"
+                                }
+                            )
+                        }
+
+                        "natural_lesson" -> {
+                            val lesson = naturalLessons.find { it.lessonId == activeNaturalLessonId }
+                                ?: naturalLessons.firstOrNull()
+                            if (lesson != null) {
+                                NaturalLessonScreen(
+                                    lesson = lesson,
+                                    stories = naturalStories,
+                                    onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                    onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                    onRecordAttempt = { skill, itemId, isOk, tag ->
+                                        coroutineScope.launch {
+                                            repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                        }
+                                    },
+                                    onSaveProgress = { lessonId, completedSteps, totalSteps, isDone, score ->
+                                        coroutineScope.launch {
+                                            repository.saveNaturalLessonProgress(
+                                                lessonId = lessonId,
+                                                completedSteps = completedSteps,
+                                                totalSteps = totalSteps,
+                                                isCompleted = isDone,
+                                                scorePct = score
+                                            )
+                                        }
+                                    },
+                                    onBack = { currentScreen = "natural_hub" }
+                                )
+                            } else {
+                                LaunchedEffect(Unit) { currentScreen = "natural_hub" }
+                            }
+                        }
+
+                        "stories" -> {
+                            StoriesScreen(
+                                stories = naturalStories,
+                                itemStates = itemStates,
+                                onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onRecordAttempt = { skill, itemId, isOk, tag ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                    }
+                                },
+                                onBack = { currentScreen = naturalReturnRoute }
+                            )
+                        }
+
+                        "phrase_expansion" -> {
+                            PhraseExpansionScreen(
+                                chains = phraseChains,
+                                onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onRecordAttempt = { skill, itemId, isOk, tag ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                    }
+                                },
+                                onBack = { currentScreen = naturalReturnRoute }
+                            )
+                        }
+
+                        "natural_review" -> {
+                            NaturalReviewScreen(
+                                studyItems = naturalStudyItems,
+                                itemStates = itemStates,
+                                onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onRecordAttempt = { skill, itemId, isOk, tag ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                    }
+                                },
+                                onBack = { currentScreen = naturalReturnRoute }
+                            )
+                        }
+
+                        "natural_roleplay" -> {
+                            NaturalRoleplayScreen(
+                                onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onRecordAttempt = { skill, itemId, isOk, tag ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                    }
+                                },
+                                onBack = { currentScreen = "natural_hub" }
+                            )
+                        }
+
+                        "natural_diagnostic" -> {
+                            NaturalDiagnosticScreen(
+                                lessons = naturalLessons,
+                                onSpeakNormal = { text -> ttsManager.speakNormal(text) },
+                                onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                onRecordAttempt = { skill, itemId, isOk, tag ->
+                                    coroutineScope.launch {
+                                        repository.recordSkillAttempt(skill, itemId, isOk, tag)
+                                    }
+                                },
+                                onSaveDetectedLevel = { lvl ->
+                                    coroutineScope.launch {
+                                        repository.saveDetectedNaturalLevel(lvl)
+                                        repository.grantPetBonus(
+                                            xp = 35,
+                                            coins = 20,
+                                            happinessBoost = 10,
+                                            reasonRu = "Уровень ${lvl.code} определён!"
+                                        )
+                                    }
+                                },
+                                onStartLesson = { lessonId ->
+                                    activeNaturalLessonId = lessonId
+                                    currentScreen = "natural_lesson"
+                                },
+                                onBack = { currentScreen = "natural_hub" }
+                            )
+                        }
+
+                        "content_pack" -> {
+                            ContentPackScreen(
+                                activeMeta = activePackMeta,
+                                importedPacks = importedPacks,
+                                onImportPack = { jsonStr ->
+                                    repository.importNaturalContentPack(jsonStr)
+                                },
+                                onDeletePack = { packId ->
+                                    coroutineScope.launch {
+                                        repository.deleteImportedContentPack(packId)
+                                    }
+                                },
+                                onBack = { currentScreen = naturalReturnRoute }
                             )
                         }
                     }
@@ -628,13 +1116,112 @@ fun RomanianDailyApp(
                 }
 
                 // Нижняя навигация на основных вкладках
-                val isTabScreen = currentScreen in listOf("home", "practice", "dictionary", "stats")
+                val isTabScreen = currentScreen in listOf("home", "pet", "practice", "dictionary", "stats")
                 if (isTabScreen) {
                     AppBottomNavigation(
                         currentRoute = currentScreen,
                         onNavigate = { route -> currentScreen = route }
                     )
                 }
+            }
+
+            // Floating Tamagotchi Bonus Banner
+            AnimatedVisibility(
+                visible = petBonusEvent != null && !showDayFinishedDialog && levelUpDialogEvent == null,
+                enter = fadeIn() + slideInVertically { -it },
+                exit = fadeOut() + slideOutVertically { -it },
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .safeDrawingPadding()
+                    .padding(top = 64.dp, start = 20.dp, end = 20.dp)
+            ) {
+                petBonusEvent?.let { evt ->
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        shadowElevation = 6.dp
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(text = petState.species?.emoji ?: "🐾", fontSize = 18.sp)
+                            Text(
+                                text = buildString {
+                                    append(evt.reasonRu)
+                                    if (evt.xpDelta > 0) append(" · +${evt.xpDelta} XP")
+                                    if (evt.coinsDelta > 0) append(" · +${evt.coinsDelta} 🪙")
+                                },
+                                color = MaterialTheme.colorScheme.background,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Level-up / Evolution Celebration Dialog
+            levelUpDialogEvent?.let { lvlEvt ->
+                val sp = petState.species
+                AlertDialog(
+                    onDismissRequest = { levelUpDialogEvent = null },
+                    icon = {
+                        if (sp != null) {
+                            PetArtwork(
+                                species = sp,
+                                stage = petState.stage,
+                                mood = PetMood.ECSTATIC,
+                                accessory = petState.equippedAccessory,
+                                reactionTrigger = lvlEvt.leveledUpTo ?: 1,
+                                modifier = Modifier.size(110.dp)
+                            )
+                        }
+                    },
+                    title = {
+                        Text(
+                            text = if (lvlEvt.evolvedToStage != null) {
+                                "Питомец вырос: ${lvlEvt.evolvedToStage.titleRu}!"
+                            } else {
+                                "Новый уровень питомца: ${lvlEvt.leveledUpTo}!"
+                            },
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            textAlign = TextAlign.Center
+                        )
+                    },
+                    text = {
+                        Text(
+                            text = "${petState.name} становится умнее и сильнее вместе с вашим прогрессом в румынском!",
+                            style = MaterialTheme.typography.bodyMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    },
+                    confirmButton = {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    levelUpDialogEvent = null
+                                    currentScreen = "pet"
+                                },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text("К питомцу")
+                            }
+                            Button(
+                                onClick = { levelUpDialogEvent = null },
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text("Ура!", fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                )
             }
 
             // Поздравление по завершении дня
@@ -660,8 +1247,13 @@ fun RomanianDailyApp(
                         )
                     },
                     text = {
+                        val petRewardLine = if (petState.isAdopted) {
+                            "\nБонус питомцу ${petState.name}: +75 XP · +40 🪙 · сытость +15%"
+                        } else {
+                            "\nБонус к прогрессу: +75 XP · +40 🪙 (выберите питомца во вкладке «Питомец»!)"
+                        }
                         Text(
-                            "Отличная работа! Серия: $streak 🔥\nСледующий день курса уже открыт.",
+                            "Отличная работа! Серия: $streak 🔥\nСледующий день курса уже открыт.$petRewardLine",
                             style = MaterialTheme.typography.bodyLarge,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth()
@@ -682,6 +1274,7 @@ fun RomanianDailyApp(
                     containerColor = MaterialTheme.colorScheme.surface,
                     shape = RoundedCornerShape(28.dp)
                 )
+            }
             }
         }
     }

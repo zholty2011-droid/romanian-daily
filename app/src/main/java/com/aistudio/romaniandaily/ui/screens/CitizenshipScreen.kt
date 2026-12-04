@@ -11,8 +11,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.ui.text.style.TextAlign
+import kotlin.random.Random
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -84,13 +88,13 @@ fun CitizenshipScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Tabs: Текст присяги / Вопросы комиссии
+        // Tabs: Текст присяги / Вопросы комиссии / Симулятор ANC
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(12.dp),
                 color = if (selectedTab == 0) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier
                     .weight(1f)
@@ -98,16 +102,17 @@ fun CitizenshipScreen(
                     .testTag("tab_oath")
             ) {
                 Text(
-                    text = "📜 Текст присяги",
-                    fontSize = 13.sp,
+                    text = "📜 Присяга",
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (selectedTab == 0) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 12.dp)
+                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+                    textAlign = TextAlign.Center
                 )
             }
 
             Surface(
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(12.dp),
                 color = if (selectedTab == 1) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier
                     .weight(1f)
@@ -115,32 +120,61 @@ fun CitizenshipScreen(
                     .testTag("tab_interview")
             ) {
                 Text(
-                    text = "⚖️ Вопросы комиссии",
-                    fontSize = 13.sp,
+                    text = "⚖️ Вопросы",
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     color = if (selectedTab == 1) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 12.dp)
+                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = if (selectedTab == 2) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.surfaceVariant,
+                modifier = Modifier
+                    .weight(1.2f)
+                    .clickable { selectedTab = 2 }
+                    .testTag("tab_simulator")
+            ) {
+                Text(
+                    text = "🎭 Симулятор ANC",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (selectedTab == 2) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 10.dp, horizontal = 4.dp),
+                    textAlign = TextAlign.Center
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        if (selectedTab == 0) {
-            // Oath text view
-            OathSection(
-                onSpeak = onSpeak,
-                modifier = Modifier.weight(1f)
-            )
-        } else {
-            // Interview Questions view
-            InterviewSection(
-                topics = CitizenshipData.topics,
-                selectedTopicId = selectedTopicId,
-                onSelectTopic = { selectedTopicId = it },
-                onSpeak = onSpeak,
-                modifier = Modifier.weight(1f)
-            )
+        when (selectedTab) {
+            0 -> {
+                // Oath text view
+                OathSection(
+                    onSpeak = onSpeak,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            1 -> {
+                // Interview Questions view
+                InterviewSection(
+                    topics = CitizenshipData.topics,
+                    selectedTopicId = selectedTopicId,
+                    onSelectTopic = { selectedTopicId = it },
+                    onSpeak = onSpeak,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            else -> {
+                // Interactive Commission Simulator
+                SimulatorSection(
+                    onSpeak = onSpeak,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
     }
 }
@@ -553,5 +587,415 @@ private fun QuestionAnswerCard(
                 }
             }
         }
+    }
+}
+
+private data class SimulatorQuestion(
+    val qa: CitizenshipQA,
+    val topicTitle: String,
+    val options: List<String>
+)
+
+@Composable
+private fun SimulatorSection(
+    onSpeak: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val allQAs = remember {
+        CitizenshipData.topics.flatMap { t -> t.questions.map { Pair(it, t.titleRu) } }
+    }
+
+    var questions by remember {
+        mutableStateOf(generateSimulatorQuestions(allQAs))
+    }
+
+    var currentIndex by remember { mutableIntStateOf(0) }
+    var score by remember { mutableIntStateOf(0) }
+    var selectedOption by remember { mutableStateOf<String?>(null) }
+    var isAnswered by remember { mutableStateOf(false) }
+    var showHint by remember { mutableStateOf(false) }
+
+    // Auto-speak question when it appears
+    LaunchedEffect(currentIndex, questions) {
+        if (currentIndex < questions.size) {
+            val q = questions[currentIndex]
+            showHint = false
+            selectedOption = null
+            isAnswered = false
+            onSpeak(q.qa.qRo)
+        }
+    }
+
+    if (currentIndex >= questions.size) {
+        // Result: Official ANC Protocol
+        val passed = score >= 8
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Surface(
+                shape = RoundedCornerShape(26.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(2.dp, if (passed) GoodGreenLight else BadRedLight),
+                shadowElevation = 3.dp,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Text(
+                            text = "AUTORITATEA NAȚIONALĂ PENTRU CETĂȚENIE",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 1.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(14.dp))
+
+                    Text(
+                        text = "PROCES-VERBAL DE EXAMINARE",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = if (passed) "🎉 CALIFICATIV: ADMIS" else "⚠️ CALIFICATIV: RESPINS",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Black,
+                        color = if (passed) GoodGreenLight else BadRedLight
+                    )
+
+                    Spacer(modifier = Modifier.height(6.dp))
+
+                    Text(
+                        text = if (passed) "Собеседование успешно пройдено!" else "Комиссия сочла уровень недостаточным",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Surface(
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "$score / ${questions.size}",
+                                fontSize = 36.sp,
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = "правильных ответов (${(score * 100) / questions.size}%)",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = if (passed) {
+                            "Вы продемонстрировали уверенное понимание вопросов инспектора и знание символов, конституции и истории Румынии."
+                        } else {
+                            "Рекомендуется повторить каверзные вопросы инспектора, а также географию и символы в разделе «Вопросы»."
+                        },
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+                onClick = {
+                    questions = generateSimulatorQuestions(allQAs)
+                    currentIndex = 0
+                    score = 0
+                },
+                shape = CircleShape,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp)
+                    .testTag("btn_anc_restart")
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = null)
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Пройти новое собеседование", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            }
+        }
+        return
+    }
+
+    val q = questions[currentIndex]
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        // Progress & Inspector Header
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "Вопрос ${currentIndex + 1} из ${questions.size}",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = q.topicTitle,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                    )
+                }
+            }
+
+            Text(
+                text = "Баллы: $score",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = GoodGreenLight
+            )
+        }
+
+        // Inspector Question Card
+        Surface(
+            shape = RoundedCornerShape(22.dp),
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
+            shadowElevation = 2.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(text = "👮‍♂️", fontSize = 24.sp)
+                        Column {
+                            Text(
+                                text = "Inspector ANC",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                text = "Comisia de examinare",
+                                fontSize = 10.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    IconButton(
+                        onClick = { onSpeak(q.qa.qRo) },
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.VolumeUp,
+                            contentDescription = "Повторить вопрос инспектора",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Text(
+                    text = "«${q.qa.qRo}»",
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    lineHeight = 26.sp
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                if (showHint) {
+                    Text(
+                        text = "Перевод: ${q.qa.qRu}",
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = "[${q.qa.qTrans}]",
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                } else {
+                    Text(
+                        text = "🔍 Показать перевод вопроса",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.clickable { showHint = true }
+                    )
+                }
+            }
+        }
+
+        Text(
+            text = "Как вы ответите комиссии?",
+            fontSize = 13.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        // Options
+        q.options.forEach { opt ->
+            val isPicked = selectedOption == opt
+            val isCorrectOpt = opt == q.qa.aRo
+
+            val bgColor = when {
+                isAnswered && isCorrectOpt -> GoodGreenSoftLight
+                isAnswered && isPicked && !isCorrectOpt -> BadRedSoftLight
+                else -> MaterialTheme.colorScheme.surface
+            }
+
+            val borderColor = when {
+                isAnswered && isCorrectOpt -> GoodGreenLight
+                isAnswered && isPicked && !isCorrectOpt -> BadRedLight
+                else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)
+            }
+
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = bgColor,
+                border = BorderStroke(1.5.dp, borderColor),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(enabled = !isAnswered) {
+                        selectedOption = opt
+                        isAnswered = true
+                        if (opt == q.qa.aRo) {
+                            score++
+                        }
+                        onSpeak(opt)
+                    }
+                    .testTag("simulator_option_$opt")
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = opt,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = when {
+                            isAnswered && isCorrectOpt -> GoodGreenLight
+                            isAnswered && isPicked && !isCorrectOpt -> BadRedLight
+                            else -> MaterialTheme.colorScheme.onSurface
+                        },
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    if (isAnswered) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        if (isCorrectOpt) {
+                            Icon(Icons.Default.Check, contentDescription = null, tint = GoodGreenLight)
+                        } else if (isPicked) {
+                            Icon(Icons.Default.Close, contentDescription = null, tint = BadRedLight)
+                        }
+                    }
+                }
+            }
+        }
+
+        if (isAnswered && q.qa.tip.isNotEmpty()) {
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "💡 Совет инспектора: ${q.qa.tip}",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(10.dp)
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        if (isAnswered) {
+            Button(
+                onClick = { currentIndex++ },
+                shape = CircleShape,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .testTag("btn_sim_next")
+            ) {
+                Text(
+                    text = if (currentIndex < questions.size - 1) "Следующий вопрос инспектора" else "Посмотреть результаты комиссии",
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
+
+private fun generateSimulatorQuestions(allQAs: List<Pair<CitizenshipQA, String>>): List<SimulatorQuestion> {
+    val pool = allQAs.shuffled().take(10)
+    return pool.map { (targetQA, topicTitle) ->
+        val distractors = allQAs
+            .filter { it.first.id != targetQA.id && it.first.aRo != targetQA.aRo }
+            .shuffled()
+            .take(2)
+            .map { it.first.aRo }
+
+        val opts = (distractors + targetQA.aRo).shuffled()
+        SimulatorQuestion(targetQA, topicTitle, opts)
     }
 }

@@ -1,0 +1,3237 @@
+{
+  "pack_id": "romanian_naturally_core_v2",
+  "version": 2,
+  "title": "Romanian Naturally — Большая интенсивная программа A0–B2",
+  "lessons": [
+    {
+      "lesson_id": "A0_001",
+      "title": "Casa mea și familia",
+      "subtitle_ru": "Дом, комнаты, семья, базовые предметы и команды TPR",
+      "level": "A0",
+      "topic_id": "home",
+      "estimated_minutes": 25,
+      "steps": [
+        {
+          "step_id": "A0_001_01",
+          "type": "listen_scene",
+          "instruction_ru": "Посмотрите на сцену и прослушайте фразу целиком, не торопясь переводить.",
+          "scene_emoji": "🏠",
+          "scene_title_ru": "Мой дом",
+          "romanian_text": "Aceasta este o casă mare și luminoasă.",
+          "translation_ru": "Это большой и светлый дом.",
+          "grammar_note_ru": "«Aceasta este...» (Это есть...) используется для предметов женского рода. Артикль «o» = один/некий."
+        },
+        {
+          "step_id": "A0_001_02",
+          "type": "listen_scene",
+          "instruction_ru": "Представьте, что вы заходите внутрь и оглядываете гостиную.",
+          "scene_emoji": "🛋️",
+          "scene_title_ru": "Внутри комнаты",
+          "romanian_text": "Aici este o cameră. În cameră sunt o masă, un scaun și o fereastră.",
+          "translation_ru": "Здесь комната. В комнате есть стол, стул и окно.",
+          "grammar_note_ru": "«Aici este» — здесь находится (ед. ч.), «sunt» — находятся (мн. ч.)."
+        },
+        {
+          "step_id": "A0_001_03",
+          "type": "tpr_action",
+          "instruction_ru": "Послушайте просьбу и выберите действие (метод TPR).",
+          "scene_emoji": "🚪",
+          "scene_title_ru": "Команда у входа",
+          "romanian_text": "Arată-mi ușa, te rog!",
+          "translation_ru": "Покажи мне дверь, пожалуйста!",
+          "grammar_note_ru": "«Arată-mi» = покажи мне; «-mi» — краткая форма «мне».",
+          "options": [
+            {"id": "opt_1", "label_ru": "Показать на дверь", "emoji": "🚪", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Открыть окно", "emoji": "🪟", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Сесть за стол", "emoji": "🪑", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Взять ключи", "emoji": "🔑", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_001_04",
+          "type": "tpr_action",
+          "instruction_ru": "Что нужно сделать с дверью прямо сейчас?",
+          "scene_emoji": "🔓",
+          "scene_title_ru": "Открываем вход",
+          "romanian_text": "Deschide ușa și intră în cameră!",
+          "translation_ru": "Открой дверь и зайди в комнату!",
+          "grammar_note_ru": "«Deschide» — открой, «închide» — закрой, «intră» — зайди.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Закрыть окно и выйти", "emoji": "🪟", "is_correct": false},
+            {"id": "opt_2", "label_ru": "Открыть дверь и зайти", "emoji": "🚪", "is_correct": true},
+            {"id": "opt_3", "label_ru": "Включить свет на кухне", "emoji": "💡", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Позвонить другу", "emoji": "📱", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_001_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите, как простое слово «casă» растёт до полной фразы о месте жительства.",
+          "scene_emoji": "🏡",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "O casă. → Casa mea. → Locuiesc în casa mea împreună cu familia.",
+          "translation_ru": "Дом. → Мой дом. → Я живу в своём доме вместе с семьёй.",
+          "grammar_note_ru": "Определённый артикль у существительных женского рода ставится в конец слова: casă → casa."
+        },
+        {
+          "step_id": "A0_001_06",
+          "type": "recognize",
+          "instruction_ru": "Послушайте фразу о семье и выберите верный смысл.",
+          "scene_emoji": "👨‍👩‍👧",
+          "scene_title_ru": "Вечер дома",
+          "romanian_text": "Mama și tata sunt în bucătărie, iar sora mea citește o carte pe canapea.",
+          "translation_ru": "Мама и папа на кухне, а моя сестра читает книгу на диване.",
+          "grammar_note_ru": "«Iar» удобно соединяет два контрастных или параллельных действия («а / тем временем»).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Родители на кухне, а сестра читает на диване", "emoji": "📖", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Все ушли гулять в парк", "emoji": "🌳", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Брат спит в спальне", "emoji": "🛏️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Семья ищет ключи от машины", "emoji": "🔑", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_001_07",
+          "type": "tpr_action",
+          "instruction_ru": "Хозяин дома даёт вам новую команду. Выполните её.",
+          "scene_emoji": "🪑",
+          "scene_title_ru": "Приглашение присесть",
+          "romanian_text": "Stai jos pe scaun și pune geanta pe masă.",
+          "translation_ru": "Сядь на стул и положи сумку на стол.",
+          "grammar_note_ru": "«Stai jos» — садись, «pune» — положи / поставь.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Взять книгу и уйти", "emoji": "🚶", "is_correct": false},
+            {"id": "opt_2", "label_ru": "Сесть на стул и положить сумку на стол", "emoji": "🪑", "is_correct": true},
+            {"id": "opt_3", "label_ru": "Открыть холодильник", "emoji": "🧊", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Закрыть дверь на ключ", "emoji": "🔒", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_001_08",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Рассказ о себе",
+          "romanian_text": "Eu locuiesc într-o casă liniștită cu familia mea.",
+          "translation_ru": "Я живу в тихом доме со своей семьёй.",
+          "grammar_note_ru": "Буква «ș» звучит как чёткое русское [ш]: «liniștită» [лиништитэ]."
+        },
+        {
+          "step_id": "A0_001_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепим вежливую бытовую фразу вслух.",
+          "scene_emoji": "🪟",
+          "scene_title_ru": "Просьба в комнате",
+          "romanian_text": "Poți să deschizi fereastra, te rog? Este cald aici.",
+          "translation_ru": "Можешь открыть окно, пожалуйста? Здесь жарко.",
+          "grammar_note_ru": "«Poți să...» — мягкая просьба на «ты»."
+        },
+        {
+          "step_id": "A0_001_10",
+          "type": "story",
+          "instruction_ru": "Послушайте мини-историю про вечер Марии дома и ответьте на все вопросы.",
+          "scene_emoji": "👧",
+          "scene_title_ru": "История: Мария дома",
+          "romanian_text": "Maria este acasă. Ea deschide ușa, intră în cameră și se așază pe scaun.",
+          "translation_ru": "Мария дома. Она открывает дверь, заходит в комнату и садится на стул.",
+          "story_id": "story_a0_maria"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A0_002",
+      "title": "Apă, cafea și micul dejun",
+      "subtitle_ru": "Еда, напитки, вежливые просьбы в кафе и на кухне",
+      "level": "A0",
+      "topic_id": "food_drinks",
+      "estimated_minutes": 25,
+      "steps": [
+        {
+          "step_id": "A0_002_01",
+          "type": "listen_scene",
+          "instruction_ru": "Свяжите звук со зрительным образом утреннего напитка.",
+          "scene_emoji": "🥛",
+          "scene_title_ru": "Утоляем жажду",
+          "romanian_text": "Apă rece. Vreau un pahar cu apă plată.",
+          "translation_ru": "Холодная вода. Я хочу стакан негазированной воды.",
+          "grammar_note_ru": "«Apă plată» — вода без газа; «apă minerală» — газированная вода."
+        },
+        {
+          "step_id": "A0_002_02",
+          "type": "listen_scene",
+          "instruction_ru": "Утренний завтрак: слушайте ритм и интонацию предложения.",
+          "scene_emoji": "🥐",
+          "scene_title_ru": "На завтрак",
+          "romanian_text": "Dimineața mănânc pâine cu unt, brânză și beau o cafea caldă.",
+          "translation_ru": "Утром я ем хлеб с маслом, сыр и пью горячий кофе.",
+          "grammar_note_ru": "Звук «â/î» произносится как глубокое [ы]: «pâine» [пыйне], «brânză» [брынзэ]."
+        },
+        {
+          "step_id": "A0_002_03",
+          "type": "phrase_expansion",
+          "instruction_ru": "От одного слова к вежливому заказу в румынской кофейне.",
+          "scene_emoji": "☕",
+          "scene_title_ru": "Рост фразы в кафе",
+          "romanian_text": "Cafea. → O cafea cu lapte. → Aș dori o cafea cu lapte și puțin zahăr, vă rog.",
+          "translation_ru": "Кофе. → Кофе с молоком. → Я хотел бы кофе с молоком и немного сахара, пожалуйста.",
+          "grammar_note_ru": "«Aș dori...» — вежливая форма «Я бы хотел(а)» вместо прямого «Vreau»."
+        },
+        {
+          "step_id": "A0_002_04",
+          "type": "recognize",
+          "instruction_ru": "Послушайте заказ клиента и выберите точный вариант.",
+          "scene_emoji": "🍵",
+          "scene_title_ru": "У стойки кафе",
+          "romanian_text": "Bună dimineața! Aș dori un ceai verde cu lămâie și două croissante proaspete.",
+          "translation_ru": "Доброе утро! Я хотел бы зелёный чай с лимоном и два свежих круассана.",
+          "grammar_note_ru": "«Două» — форма числительного «два» для женского и среднего рода (2 круассана).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Зелёный чай с лимоном и два свежих круассана", "emoji": "🥐", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Чёрный кофе и бутерброд с сыром", "emoji": "☕", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Бутылка минеральной воды и суп", "emoji": "🍲", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Счёт за ужин и десерт", "emoji": "🧾", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_002_05",
+          "type": "tpr_action",
+          "instruction_ru": "Официант обращается к вам. Что он только что сделал?",
+          "scene_emoji": "🍽️",
+          "scene_title_ru": "Подача заказа",
+          "romanian_text": "Poftim cafeaua! Aveți nevoie de altceva?",
+          "translation_ru": "Вот, пожалуйста, ваш кофе! Вам нужно что-нибудь ещё?",
+          "grammar_note_ru": "«Poftim!» говорят, когда протягивают вам заказ или приглашают пройти.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Приносит кофе и спрашивает, нужно ли что-то ещё", "emoji": "☕", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Просит освободить столик", "emoji": "🚪", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Говорит, что кофе закончился", "emoji": "❌", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Спрашивает ваш номер телефона", "emoji": "📱", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_002_06",
+          "type": "recognize",
+          "instruction_ru": "Определите просьбу гостя в конце завтрака.",
+          "scene_emoji": "🧾",
+          "scene_title_ru": "Завершение трапезы",
+          "romanian_text": "Totul a fost delicios! Ne puteți aduce nota de plată, vă rog?",
+          "translation_ru": "Всё было восхитительно! Вы можете принести нам счёт, пожалуйста?",
+          "grammar_note_ru": "«Nota de plată» — счёт в ресторане/кафе; «delicios» — очень вкусно.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Хвалит еду и просит принести счёт", "emoji": "💳", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Жалуется, что чай холодный", "emoji": "🧊", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Просит меню на завтра", "emoji": "📋", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Ищет туалетную комнату", "emoji": "🚻", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_002_07",
+          "type": "tpr_action",
+          "instruction_ru": "Что вас просят сделать за столом?",
+          "scene_emoji": "🧂",
+          "scene_title_ru": "За общим столом",
+          "romanian_text": "Dă-mi sarea și piperul, te rog!",
+          "translation_ru": "Передай мне соль и перец, пожалуйста!",
+          "grammar_note_ru": "«Dă-mi» — дай/передай мне.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Передать соль и перец", "emoji": "🧂", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Налить горячий суп", "emoji": "🥣", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Убрать тарелки со стола", "emoji": "🍽️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Помыть фрукты", "emoji": "🍎", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_002_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вежливый заказ на румынском.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Учимся заказывать",
+          "romanian_text": "Aș dori un pahar cu apă plată și o cafea fără zahăr.",
+          "translation_ru": "Я хотел бы стакан воды без газа и кофе без сахара.",
+          "grammar_note_ru": "«Fără» = без, «cu» = с."
+        },
+        {
+          "step_id": "A0_002_09",
+          "type": "repeat",
+          "instruction_ru": "Отработайте вопрос о составе блюда вслух.",
+          "scene_emoji": "🥗",
+          "scene_title_ru": "Уточняем состав",
+          "romanian_text": "Acest fel de mâncare conține lapte sau nuci?",
+          "translation_ru": "Это блюдо содержит молоко или орехи?",
+          "grammar_note_ru": "«Fel de mâncare» = блюдо; «sau» = или."
+        },
+        {
+          "step_id": "A0_002_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю об утреннем кофе Раду и ответьте на 3 вопроса.",
+          "scene_emoji": "☕",
+          "scene_title_ru": "История: Утро в кофейне",
+          "romanian_text": "Radu intră într-o cafenea mică și comandă o cafea fierbinte cu lapte.",
+          "translation_ru": "Раду заходит в маленькое кафе и заказывает горячий кофе с молоком.",
+          "story_id": "story_a0_cafea"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A0_003",
+      "title": "Salutări, timp și numere",
+      "subtitle_ru": "Знакомство, вежливость, время суток, дни недели и числа",
+      "level": "A0",
+      "topic_id": "greetings_time",
+      "estimated_minutes": 25,
+      "steps": [
+        {
+          "step_id": "A0_003_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте естественное знакомство двух людей.",
+          "scene_emoji": "🤝",
+          "scene_title_ru": "Первая встреча",
+          "romanian_text": "Bună ziua! Mă numesc Andrei. Îmi pare bine să vă cunosc!",
+          "translation_ru": "Добрый день! Меня зовут Андрей. Приятно с вами познакомиться!",
+          "grammar_note_ru": "«Mă numesc...» (букв. «меня называют») — стандартная форма представления имени."
+        },
+        {
+          "step_id": "A0_003_02",
+          "type": "listen_scene",
+          "instruction_ru": "Запомните ритм перечисления времени и дней.",
+          "scene_emoji": "🕒",
+          "scene_title_ru": "Время и встречи",
+          "romanian_text": "Astăzi este luni. Ne vedem mâine dimineață la ora nouă.",
+          "translation_ru": "Сегодня понедельник. Увидимся завтра утром в девять часов.",
+          "grammar_note_ru": "«La ora...» = в ... часов. Дни недели в румынском пишутся со строчной буквы."
+        },
+        {
+          "step_id": "A0_003_03",
+          "type": "recognize",
+          "instruction_ru": "Что спрашивает новый знакомый?",
+          "scene_emoji": "🌍",
+          "scene_title_ru": "Откуда вы и как дела",
+          "romanian_text": "De unde sunteți și de cât timp locuiți în România?",
+          "translation_ru": "Откуда вы и как давно живёте в Румынии?",
+          "grammar_note_ru": "«De unde?» = откуда? «De cât timp?» = как давно / сколько времени?",
+          "options": [
+            {"id": "opt_1", "label_ru": "Спрашивает, откуда вы и как давно в Румынии", "emoji": "🗺️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Спрашивает, сколько стоит билет на поезд", "emoji": "🎫", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Узнаёт прогноз погоды на завтра", "emoji": "🌤️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Просит передать телефонный номер", "emoji": "📞", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_003_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите рост фразы от короткого «Salut!» до полноценного ответа.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "От приветствия к беседе",
+          "romanian_text": "Salut! → Ce mai faci? → Mulțumesc, sunt foarte bine, dar puțin obosit.",
+          "translation_ru": "Привет! → Как дела? → Спасибо, у меня всё очень хорошо, но я немного устал.",
+          "grammar_note_ru": "«Ce mai faci?» — неформальное «Как дела?» («Ce mai faceți?» — на «Вы»)."
+        },
+        {
+          "step_id": "A0_003_05",
+          "type": "tpr_action",
+          "instruction_ru": "Послушайте инструкцию со временем и выберите верное действие.",
+          "scene_emoji": "⏰",
+          "scene_title_ru": "Назначение встречи",
+          "romanian_text": "Vino la birou vineri la ora zece și adu pașaportul.",
+          "translation_ru": "Приходи в офис в пятницу в десять часов и принеси паспорт.",
+          "grammar_note_ru": "«Vino!» — приходи!, «Adu!» — принеси!",
+          "options": [
+            {"id": "opt_1", "label_ru": "Прийти в офис в пятницу в 10:00 с паспортом", "emoji": "🛂", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Позвонить в субботу вечером", "emoji": "📞", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Отправить письмо в понедельник утром", "emoji": "✉️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Подождать на вокзале в 12:00", "emoji": "🚉", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_003_06",
+          "type": "recognize",
+          "instruction_ru": "Услышьте числа в фразе. О каком количестве речь?",
+          "scene_emoji": "🔢",
+          "scene_title_ru": "Счёт и минуты",
+          "romanian_text": "Autobuzul ajunge peste cincisprezece minute, la zece și jumătate.",
+          "translation_ru": "Автобус прибудет через пятнадцать минут, в половине одиннадцатого (10:30).",
+          "grammar_note_ru": "В румынском время «10:30» буквально говорят как «десять и половина» (zece și jumătate).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Через 15 минут, в 10:30", "emoji": "🚌", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Через 50 минут, в 11:15", "emoji": "⏱️", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Через 5 минут, в 9:30", "emoji": "🕘", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Автобус уже уехал час назад", "emoji": "💨", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_003_07",
+          "type": "repeat",
+          "instruction_ru": "Потренируйте представление и знание языка вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Знакомство",
+          "romanian_text": "Vorbesc puțin românește și învăț în fiecare zi.",
+          "translation_ru": "Я немного говорю по-румынски и учусь каждый день.",
+          "grammar_note_ru": "«În fiecare zi» — каждый день."
+        },
+        {
+          "step_id": "A0_003_08",
+          "type": "tpr_action",
+          "instruction_ru": "Коллега просит перезвонить. Когда именно?",
+          "scene_emoji": "📱",
+          "scene_title_ru": "Звонок",
+          "romanian_text": "Sună-mă diseară după ora șapte.",
+          "translation_ru": "Позвони мне сегодня вечером после семи часов.",
+          "grammar_note_ru": "«Diseară» — сегодня вечером; «după» — после.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Позвонить сегодня вечером после 19:00", "emoji": "🌆", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Позвонить завтра до 7 утра", "emoji": "🌅", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Написать сообщение прямо сейчас", "emoji": "💬", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Не звонить всю неделю", "emoji": "📵", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_003_09",
+          "type": "repeat",
+          "instruction_ru": "Произнесите вслух вежливое прощание.",
+          "scene_emoji": "👋",
+          "scene_title_ru": "Прощание",
+          "romanian_text": "Mulțumesc mult! O zi frumoasă și pe curând!",
+          "translation_ru": "Большое спасибо! Хорошего дня и до скорого!",
+          "grammar_note_ru": "«Pe curând» — до скорой встречи; «La revedere» — до свидания."
+        },
+        {
+          "step_id": "A0_003_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю о новом дне и встрече друзей.",
+          "scene_emoji": "🗓️",
+          "scene_title_ru": "История: Встреча в понедельник",
+          "romanian_text": "Luni dimineața, Vlad se trezește la ora șapte și merge la cursul de română.",
+          "translation_ru": "В понедельник утром Влад просыпается в семь часов и идёт на урок румынского.",
+          "story_id": "story_a0_dimineata"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A0_004",
+      "title": "Corpul, hainele și culorile",
+      "subtitle_ru": "Одежда, цвета, внешность и описания предметов",
+      "level": "A0",
+      "topic_id": "clothes_colors",
+      "estimated_minutes": 25,
+      "steps": [
+        {
+          "step_id": "A0_004_01",
+          "type": "listen_scene",
+          "instruction_ru": "Представьте осеннее утро и выбор одежды.",
+          "scene_emoji": "🧥",
+          "scene_title_ru": "Одежда по погоде",
+          "romanian_text": "Afară este frig. Port o geacă albastră, blugi și pantofi negri.",
+          "translation_ru": "На улице холодно. На мне синяя куртка, джинсы и чёрные туфли.",
+          "grammar_note_ru": "В румынском прилагательное цвета обычно стоит ПОСЛЕ существительного: geacă albastră (синяя куртка)."
+        },
+        {
+          "step_id": "A0_004_02",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте описание внешности и предметов.",
+          "scene_emoji": "👒",
+          "scene_title_ru": "Детали и цвета",
+          "romanian_text": "Ea are păr lung și poartă o rochie verde și o pălărie albă.",
+          "translation_ru": "У неё длинные волосы, на ней зелёное платье и белая шляпа.",
+          "grammar_note_ru": "«A purta» = носить одежду (eu port, el/ea poartă)."
+        },
+        {
+          "step_id": "A0_004_03",
+          "type": "tpr_action",
+          "instruction_ru": "Что нужно надеть или взять по команде?",
+          "scene_emoji": "🧣",
+          "scene_title_ru": "Сборы на улицу",
+          "romanian_text": "Pune-ți haina caldă și ia umbrela roșie!",
+          "translation_ru": "Надень тёплое пальто/куртку и возьми красный зонт!",
+          "grammar_note_ru": "«Pune-ți» — надень (на себя); «ia» — возьми.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Надеть тёплую верхнюю одежду и взять красный зонт", "emoji": "☂️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Снять кроссовки и открыть окно", "emoji": "👟", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Купить новую белую рубашку", "emoji": "👔", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Сложить одежду в чемодан", "emoji": "🧳", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_004_04",
+          "type": "recognize",
+          "instruction_ru": "Послушайте покупателя в магазине одежды. Что ему нужно?",
+          "scene_emoji": "👕",
+          "scene_title_ru": "Примерка в магазине",
+          "romanian_text": "Îmi place această cămașă albă, dar este puțin mică. Aveți mărimea L?",
+          "translation_ru": "Мне нравится эта белая рубашка, но она немного мала. У вас есть размер L?",
+          "grammar_note_ru": "«Îmi place...» = Мне нравится...; «mărimea» = размер одежды/обуви.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Хочет белую рубашку большего размера (L)", "emoji": "👔", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Ищет синие брюки со скидкой", "emoji": "👖", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Хочет вернуть чёрную куртку", "emoji": "🧥", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Спрашивает цену белых носков", "emoji": "🧦", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_004_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "Смотрите, как простое слово «pantofi» превращается в конкретный запрос.",
+          "scene_emoji": "👞",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Pantofi. → Pantofi negri. → Caut o pereche de pantofi negri foarte comozi.",
+          "translation_ru": "Туфли. → Чёрные туфли. → Я ищу пару очень удобных чёрных туфель.",
+          "grammar_note_ru": "«O pereche de...» = пара (туфель, носков, перчаток)."
+        },
+        {
+          "step_id": "A0_004_06",
+          "type": "tpr_action",
+          "instruction_ru": "Продавец предлагает действие в примерочной.",
+          "scene_emoji": "🪞",
+          "scene_title_ru": "В примерочной",
+          "romanian_text": "Probați puloverul aici, cabina este în stânga.",
+          "translation_ru": "Примерьте свитер здесь, примерочная находится слева.",
+          "grammar_note_ru": "«A proba» = примерять; «cabină de probă» = примерочная.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Примерить свитер в кабинке слева", "emoji": "🧶", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Оплатить покупку на кассе справа", "emoji": "💳", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Снять шапку у входа", "emoji": "🧢", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Выйти на второй этаж", "emoji": "🪜", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_004_07",
+          "type": "recognize",
+          "instruction_ru": "Определите, что не так с цветом или размером вещи.",
+          "scene_emoji": "🎨",
+          "scene_title_ru": "Выбор цвета",
+          "romanian_text": "Pantalonii aceștia sunt prea lungi, prefer modelul gri sau bleumarin.",
+          "translation_ru": "Эти брюки слишком длинные, я предпочитаю серую или тёмно-синюю модель.",
+          "grammar_note_ru": "«Prea...» = слишком (prea lung — слишком длинный, prea scump — слишком дорогой).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Брюки слишком длинные; предпочитает серый или тёмно-синий цвет", "emoji": "👖", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Рубашка слишком короткая и яркая", "emoji": "👕", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Ботинки идеально подходят", "emoji": "👞", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Куртка порвана на рукаве", "emoji": "🧥", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A0_004_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вопрос продавцу.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "В отделе одежды",
+          "romanian_text": "Aveți această bluză și pe altă culoare?",
+          "translation_ru": "У вас есть эта блузка/кофта в другом цвете?",
+          "grammar_note_ru": "«Altă culoare» = другой цвет."
+        },
+        {
+          "step_id": "A0_004_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите фразу о комфорте и размере.",
+          "scene_emoji": "👌",
+          "scene_title_ru": "Идеальная посадка",
+          "romanian_text": "Această geacă îmi vine perfect și este foarte călduroasă.",
+          "translation_ru": "Эта куртка мне отлично подходит и очень тёплая.",
+          "grammar_note_ru": "«Îmi vine bine/perfect» — мне идёт / хорошо сидит (об одежде)."
+        },
+        {
+          "step_id": "A0_004_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю о покупке куртки перед похолоданием.",
+          "scene_emoji": "🛍️",
+          "scene_title_ru": "История: Новое пальто",
+          "romanian_text": "Ana caută o geacă nouă de toamnă în centrul orașului.",
+          "translation_ru": "Ана ищет новую осеннюю куртку в центре города.",
+          "story_id": "story_a0_magazin"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A1_001",
+      "title": "În oraș și la cumpărături",
+      "subtitle_ru": "Ориентирование по городу, рынок, супермаркет, цены и оплата",
+      "level": "A1",
+      "topic_id": "city_shopping",
+      "estimated_minutes": 28,
+      "steps": [
+        {
+          "step_id": "A1_001_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте вопрос прохожего в городе, визуализируя перекрёсток.",
+          "scene_emoji": "🗺️",
+          "scene_title_ru": "Поиск остановки",
+          "romanian_text": "Scuzați-mă, unde este cea mai apropiată stație de autobuz?",
+          "translation_ru": "Извините, где находится ближайшая автобусная остановка?",
+          "grammar_note_ru": "«Cea mai apropiată» = самая близкая (превосходная степень)."
+        },
+        {
+          "step_id": "A1_001_02",
+          "type": "tpr_action",
+          "instruction_ru": "Прохожий объясняет маршрут. Куда нужно идти?",
+          "scene_emoji": "🧭",
+          "scene_title_ru": "Маршрут по улице",
+          "romanian_text": "Mergeți drept înainte, treceți strada la semafor și apoi luați-o la dreapta.",
+          "translation_ru": "Идите прямо, перейдите улицу на светофоре, а затем поверните направо.",
+          "grammar_note_ru": "«Drept înainte» — прямо; «la semafor» — у светофора; «la dreapta» — направо.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Прямо, перейти на светофоре и повернуть направо", "emoji": "↪️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Развернуться назад и идти налево", "emoji": "↩️", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Спуститься в метро и проехать 2 станции", "emoji": "🚇", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Ждать такси у аптеки", "emoji": "🚕", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_001_03",
+          "type": "listen_scene",
+          "instruction_ru": "Погрузитесь в атмосферу утреннего продуктового рынка.",
+          "scene_emoji": "🍅",
+          "scene_title_ru": "На рынке",
+          "romanian_text": "Vreau un kilogram de roșii dulci, o legătură de mărar și niște brânză proaspătă.",
+          "translation_ru": "Я хочу килограмм сладких помидоров, пучок укропа и немного свежего сыра.",
+          "grammar_note_ru": "«Niște» означает «немного / несколько» перед неисчисляемыми продуктами."
+        },
+        {
+          "step_id": "A1_001_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "Наблюдайте, как развивается фраза о покупке и оплате.",
+          "scene_emoji": "💳",
+          "scene_title_ru": "На кассе",
+          "romanian_text": "Cât costă? → Cât costă totul împreună? → Pot să plătesc cu cardul sau doar numerar?",
+          "translation_ru": "Сколько стоит? → Сколько стоит всё вместе? → Я могу оплатить картой или только наличными?",
+          "grammar_note_ru": "«Cu cardul» — картой; «cu numerar / cash» — наличными."
+        },
+        {
+          "step_id": "A1_001_05",
+          "type": "recognize",
+          "instruction_ru": "Что спрашивает продавец на кассе?",
+          "scene_emoji": "🛍️",
+          "scene_title_ru": "Вопрос кассира",
+          "romanian_text": "Aveți nevoie de o pungă și doriți bonul fiscal?",
+          "translation_ru": "Вам нужен пакет и нужен ли вам кассовый чек?",
+          "grammar_note_ru": "«Pungă» — пакет; «bon fiscal» — чек в магазине.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Нужен ли пакет и чек", "emoji": "🧾", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Есть ли у вас карта скидок", "emoji": "🪪", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Хотите ли взвесить яблоки", "emoji": "🍎", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Будете ли вы платить евро", "emoji": "💶", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_001_06",
+          "type": "tpr_action",
+          "instruction_ru": "Покупатель уточняет расположение отдела в супермаркете.",
+          "scene_emoji": "🥖",
+          "scene_title_ru": "Поиск отдела",
+          "romanian_text": "Mergeți până la capătul culoarului și găsiți brutăria pe stânga.",
+          "translation_ru": "Пройдите до конца прохода и найдёте пекарню слева.",
+          "grammar_note_ru": "«Până la capăt» — до конца; «brutărie» — булочная / пекарня.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Пройти до конца прохода и посмотреть налево", "emoji": "🥖", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Вернуться к главному входу", "emoji": "🚪", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Подняться на эскалаторе", "emoji": "🔼", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Позвонить консультанту", "emoji": "📞", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_001_07",
+          "type": "recognize",
+          "instruction_ru": "Определите график работы магазина по звучащей фразе.",
+          "scene_emoji": "🕒",
+          "scene_title_ru": "Часы работы",
+          "romanian_text": "Magazinul este deschis de luni până sâmbătă între orele opt și douăzeci.",
+          "translation_ru": "Магазин открыт с понедельника по субботу с восьми до двадцати часов.",
+          "grammar_note_ru": "«De ... până ...» = с ... по ...; «între orele...» = в часы с ... до ...",
+          "options": [
+            {"id": "opt_1", "label_ru": "Работает с Пн по Сб с 8:00 до 20:00", "emoji": "📅", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Открыт только по воскресеньям", "emoji": "🚫", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Работает круглосуточно без выходных", "emoji": "🌙", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Закрывается на обед в 12:00", "emoji": "🥪", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_001_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вопрос о месте на улице.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Спрашиваем дорогу",
+          "romanian_text": "Nu vă supărați, este departe de aici până în centru?",
+          "translation_ru": "Извините за беспокойство, отсюда далеко до центра?",
+          "grammar_note_ru": "«Nu vă supărați» (букв. «не сердитесь») — очень вежливый способ начать вопрос к прохожему."
+        },
+        {
+          "step_id": "A1_001_09",
+          "type": "repeat",
+          "instruction_ru": "Произнесите уверенно просьбу на рынке.",
+          "scene_emoji": "🍎",
+          "scene_title_ru": "Покупка фруктов",
+          "romanian_text": "Aș dori două kilograme de mere și o legătură de ceapă verde.",
+          "translation_ru": "Я хотел бы два килограмма яблок и пучок зелёного лука.",
+          "grammar_note_ru": "«O legătură» = один пучок (зелени, редиса)."
+        },
+        {
+          "step_id": "A1_001_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю о походе Иона на рынок и ответьте на 3 вопроса.",
+          "scene_emoji": "🧺",
+          "scene_title_ru": "История: На рынке",
+          "romanian_text": "Ion merge la piață dimineața. El cumpără roșii proaspete și pâine caldă.",
+          "translation_ru": "Ион идёт утром на рынок. Он покупает свежие помидоры и тёплый хлеб.",
+          "story_id": "story_a1_piata"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A1_002",
+      "title": "Transport, gară și călătorii",
+      "subtitle_ru": "Билеты, поезд, расписание, перроны, метро и пересадки",
+      "level": "A1",
+      "topic_id": "transport_travel",
+      "estimated_minutes": 28,
+      "steps": [
+        {
+          "step_id": "A1_002_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте диалог у кассы железнодорожного вокзала.",
+          "scene_emoji": "🚉",
+          "scene_title_ru": "На вокзале",
+          "romanian_text": "Bună ziua! Un bilet dus-întors până la Brașov, pentru trenul de la ora zece.",
+          "translation_ru": "Добрый день! Один билет туда-обратно до Брашова на поезд в десять часов.",
+          "grammar_note_ru": "«Dus» — в одну сторону; «dus-întors» — туда и обратно."
+        },
+        {
+          "step_id": "A1_002_02",
+          "type": "listen_scene",
+          "instruction_ru": "Обратите внимание на номер пути и вагона.",
+          "scene_emoji": "🚆",
+          "scene_title_ru": "Объявление по громкой связи",
+          "romanian_text": "Trenul spre Sibiu pleacă de la linia trei, cu o întârziere de zece minute.",
+          "translation_ru": "Поезд в Сибиу отправляется с третьего пути с задержкой в десять минут.",
+          "grammar_note_ru": "«Linia / peronul» — путь / платформа; «întârziere» — опоздание, задержка."
+        },
+        {
+          "step_id": "A1_002_03",
+          "type": "tpr_action",
+          "instruction_ru": "Контролёр или кассир даёт указание. Куда идти?",
+          "scene_emoji": "🎫",
+          "scene_title_ru": "Посадка на поезд",
+          "romanian_text": "Mergeți pe peronul doi și urcați în vagonul patru.",
+          "translation_ru": "Пройдите на второй перрон и садитесь в четвёртый вагон.",
+          "grammar_note_ru": "«A urca în...» — садиться в (поезд, автобус, лифт); «a coborî» — выходить.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Идти на платформу 2 и зайти в вагон 4", "emoji": "🚃", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Подойти к 4-й кассе за новым билетом", "emoji": "🧾", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Оставить багаж в камере хранения", "emoji": "🧳", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Пересесть на метро на 2-й станции", "emoji": "🚇", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_002_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "Посмотрите, как слово «bilet» вырастает в уверенную поездку.",
+          "scene_emoji": "🎟️",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Un bilet. → Un bilet de tren. → Aș dori un bilet de tren cu loc rezervat la fereastră.",
+          "translation_ru": "Билет. → Билет на поезд. → Я хотел бы билет на поезд с забронированным местом у окна.",
+          "grammar_note_ru": "«Loc la fereastră» — место у окна; «loc la culoar» — место у прохода."
+        },
+        {
+          "step_id": "A1_002_05",
+          "type": "recognize",
+          "instruction_ru": "Уточните в метро: где нужно выйти или пересесть?",
+          "scene_emoji": "🚇",
+          "scene_title_ru": "Пересадка в метро",
+          "romanian_text": "Pentru Piața Unirii trebuie să schimbați la Victoriei pe magistrala albastră.",
+          "translation_ru": "Чтобы попасть на Площадь Унирии, нужно пересесть на станции Виктории на синюю ветку.",
+          "grammar_note_ru": "«Trebuie să schimbați» = вам нужно пересесть / поменять (транспорт).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Нужно пересесть на Виктории на синюю линию", "emoji": "🔵", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Выйти сейчас и идти пешком 3 км", "emoji": "🚶", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Вы сели не в ту сторону, вернитесь назад", "emoji": "↩️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Синяя линия сегодня закрыта на ремонт", "emoji": "🚧", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_002_06",
+          "type": "tpr_action",
+          "instruction_ru": "Водитель автобуса или таксист просит вас о действии.",
+          "scene_emoji": "🚌",
+          "scene_title_ru": "В городском транспорте",
+          "romanian_text": "Validați cardul de călătorie când urcați în autobuz!",
+          "translation_ru": "Провалидируйте проездную карту, когда заходите в автобус!",
+          "grammar_note_ru": "«A valida» = приложить билет/карту к валидатору.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Приложить транспортную карту к валидатору при входе", "emoji": "💳", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Открыть заднюю дверь для выхода", "emoji": "🚪", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Спросить у водителя карту города", "emoji": "🗺️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Положить чемодан в багажник", "emoji": "🧳", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_002_07",
+          "type": "recognize",
+          "instruction_ru": "Сколько длится поездка и во сколько прибытие?",
+          "scene_emoji": "⏱️",
+          "scene_title_ru": "Время в пути",
+          "romanian_text": "Călătoria durează două ore și jumătate, deci ajungem la destinație înainte de prânz.",
+          "translation_ru": "Поездка длится два с половиной часа, так что мы прибудем в пункт назначения до обеда.",
+          "grammar_note_ru": "«Durează» — длится; «deci» — следовательно / так что; «prânz» — обед / полдень.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Ехать 2,5 часа, приедут до обеда", "emoji": "🕛", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Ехать 5 часов, приедут поздно ночью", "emoji": "🌙", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Поезд уже прибыл на вокзал", "emoji": "🏁", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Нужно ждать 2 часа отправления", "emoji": "⏳", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_002_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вопрос у кассы.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Уточняем платформу",
+          "romanian_text": "De la ce peron pleacă următorul tren spre Cluj?",
+          "translation_ru": "С какого перрона отправляется следующий поезд в Клуж?",
+          "grammar_note_ru": "«Următorul» = следующий (мужской/средний род)."
+        },
+        {
+          "step_id": "A1_002_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите фразу для такси или маршрутки.",
+          "scene_emoji": "🚕",
+          "scene_title_ru": "Остановка по требованию",
+          "romanian_text": "Puteți să opriți aici, chiar lângă colțul străzii?",
+          "translation_ru": "Вы можете остановить здесь, прямо возле угла улицы?",
+          "grammar_note_ru": "«Lângă colț» = возле угла; «chiar» = прямо / как раз."
+        },
+        {
+          "step_id": "A1_002_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю о поездке с вокзала Gara de Nord.",
+          "scene_emoji": "🚆",
+          "scene_title_ru": "История: Поездка на поезде",
+          "romanian_text": "Mihai ajunge la gară cu douăzeci de minute mai devreme și își cumpără bilet.",
+          "translation_ru": "Михай приезжает на вокзал на двадцать минут раньше и покупает себе билет.",
+          "story_id": "story_a1_gara"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A1_003",
+      "title": "Ziua mea și rutina zilnică",
+      "subtitle_ru": "Распорядок дня, возвратные глаголы, привычки и отдых",
+      "level": "A1",
+      "topic_id": "daily_routine",
+      "estimated_minutes": 28,
+      "steps": [
+        {
+          "step_id": "A1_003_01",
+          "type": "listen_scene",
+          "instruction_ru": "Прослушайте утренний распорядок без перевода.",
+          "scene_emoji": "🌅",
+          "scene_title_ru": "Утреннее пробуждение",
+          "romanian_text": "În fiecare dimineață mă trezesc la șapte, fac un duș și mă îmbrac repede.",
+          "translation_ru": "Каждое утро я просыпаюсь в семь, принимаю душ и быстро одеваюсь.",
+          "grammar_note_ru": "Возвратные глаголы (себя): «mă trezesc» (просыпаюсь), «mă îmbrac» (одеваюсь)."
+        },
+        {
+          "step_id": "A1_003_02",
+          "type": "listen_scene",
+          "instruction_ru": "Продолжение дня: работа и перерыв.",
+          "scene_emoji": "💻",
+          "scene_title_ru": "Рабочий день",
+          "romanian_text": "Lucrez de la nouă la cinci, iar la prânz ies să mănânc cu colegii.",
+          "translation_ru": "Я работаю с девяти до пяти, а в обед выхожу поесть с коллегами.",
+          "grammar_note_ru": "«A ieși» — выходить (eu ies, tu ieși, el iese)."
+        },
+        {
+          "step_id": "A1_003_03",
+          "type": "tpr_action",
+          "instruction_ru": "Вечером дома: какое действие вам предлагают сделать?",
+          "scene_emoji": "🛋️",
+          "scene_title_ru": "Отдых вечером",
+          "romanian_text": "Odihnește-te puțin și bea un ceai cald înainte de culcare.",
+          "translation_ru": "Отдохни немного и выпей тёплого чая перед сном.",
+          "grammar_note_ru": "«Odihnește-te» — отдохни; «înainte de culcare» — перед сном.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Немного отдохнуть и выпить тёплый чай перед сном", "emoji": "🍵", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Начать генеральную уборку кухни", "emoji": "🧹", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Выйти на пробежку в полночь", "emoji": "🏃", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Включить громкую музыку", "emoji": "🔊", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_003_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "От глагола действия к развёрнутому рассказу о привычке.",
+          "scene_emoji": "📚",
+          "scene_title_ru": "Вечерние привычки",
+          "romanian_text": "Citesc. → Citesc seara. → Seara, după cină, citesc jumătate de oră înainte să dorm.",
+          "translation_ru": "Я читаю. → Я читаю вечером. → Вечером, после ужина, я читаю полчаса перед тем как уснуть.",
+          "grammar_note_ru": "«Înainte să + глагол» = перед тем как что-то сделать."
+        },
+        {
+          "step_id": "A1_003_05",
+          "type": "recognize",
+          "instruction_ru": "Что делает человек после работы?",
+          "scene_emoji": "🏋️",
+          "scene_title_ru": "Спорт и дом",
+          "romanian_text": "Marțea și joia merg la sală, apoi trec pe la supermarket și gătesc cina.",
+          "translation_ru": "По вторникам и четвергам я хожу в спортзал, потом захожу в супермаркет и готовлю ужин.",
+          "grammar_note_ru": "«Marțea» / «joia» — с артиклем «-a» на конце означает регулярность («по вторникам», «по четвергам»).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Ходит в зал, заходит в магазин и готовит ужин", "emoji": "🥗", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Спит сразу после обеда", "emoji": "😴", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Едет на вокзал встречать гостей", "emoji": "🚉", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Работает сверхурочно до ночи", "emoji": "💼", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_003_06",
+          "type": "recognize",
+          "instruction_ru": "Поймите, как часто происходит это действие.",
+          "scene_emoji": "🧹",
+          "scene_title_ru": "Выходные дела",
+          "romanian_text": "Fac curățenie în apartament o dată pe săptămână, de obicei sâmbătă dimineața.",
+          "translation_ru": "Я убираюсь в квартире один раз в неделю, обычно в субботу утром.",
+          "grammar_note_ru": "«O dată pe săptămână» = один раз в неделю; «de obicei» = обычно.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Убирается раз в неделю, обычно в субботу утром", "emoji": "🧼", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Убирается каждый день вечером", "emoji": "🌙", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Вызывает клининг раз в месяц", "emoji": "📅", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Уезжает из города каждые выходные", "emoji": "🚗", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_003_07",
+          "type": "tpr_action",
+          "instruction_ru": "Напоминание утром перед выходом из дома.",
+          "scene_emoji": "🔑",
+          "scene_title_ru": "Выход из квартиры",
+          "romanian_text": "Stinge lumina, închide ușa și verifică dacă ai cheile!",
+          "translation_ru": "Выключи свет, закрой дверь и проверь, есть ли у тебя ключи!",
+          "grammar_note_ru": "«A stinge» = тушить / выключать свет; «a aprinde» = включать.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Выключить свет, закрыть дверь и проверить ключи", "emoji": "💡", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Открыть все окна и включить телевизор", "emoji": "📺", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Поставить будильник на 6 утра", "emoji": "⏰", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Положить телефон на зарядку", "emoji": "🔋", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_003_08",
+          "type": "repeat",
+          "instruction_ru": "Расскажите о своём обычном утре вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Моё утро",
+          "romanian_text": "Mă trezesc devreme, mă spăl pe față și pregătesc micul dejun.",
+          "translation_ru": "Я просыпаюсь рано, умываюсь и готовлю завтрак.",
+          "grammar_note_ru": "«Devreme» = рано, «târziu» = поздно."
+        },
+        {
+          "step_id": "A1_003_09",
+          "type": "repeat",
+          "instruction_ru": "Потренируйте фразу о вечернем времени.",
+          "scene_emoji": "🌙",
+          "scene_title_ru": "Вечерний отдых",
+          "romanian_text": "Când mă întorc acasă, mă plimb puțin prin parc ca să mă relaxez.",
+          "translation_ru": "Когда я возвращаюсь домой, я немного гуляю по парку, чтобы расслабиться.",
+          "grammar_note_ru": "«Ca să...» = для того чтобы..."
+        },
+        {
+          "step_id": "A1_003_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю об обычном дне Дианы и проверьте себя.",
+          "scene_emoji": "📅",
+          "scene_title_ru": "История: Один день Дианы",
+          "romanian_text": "Diana pleacă de acasă la opt și jumătate ca să ajungă la timp la birou.",
+          "translation_ru": "Диана выходит из дома в половине девятого, чтобы вовремя добраться в офис.",
+          "story_id": "story_a1_ziua"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A1_004",
+      "title": "La restaurant și invitații",
+      "subtitle_ru": "Бронирование столика, традиционные блюда, отзывы и приглашения",
+      "level": "A1",
+      "topic_id": "restaurant_social",
+      "estimated_minutes": 28,
+      "steps": [
+        {
+          "step_id": "A1_004_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте вход в ресторан и бронирование столика.",
+          "scene_emoji": "🍽️",
+          "scene_title_ru": "У входа в ресторан",
+          "romanian_text": "Bună seara! Avem o rezervare pentru două persoane pe numele Popescu.",
+          "translation_ru": "Добрый вечер! У нас бронь на две персоны на имя Попеску.",
+          "grammar_note_ru": "«Pe numele...» = на имя / фамилию (при бронировании столика или отеля)."
+        },
+        {
+          "step_id": "A1_004_02",
+          "type": "listen_scene",
+          "instruction_ru": "Знакомство с меню румынской кухни.",
+          "scene_emoji": "🍲",
+          "scene_title_ru": "Румынская кухня",
+          "romanian_text": "Vă recomand ciorba de legume, sarmale cu mămăligă și papanași la desert.",
+          "translation_ru": "Я рекомендую вам овощной кислый суп, голубцы с мамалыгой и папанаши на десерт.",
+          "grammar_note_ru": "«Ciorbă» — традиционный румынский суп; «papanași» — знаменитые пончики с творогом и сметаной."
+        },
+        {
+          "step_id": "A1_004_03",
+          "type": "tpr_action",
+          "instruction_ru": "Официант предлагает вам место. Где вы окажетесь?",
+          "scene_emoji": "🪑",
+          "scene_title_ru": "Выбор столика",
+          "romanian_text": "Urmați-mă, vă rog! Avem o masă liberă pe terasă lângă fântână.",
+          "translation_ru": "Следуйте за мной, пожалуйста! У нас есть свободный столик на террасе возле фонтана.",
+          "grammar_note_ru": "«Urmați-mă» = следуйте за мной.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Пройти за официантом за столик на террасе у фонтана", "emoji": "⛲", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Подождать в очереди на улице 30 минут", "emoji": "⏳", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Забрать еду навынос у стойки", "emoji": "🥡", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Пересесть за барную стойку внутри", "emoji": "🍹", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_004_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "Посмотрите, как дружеское приглашение становится точным планом.",
+          "scene_emoji": "🎉",
+          "scene_title_ru": "Приглашение друзей",
+          "romanian_text": "Ieșim? → Ieșim la cină? → Vrei să ieșim la cină vineri seară la restaurantul nou?",
+          "translation_ru": "Выйдем? → Пойдём на ужин? → Хочешь пойти на ужин в пятницу вечером в новый ресторан?",
+          "grammar_note_ru": "«Vrei să...?» — естественный разговорный способ пригласить друга."
+        },
+        {
+          "step_id": "A1_004_05",
+          "type": "recognize",
+          "instruction_ru": "Что ответил гость о своих вкусах?",
+          "scene_emoji": "🥗",
+          "scene_title_ru": "Предпочтения в еде",
+          "romanian_text": "Nu mănânc carne, așa că prefer o salată proaspătă și legume la grătar.",
+          "translation_ru": "Я не ем мясо, поэтому предпочитаю свежий салат и овощи на гриле.",
+          "grammar_note_ru": "«Așa că...» = так что / поэтому; «la grătar» = на гриле.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Не ест мясо, выбирает салат и овощи на гриле", "emoji": "🥦", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Хочет стейк с картофелем", "emoji": "🥩", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Имеет аллергию на все овощи", "emoji": "🚫", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Заказывает только десерт и кофе", "emoji": "🍰", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_004_06",
+          "type": "recognize",
+          "instruction_ru": "Определите способ оплаты, о котором просит компания.",
+          "scene_emoji": "💶",
+          "scene_title_ru": "Оплата счёта",
+          "romanian_text": "Putem plăti separat? Eu am doar bancnote, iar prietenul meu plătește cu cardul.",
+          "translation_ru": "Мы можем оплатить раздельно? У меня только купюры, а мой друг платит картой.",
+          "grammar_note_ru": "«Separat» = раздельно; «împreună» = вместе.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Хотят разделить счёт: один наличными, другой картой", "emoji": "💳", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Хотят оплатить всё одним чеком", "emoji": "🧾", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Забыли кошелёк дома", "emoji": "👛", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Просят включить чаевые в счёт", "emoji": "🪙", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_004_07",
+          "type": "tpr_action",
+          "instruction_ru": "Официант принёс блюдо и желает вам приятного аппетита.",
+          "scene_emoji": "🥂",
+          "scene_title_ru": "За столом",
+          "romanian_text": "Poftă bună! Atenție, farfuria este foarte fierbinte.",
+          "translation_ru": "Приятного аппетита! Осторожно, тарелка очень горячая.",
+          "grammar_note_ru": "«Poftă bună!» = Приятного аппетита! «Noroc!» = На здоровье (при тосте) / Удачи!",
+          "options": [
+            {"id": "opt_1", "label_ru": "Быть осторожным с горячей тарелкой", "emoji": "🔥", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Попросить поменять вилку", "emoji": "🍴", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Добавить побольше льда в суп", "emoji": "🧊", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Покинуть столик", "emoji": "🚶", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A1_004_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух бронирование столика по телефону.",
+          "scene_emoji": "📞",
+          "scene_title_ru": "Бронь столика",
+          "romanian_text": "Bună ziua, aș dori să rezerv o masă pentru patru persoane la ora opt.",
+          "translation_ru": "Добрый день, я хотел бы забронировать столик на четырёх человек на восемь часов.",
+          "grammar_note_ru": "«A rezerva o masă» = забронировать столик."
+        },
+        {
+          "step_id": "A1_004_09",
+          "type": "repeat",
+          "instruction_ru": "Скажите тёплый тост или благодарность вслух.",
+          "scene_emoji": "🥂",
+          "scene_title_ru": "Тост и комплимент",
+          "romanian_text": "Noroc! Mulțumim pentru invitație, mâncarea este extraordinară!",
+          "translation_ru": "Будем здоровы! Спасибо за приглашение, еда потрясающая!",
+          "grammar_note_ru": "«Pentru invitație» = за приглашение."
+        },
+        {
+          "step_id": "A1_004_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю об ужине друзей в старом городе.",
+          "scene_emoji": "🍲",
+          "scene_title_ru": "История: Ужин в ресторане",
+          "romanian_text": "Vineri seară, Mara și Matei merg la un restaurant tradițional din centrul vechi.",
+          "translation_ru": "В пятницу вечером Мара и Матей идут в традиционный ресторан в старом центре.",
+          "story_id": "story_a1_restaurant"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A2_001",
+      "title": "Sănătate, medic și farmacie",
+      "subtitle_ru": "Симптомы, запись к врачу, советы фармацевта и рецепты",
+      "level": "A2",
+      "topic_id": "health_services",
+      "estimated_minutes": 30,
+      "steps": [
+        {
+          "step_id": "A2_001_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте описание самочувствия в кабинете врача.",
+          "scene_emoji": "🤒",
+          "scene_title_ru": "Симптомы простуды",
+          "romanian_text": "De ieri mă doare gâtul, am febră ușoară și tușesc destul de des.",
+          "translation_ru": "Со вчерашнего дня у меня болит горло, небольшая температура и я довольно часто кашляю.",
+          "grammar_note_ru": "«Mă doare...» (болит один орган), «Mă dor...» (болят множественные части, например: mă dor ochii)."
+        },
+        {
+          "step_id": "A2_001_02",
+          "type": "listen_scene",
+          "instruction_ru": "В аптеке: слушайте диалог о лекарствах.",
+          "scene_emoji": "💊",
+          "scene_title_ru": "В аптеке",
+          "romanian_text": "Aveți nevoie de rețetă pentru acest antibiotic, dar siropul de tuse se vinde fără rețetă.",
+          "translation_ru": "Для этого антибиотика вам нужен рецепт, но сироп от кашля продаётся без рецепта.",
+          "grammar_note_ru": "«Rețetă» = медицинский рецепт (или кулинарный рецепт)."
+        },
+        {
+          "step_id": "A2_001_03",
+          "type": "recognize",
+          "instruction_ru": "Как именно нужно принимать лекарство по совету фармацевта?",
+          "scene_emoji": "🩺",
+          "scene_title_ru": "Режим приёма",
+          "romanian_text": "Luați câte o pastilă de două ori pe zi, întotdeauna după masă, cu multă apă.",
+          "translation_ru": "Принимайте по одной таблетке два раза в день, всегда после еды, с большим количеством воды.",
+          "grammar_note_ru": "«De două ori pe zi» = два раза в день; «după masă» = после еды.",
+          "options": [
+            {"id": "opt_1", "label_ru": "По 1 таблетке 2 раза в день после еды, запивая водой", "emoji": "💊", "is_correct": true},
+            {"id": "opt_2", "label_ru": "По 2 таблетки перед сном натощак", "emoji": "🌙", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Только когда поднимется высокая температура", "emoji": "🌡️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Растворить в горячем чае утром", "emoji": "🍵", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_001_04",
+          "type": "tpr_action",
+          "instruction_ru": "Врач проводит осмотр. Какую команду вы слышите?",
+          "scene_emoji": "🏥",
+          "scene_title_ru": "На приёме у врача",
+          "romanian_text": "Respirați adânc și deschideți gura ca să vă consult gâtul!",
+          "translation_ru": "Сделайте глубокий вдох и откройте рот, чтобы я осмотрел вам горло!",
+          "grammar_note_ru": "«Respirați adânc» = дышите глубоко; «ca să vă consult» = чтобы вас осмотреть.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Глубоко вдохнуть и открыть рот для осмотра", "emoji": "😮", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Поднять правую руку и присесть", "emoji": "✋", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Измерить давление дома вечером", "emoji": "🩺", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Подождать результаты анализа в коридоре", "emoji": "🪑", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_001_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "От простого слова «programare» до полноценного звонка в клинику.",
+          "scene_emoji": "📅",
+          "scene_title_ru": "Запись в клинику",
+          "romanian_text": "Programare. → Fac o programare. → Aș dori să fac o programare la medic pentru mâine dimineață.",
+          "translation_ru": "Запись. → Я записываюсь. → Я хотел бы записаться к врачу на завтрашнее утро.",
+          "grammar_note_ru": "«A face o programare» = записаться на приём."
+        },
+        {
+          "step_id": "A2_001_06",
+          "type": "recognize",
+          "instruction_ru": "Что спрашивает регистратор клиники?",
+          "scene_emoji": "🪪",
+          "scene_title_ru": "В регистратуре",
+          "romanian_text": "Aveți asigurare medicală sau plătiți consultația privat?",
+          "translation_ru": "У вас есть медицинская страховка или вы оплачиваете консультацию частным образом?",
+          "grammar_note_ru": "«Asigurare medicală» = медицинская страховка.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Есть ли медстраховка или оплата будет частной", "emoji": "🏥", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Какой у вас домашний адрес", "emoji": "🏠", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Принимаете ли вы витамины", "emoji": "🍊", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Хотите ли вы перенести приём на пятницу", "emoji": "📆", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_001_07",
+          "type": "tpr_action",
+          "instruction_ru": "Полезный совет для быстрого выздоровления.",
+          "scene_emoji": "🛏️",
+          "scene_title_ru": "Рекомендация врача",
+          "romanian_text": "Stați acasă trei zile, odihniți-vă și evitați efortul fizic.",
+          "translation_ru": "Оставайтесь дома три дня, отдыхайте и избегайте физических нагрузок.",
+          "grammar_note_ru": "«A evita» = избегать; «efort fizic» = физическая нагрузка.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Оставаться дома 3 дня, отдыхать без нагрузок", "emoji": "🏡", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Выйти на работу завтра рано утром", "emoji": "💼", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Пойти в бассейн вечером", "emoji": "🏊", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Пить меньше воды", "emoji": "💧", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_001_08",
+          "type": "repeat",
+          "instruction_ru": "Произнесите вслух жалобу при визите к стоматологу или терапевту.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Описываем боль",
+          "romanian_text": "Mă doare capul foarte tare și sunt alergic la penicilină.",
+          "translation_ru": "У меня очень сильно болит голова, и у меня аллергия на пенициллин.",
+          "grammar_note_ru": "Очень важная фраза: «Sunt alergic(ă) la...» — У меня аллергия на..."
+        },
+        {
+          "step_id": "A2_001_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите фразу для записи на анализы или осмотр.",
+          "scene_emoji": "📞",
+          "scene_title_ru": "Подтверждение времени",
+          "romanian_text": "Aveți un loc liber săptămâna aceasta după ora șaisprezece?",
+          "translation_ru": "У вас есть свободное окно на этой неделе после 16:00?",
+          "grammar_note_ru": "«Un loc liber» = свободное место / время записи."
+        },
+        {
+          "step_id": "A2_001_10",
+          "type": "story",
+          "instruction_ru": "Послушайте связный рассказ о дождливом дне в Бухаресте и проверьте понимание.",
+          "scene_emoji": "🌧️",
+          "scene_title_ru": "История: Дождливый день",
+          "romanian_text": "Afară plouă tare. Elena și-a uitat umbrela acasă, așa că intră într-o cafenea.",
+          "translation_ru": "На улице сильный дождь. Елена забыла зонт дома, поэтому заходит в кафе.",
+          "story_id": "story_a2_ploaie"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A2_002",
+      "title": "Chirie, apartament și utilități",
+      "subtitle_ru": "Поиск жилья, договор аренды, счета за коммуналку и бытовые поломки",
+      "level": "A2",
+      "topic_id": "housing_rent",
+      "estimated_minutes": 30,
+      "steps": [
+        {
+          "step_id": "A2_002_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте обсуждение аренды квартиры с владельцем.",
+          "scene_emoji": "🏢",
+          "scene_title_ru": "Осмотр квартиры",
+          "romanian_text": "Apartamentul are două camere, balcon și este complet mobilat și utilat.",
+          "translation_ru": "В квартире две комнаты, балкон, она полностью меблирована и оборудована техникой.",
+          "grammar_note_ru": "«Mobilat» = с мебелью; «utilat» = с бытовой техникой."
+        },
+        {
+          "step_id": "A2_002_02",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте условия оплаты и залога.",
+          "scene_emoji": "📝",
+          "scene_title_ru": "Условия договора",
+          "romanian_text": "Chiria lunară este de patru sute de euro, plus o garanție pe o lună.",
+          "translation_ru": "Ежемесячная аренда составляет 400 евро плюс залог за один месяц.",
+          "grammar_note_ru": "«Chirie» = аренда; «garanție» = страховой депозит / залог."
+        },
+        {
+          "step_id": "A2_002_03",
+          "type": "recognize",
+          "instruction_ru": "Что включено или не включено в цену аренды?",
+          "scene_emoji": "💡",
+          "scene_title_ru": "Коммунальные услуги",
+          "romanian_text": "Întreținerea și facturile la curent, gaz și internet se plătesc separat în fiecare lună.",
+          "translation_ru": "Обслуживание дома и счета за электричество, газ и интернет оплачиваются отдельно каждый месяц.",
+          "grammar_note_ru": "«Întreținere» = коммунальный платёж за дом (вода, лифт, уборка); «curent» = электричество.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Коммунальные услуги, свет, газ и интернет оплачиваются отдельно", "emoji": "🧾", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Все счета уже полностью входят в стоимость аренды", "emoji": "✅", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Интернет в доме отсутствует", "emoji": "📵", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Платить нужно только раз в полгода", "emoji": "🗓️", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_002_04",
+          "type": "tpr_action",
+          "instruction_ru": "В квартире небольшая поломка. Что просит сделать мастер?",
+          "scene_emoji": "🔧",
+          "scene_title_ru": "Бытовая поломка",
+          "romanian_text": "Închideți robinetul principal de apă până vine instalatorul!",
+          "translation_ru": "Перекройте главный кран воды, пока не придёт сантехник!",
+          "grammar_note_ru": "«Instalator» = сантехник; «robinet» = кран.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Перекрыть главный кран воды и ждать сантехника", "emoji": "🚰", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Отключить электрический щиток", "emoji": "⚡", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Открыть все батареи отопления", "emoji": "♨️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Выйти к подъезду с ключами", "emoji": "🔑", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_002_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "От простого «Chirie» до точного вопроса при поиске жилья.",
+          "scene_emoji": "🏘️",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Un apartament. → Caut un apartament. → Caut un apartament liniștit aproape de metrou cu contract înregistrat.",
+          "translation_ru": "Квартира. → Я ищу квартиру. → Я ищу тихую квартиру рядом с метро с зарегистрированным договором.",
+          "grammar_note_ru": "«Contract înregistrat (la ANAF)» — официальный договор аренды, важный для регистрации (ВНЖ/документов)."
+        },
+        {
+          "step_id": "A2_002_06",
+          "type": "recognize",
+          "instruction_ru": "О чём предупреждает хозяин квартиры?",
+          "scene_emoji": "🐾",
+          "scene_title_ru": "Правила проживания",
+          "romanian_text": "Blocul este foarte liniștit; nu sunt permise petrecerile după ora douăzeci și doi.",
+          "translation_ru": "Дом очень тихий; вечеринки после 22:00 запрещены.",
+          "grammar_note_ru": "«Nu sunt permise...» = не разрешены; «bloc» = многоквартирный жилой дом.",
+          "options": [
+            {"id": "opt_1", "label_ru": "В доме соблюдают тишину и нельзя шуметь после 22:00", "emoji": "🤫", "is_correct": true},
+            {"id": "opt_2", "label_ru": "В доме запрещено пользоваться лифтом ночью", "emoji": "🛗", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Во дворе нет парковочных мест", "emoji": "🅿️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Окна нужно держать закрытыми", "emoji": "🪟", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_002_07",
+          "type": "tpr_action",
+          "instruction_ru": "У вас закончился месяц. Что нужно отправить владельцу?",
+          "scene_emoji": "📸",
+          "scene_title_ru": "Показания счётчиков",
+          "romanian_text": "Trimite-mi o poză cu indexul contorului de apă și de gaz până pe cinci.",
+          "translation_ru": "Отправь мне фото показаний счётчика воды и газа до пятого числа.",
+          "grammar_note_ru": "«Indexul contorului» = показания счётчика.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Сфотографировать счётчики воды и газа и отправить до 5 числа", "emoji": "📷", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Пойти в банк и закрыть счёт", "emoji": "🏦", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Забрать запасные ключи у соседей", "emoji": "🔑", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Продлить договор на следующий год", "emoji": "✍️", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_002_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вопрос о районе и транспорте.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Осмотр района",
+          "romanian_text": "Cât timp fac pe jos până la stația de metrou și unde este un parc?",
+          "translation_ru": "Сколько времени я буду идти пешком до станции метро и где находится парк?",
+          "grammar_note_ru": "«Cât timp fac până la...?» — идиома «Сколько времени у меня займёт дорога до...?»."
+        },
+        {
+          "step_id": "A2_002_09",
+          "type": "repeat",
+          "instruction_ru": "Скажите вежливую жалобу о поломке хозяину.",
+          "scene_emoji": "🚿",
+          "scene_title_ru": "Просьба о ремонте",
+          "romanian_text": "Centrala termică nu pornește și nu avem apă caldă de aseară.",
+          "translation_ru": "Газовый котёл не запускается, и у нас нет горячей воды со вчерашнего вечера.",
+          "grammar_note_ru": "«Centrală termică» = автономный котёл отопления и горячей воды."
+        },
+        {
+          "step_id": "A2_002_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю о переезде пары в новую квартиру.",
+          "scene_emoji": "📦",
+          "scene_title_ru": "История: Переезд в Бухарест",
+          "romanian_text": "Vlad și Irina au semnat contractul de închiriere și s-au mutat într-un apartament luminos.",
+          "translation_ru": "Влад и Ирина подписали договор аренды и переехали в светлую квартиру.",
+          "story_id": "story_a2_apartament"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A2_003",
+      "title": "Muncă, birou și colegi",
+      "subtitle_ru": "Собеседование, рабочие задачи, созвоны, дедлайны и деловая переписка",
+      "level": "A2",
+      "topic_id": "work_office",
+      "estimated_minutes": 30,
+      "steps": [
+        {
+          "step_id": "A2_003_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте обсуждение рабочего расписания и команды.",
+          "scene_emoji": "💼",
+          "scene_title_ru": "Начало работы",
+          "romanian_text": "Lucrez într-o echipă internațională, iar ședința noastră zilnică începe la nouă și jumătate.",
+          "translation_ru": "Я работаю в международной команде, и наша ежедневная планёрка начинается в 9:30.",
+          "grammar_note_ru": "«Ședință» = совещание / встреча; «echipă» = команда."
+        },
+        {
+          "step_id": "A2_003_02",
+          "type": "listen_scene",
+          "instruction_ru": "Речь на собеседовании: слушайте связки.",
+          "scene_emoji": "🤝",
+          "scene_title_ru": "На собеседовании",
+          "romanian_text": "Am trei ani de experiență în domeniu și învăț rapid tehnologii noi.",
+          "translation_ru": "У меня три года опыта в этой сфере, и я быстро осваиваю новые технологии.",
+          "grammar_note_ru": "«În domeniu» = в данной области/сфере."
+        },
+        {
+          "step_id": "A2_003_03",
+          "type": "recognize",
+          "instruction_ru": "О чём просит руководитель по проекту?",
+          "scene_emoji": "📊",
+          "scene_title_ru": "Рабочее письмо",
+          "romanian_text": "Vă rog să trimiteți raportul final până vineri la prânz, ca să îl putem verifica împreună.",
+          "translation_ru": "Пожалуйста, отправьте итоговый отчёт до пятницы к обеду, чтобы мы могли вместе его проверить.",
+          "grammar_note_ru": "«Până vineri» = до пятницы включительно / к пятнице.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Прислать итоговый отчёт до обеда в пятницу для совместной проверки", "emoji": "📧", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Перенести созвон на следующую неделю", "emoji": "📅", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Распечатать презентацию для клиента", "emoji": "🖨️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Взять отпуск на три дня", "emoji": "🏖️", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_003_04",
+          "type": "tpr_action",
+          "instruction_ru": "Во время онлайн-встречи коллега обращается к вам.",
+          "scene_emoji": "🎧",
+          "scene_title_ru": "Онлайн-созвон",
+          "romanian_text": "Partajează ecranul, te rog, ca să vedem prezentarea ta!",
+          "translation_ru": "Поделись экраном, пожалуйста, чтобы мы видели твою презентацию!",
+          "grammar_note_ru": "«A partaja ecranul» = расшарить / продемонстрировать экран.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Включить демонстрацию экрана с презентацией", "emoji": "🖥️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Выключить микрофон и камеру", "emoji": "🔇", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Выйти из видеозвонка", "emoji": "🚪", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Отправить файл по почте завтра", "emoji": "✉️", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_003_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "Расширение фразы для вежливой деловой коммуникации.",
+          "scene_emoji": "✉️",
+          "scene_title_ru": "Деловая просьба",
+          "romanian_text": "Timp. → Am nevoie de timp. → Avem nevoie de încă două zile ca să finalizăm sarcina fără greșeli.",
+          "translation_ru": "Время. → Мне нужно время. → Нам нужно ещё два дня, чтобы завершить задачу без ошибок.",
+          "grammar_note_ru": "«Încă...» = ещё (добавочное количество: încă două zile — ещё два дня)."
+        },
+        {
+          "step_id": "A2_003_06",
+          "type": "recognize",
+          "instruction_ru": "Почему сотрудник не сможет прийти в офис завтра?",
+          "scene_emoji": "🏠",
+          "scene_title_ru": "Удалённая работа",
+          "romanian_text": "Mâine lucrez de acasă pentru că aștept un curier, dar sunt disponibil pe telefon.",
+          "translation_ru": "Завтра я работаю из дома, потому что жду курьера, но я на связи по телефону.",
+          "grammar_note_ru": "«Pentru că...» = потому что; «disponibil» = доступный / на связи.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Работает из дома из-за курьера, но доступен по телефону", "emoji": "📦", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Взял больничный на всю неделю", "emoji": "🤒", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Уехал в командировку в другой город", "emoji": "✈️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Будет занят на курсах до вечера", "emoji": "📚", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_003_07",
+          "type": "tpr_action",
+          "instruction_ru": "HR просит вас прислать документы для оформления.",
+          "scene_emoji": "📄",
+          "scene_title_ru": "Оформление на работу",
+          "romanian_text": "Semnează contractul pe ultima pagină și încarcă documentul în portal.",
+          "translation_ru": "Подпиши договор на последней странице и загрузи документ на портал.",
+          "grammar_note_ru": "«A semna» = подписывать; «a încărca» = загружать файл (на сайт/портал).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Подписать последнюю страницу и загрузить файл на портал", "emoji": "✍️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Отнести бумагу в банк лично", "emoji": "🏦", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Удалить старую версию резюме", "emoji": "🗑️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Позвонить бухгалтеру в понедельник", "emoji": "📞", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_003_08",
+          "type": "repeat",
+          "instruction_ru": "Произнесите вслух фразу для уточнения задачи.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Уточнение деталей",
+          "romanian_text": "Puteți să îmi explicați încă o dată care este prioritatea principală?",
+          "translation_ru": "Вы можете объяснить мне ещё раз, что является главным приоритетом?",
+          "grammar_note_ru": "«Încă o dată» = ещё один раз / снова."
+        },
+        {
+          "step_id": "A2_003_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите формулу ответа о зарплате и графике на собеседовании.",
+          "scene_emoji": "🎯",
+          "scene_title_ru": "Обсуждение условий",
+          "romanian_text": "Prefer un program flexibil și oportunități reale de dezvoltare profesională.",
+          "translation_ru": "Я предпочитаю гибкий график и реальные возможности для профессионального роста.",
+          "grammar_note_ru": "«Program flexibil» = гибкий график работы."
+        },
+        {
+          "step_id": "A2_003_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю о первом рабочем дне и проверьте понимание.",
+          "scene_emoji": "💼",
+          "scene_title_ru": "История: Первый день в офисе",
+          "romanian_text": "Astăzi este prima zi a lui Tudor la o companie de software din Cluj.",
+          "translation_ru": "Сегодня первый день Тудора в IT-компании в Клуже.",
+          "story_id": "story_a2_birou"
+        }
+      ]
+    },
+    {
+      "lesson_id": "A2_004",
+      "title": "Timp liber, hobby și weekend",
+      "subtitle_ru": "Прошедшее время (perfect compus), спорт, кино и планы на выходные",
+      "level": "A2",
+      "topic_id": "hobbies_past",
+      "estimated_minutes": 30,
+      "steps": [
+        {
+          "step_id": "A2_004_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте рассказ о прошедших выходных.",
+          "scene_emoji": "🎬",
+          "scene_title_ru": "Прошедшие выходные",
+          "romanian_text": "Sâmbătă seara am fost la cinema cu prietenii și am văzut un film românesc foarte bun.",
+          "translation_ru": "В субботу вечером я ходил в кино с друзьями и посмотрел очень хороший румынский фильм.",
+          "grammar_note_ru": "Прошедшее время: «am + причастие» (am fost — был/ходил, am văzut — видел)."
+        },
+        {
+          "step_id": "A2_004_02",
+          "type": "listen_scene",
+          "instruction_ru": "Погрузитесь в рассказ о хобби и свободном времени.",
+          "scene_emoji": "🎸",
+          "scene_title_ru": "Мои увлечения",
+          "romanian_text": "În timpul liber îmi place să alerg în parc, să ascult muzică și să gătesc rețete noi.",
+          "translation_ru": "В свободное время мне нравится бегать в парке, слушать музыку и готовить новые рецепты.",
+          "grammar_note_ru": "«Îmi place să + глагол» — мне нравится делать что-либо."
+        },
+        {
+          "step_id": "A2_004_03",
+          "type": "recognize",
+          "instruction_ru": "Что именно сделала девушка в воскресенье?",
+          "scene_emoji": "🚲",
+          "scene_title_ru": "Активный отдых",
+          "romanian_text": "Duminică am închiriat biciclete și ne-am plimbat două ore pe lângă lac.",
+          "translation_ru": "В воскресенье мы взяли напрокат велосипеды и два часа катались возле озера.",
+          "grammar_note_ru": "«A închiria» = брать напрокат / арендовать; «pe lângă lac» = вдоль/возле озера.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Взяли напрокат велосипеды и катались 2 часа у озера", "emoji": "🚴", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Плавали в бассейне весь день", "emoji": "🏊", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Покупали новые велосипеды в центре", "emoji": "🛒", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Остались дома смотреть сериалы", "emoji": "📺", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_004_04",
+          "type": "tpr_action",
+          "instruction_ru": "Друзья собираются в кино. Какое действие нужно выполнить?",
+          "scene_emoji": "🎟️",
+          "scene_title_ru": "Перед сеансом",
+          "romanian_text": "Cumpără biletele online înainte să se ocupe toate locurile bune!",
+          "translation_ru": "Купи билеты онлайн до того, как займут все хорошие места!",
+          "grammar_note_ru": "«Înainte să...» = прежде чем / до того как...",
+          "options": [
+            {"id": "opt_1", "label_ru": "Оформить билеты онлайн заранее", "emoji": "📱", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Приехать в кинотеатр за 5 минут", "emoji": "🏃", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Выбрать другой фильм завтра", "emoji": "🎞️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Купить попкорн на входе", "emoji": "🍿", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_004_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "Учимся расширять короткий факт в живую историю о выходных.",
+          "scene_emoji": "⛺",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Am fost la concert. → Am fost la un concert excelent. → Ieri seară am fost la un concert în aer liber și m-am simțit minunat.",
+          "translation_ru": "Я был на концерте. → Я был на отличном концерте. → Вчера вечером я был на концерте под открытым небом и чувствовал себя прекрасно.",
+          "grammar_note_ru": "«În aer liber» = на свежем воздухе / под открытым небом."
+        },
+        {
+          "step_id": "A2_004_06",
+          "type": "recognize",
+          "instruction_ru": "Почему поездка на пикник не состоялась?",
+          "scene_emoji": "⛅",
+          "scene_title_ru": "Погода и планы",
+          "romanian_text": "Voiam să facem un picnic, dar a început să plouă brusc și am rămas la o ceainărie.",
+          "translation_ru": "Мы хотели устроить пикник, но внезапно пошёл дождь, и мы остались в чайной.",
+          "grammar_note_ru": "«Voiam» — несовершенное прошедшее (я хотел / мы хотели), часто показывает незавершённый план.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Внезапно начался дождь, поэтому пошли в чайную", "emoji": "🌧️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Забыли еду и плед дома", "emoji": "🧺", "is_correct": false},
+            {"id": "opt_3", "label_ru": "В парке было слишком много людей", "emoji": "👥", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Магазины были закрыты", "emoji": "🔒", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_004_07",
+          "type": "tpr_action",
+          "instruction_ru": "Тренер или инструктор даёт вам задание на прогулке.",
+          "scene_emoji": "📸",
+          "scene_title_ru": "На смотровой площадке",
+          "romanian_text": "Fă o fotografie cu panorama orașului și trimite-ne-o pe grup!",
+          "translation_ru": "Сделай фотографию панорамы города и отправь нам её в группу!",
+          "grammar_note_ru": "«Fă» — повелительное «сделай!» от глагола «a face».",
+          "options": [
+            {"id": "opt_1", "label_ru": "Сфотографировать панораму города и отправить в общий чат", "emoji": "📷", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Позвонить гиду и спросить дорогу", "emoji": "📞", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Купить открытки в сувенирной лавке", "emoji": "🖼️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Найти ближайшее кафе на карте", "emoji": "🗺️", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "A2_004_08",
+          "type": "repeat",
+          "instruction_ru": "Расскажите вслух, что вы сделали вчера вечером.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Практика прошедшего времени",
+          "romanian_text": "Ieri am gătit o cină delicioasă și am vorbit la telefon cu părinții mei.",
+          "translation_ru": "Вчера я приготовил(а) вкусный ужин и поговорил(а) по телефону со своими родителями.",
+          "grammar_note_ru": "«Am vorbit» — поговорил(а) / разговаривал(а)."
+        },
+        {
+          "step_id": "A2_004_09",
+          "type": "repeat",
+          "instruction_ru": "Поделитесь планами на эти выходные вслух.",
+          "scene_emoji": "🌲",
+          "scene_title_ru": "Планы на субботу",
+          "romanian_text": "În acest weekend vreau să vizitez un muzeu și să petrec timp în natură.",
+          "translation_ru": "На этих выходных я хочу посетить музей и провести время на природе.",
+          "grammar_note_ru": "«A petrece timp» = проводить время."
+        },
+        {
+          "step_id": "A2_004_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю о прогулке на велосипедах в парке Herăstrău.",
+          "scene_emoji": "🚲",
+          "scene_title_ru": "История: Воскресенье в парке",
+          "romanian_text": "Duminică, Ștefan și colega lui au ieșit devreme în parc pentru o plimbare cu bicicleta.",
+          "translation_ru": "В воскресенье Штефан и его коллега рано вышли в парк на велопрогулку.",
+          "story_id": "story_a2_weekend"
+        }
+      ]
+    },
+    {
+      "lesson_id": "B1_001",
+      "title": "Experiențe, călătorii și povești",
+      "subtitle_ru": "Аргументация, союзы (deși, deoarece), впечатления и длинные фразы",
+      "level": "B1",
+      "topic_id": "experience_plans",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "B1_001_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте естественную разговорную речь о прошлой поездке.",
+          "scene_emoji": "🏔️",
+          "scene_title_ru": "Воспоминания о Брашове",
+          "romanian_text": "Anul trecut am fost la Brașov și mi-a plăcut enorm atmosfera liniștită a orașului vechi.",
+          "translation_ru": "В прошлом году я был в Брашове, и мне невероятно понравилась спокойная атмосфера старого города.",
+          "grammar_note_ru": "«Mi-a plăcut» = мне понравилось (в ед. ч.); «mi-au plăcut» = мне понравились (во мн. ч.)."
+        },
+        {
+          "step_id": "B1_001_02",
+          "type": "listen_scene",
+          "instruction_ru": "Обратите внимание на контрастный союз «deși» (хотя).",
+          "scene_emoji": "🚂",
+          "scene_title_ru": "Выбор транспорта",
+          "romanian_text": "Deși drumul cu trenul durează aproape trei ore, priveliștea din munți merită fiecare minut.",
+          "translation_ru": "Хотя дорога на поезде занимает почти три часа, вид в горах стоит каждой минуты.",
+          "grammar_note_ru": "«Deși...» (хотя) позволяет объединять две противоположные мысли в одном красивом предложении."
+        },
+        {
+          "step_id": "B1_001_03",
+          "type": "recognize",
+          "instruction_ru": "Почему путешественник рекомендует это место именно осенью?",
+          "scene_emoji": "🍂",
+          "scene_title_ru": "Совет туриста",
+          "romanian_text": "Vă sugerez să vizitați Transilvania toamna, deoarece culorile pădurilor sunt spectaculoase și sunt mai puțini turiști.",
+          "translation_ru": "Я советую вам посетить Трансильванию осенью, потому что краски лесов потрясающие и туристов меньше.",
+          "grammar_note_ru": "«Deoarece» = потому что / так как (книжный и аккуратный разговорный синоним «pentru că»).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Красивые осенние леса и меньше туристов", "emoji": "🍁", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Отели зимой в два раза дороже", "emoji": "🏨", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Весной все дороги в горах закрыты", "emoji": "🚧", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Осенью в ресторанах бесплатные обеды", "emoji": "🍲", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_001_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите развитие мысли до развёрнутого описания опыта (B1).",
+          "scene_emoji": "🧭",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Am călătorit. → Am călătorit prin țară. → Deși la început am avut emoții, călătoria prin România m-a ajutat să înțeleg mult mai bine limba.",
+          "translation_ru": "Я путешествовал. → Я путешествовал по стране. → Хотя сначала я волновался, поездка по Румынии помогла мне намного лучше понять язык.",
+          "grammar_note_ru": "«La început» = вначале; «a avea emoții» = волноваться / переживать."
+        },
+        {
+          "step_id": "B1_001_05",
+          "type": "tpr_action",
+          "instruction_ru": "Горный гид даёт важную инструкцию перед подъёмом.",
+          "scene_emoji": "🥾",
+          "scene_title_ru": "Инструктаж на маршруте",
+          "romanian_text": "Verificați prognoza meteo și luați o jachetă impermeabilă în rucsac înainte de plecare!",
+          "translation_ru": "Проверьте прогноз погоды и положите в рюкзак непромокаемую куртку перед выходом!",
+          "grammar_note_ru": "«Impermeabilă» = водонепроницаемая; «rucsac» = рюкзак.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Проверить погоду и взять дождевик/непромокаемую куртку", "emoji": "🧥", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Оставить лишнюю воду в пансионе", "emoji": "💧", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Отправиться по короткой лесной тропе без карты", "emoji": "🌲", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Заказать такси до вершины", "emoji": "🚕", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_001_06",
+          "type": "recognize",
+          "instruction_ru": "Что произошло во время переезда, и как решили проблему?",
+          "scene_emoji": "🧳",
+          "scene_title_ru": "Непредвиденная ситуация",
+          "romanian_text": "Când am ajuns la hotel, camera nu era încă pregătită, așa că am lăsat bagajele la recepție și am băut o cafea.",
+          "translation_ru": "Когда мы приехали в отель, номер ещё не был готов, поэтому мы оставили чемоданы на ресепшене и выпили кофе.",
+          "grammar_note_ru": "«Nu era încă pregătită» = ещё не была готова (описание состояния в прошлом — imperfect).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Номер был не готов; оставили вещи на ресепшене и пошли пить кофе", "emoji": "☕", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Отель перепутал даты и отменил бронь", "emoji": "❌", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Багаж потерялся на вокзале", "emoji": "🚉", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Они сразу переселились в другую гостиницу", "emoji": "🏨", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_001_07",
+          "type": "tpr_action",
+          "instruction_ru": "На ресепшене уточняют детали вашего пребывания.",
+          "scene_emoji": "🛎️",
+          "scene_title_ru": "Заселение в пансион",
+          "romanian_text": "Completați fișa de cazare și spuneți-ne la ce oră doriți micul dejun.",
+          "translation_ru": "Заполните регистрационную анкету и скажите нам, в котором часу вы хотите завтрак.",
+          "grammar_note_ru": "«Cazare» = размещение / проживание (в отеле или пансионе).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Заполнить анкету заселения и назвать время завтрака", "emoji": "📝", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Вынести чемоданы к парковке", "emoji": "🚗", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Выбрать экскурсию на завтра", "emoji": "🗺️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Оплатить мини-бар заранее", "emoji": "🥤", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_001_08",
+          "type": "repeat",
+          "instruction_ru": "Проговорите вслух сложноподчинённую фразу с «deși».",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Аргументация",
+          "romanian_text": "Deși am fost foarte obosit după drum, plimbarea prin centru mi-a dat multă energie.",
+          "translation_ru": "Хотя я очень устал после дороги, прогулка по центру дала мне много энергии.",
+          "grammar_note_ru": "Отличная конструкция для устных рассказов о поездках."
+        },
+        {
+          "step_id": "B1_001_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите фразу о будущих планах с условием.",
+          "scene_emoji": "🏔️",
+          "scene_title_ru": "Планы на будущее",
+          "romanian_text": "Dacă vremea va fi senină, intenționăm să urcăm până la cabană dimineața devreme.",
+          "translation_ru": "Если погода будет ясной, мы планируем подняться до горного приюта рано утром.",
+          "grammar_note_ru": "«A intenționa să...» = намереваться / планировать."
+        },
+        {
+          "step_id": "B1_001_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю о поездке в горы и проверьте понимание деталей.",
+          "scene_emoji": "🌲",
+          "scene_title_ru": "История: Выходные в горах",
+          "romanian_text": "Andrei și prietenii lui plănuiesc o excursie la Brașov și aleg trenul.",
+          "translation_ru": "Андрей и его друзья планируют поездку в Брашов и выбирают поезд.",
+          "story_id": "story_b1_munte"
+        }
+      ]
+    },
+    {
+      "lesson_id": "B1_002",
+      "title": "Cultura, tradiții și sărbători",
+      "subtitle_ru": "Обычаи Румынии, Мэрцишор, праздники, поздравления и история городов",
+      "level": "B1",
+      "topic_id": "culture_traditions",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "B1_002_01",
+          "type": "listen_scene",
+          "instruction_ru": "Погрузитесь в традицию первого весеннего дня в Румынии.",
+          "scene_emoji": "🎀",
+          "scene_title_ru": "Праздник Мэрцишор",
+          "romanian_text": "Pe întâi martie, oamenii își dăruiesc mărțișoare cu șnur alb și roșu ca simbol al primăverii.",
+          "translation_ru": "Первого марта люди дарят друг другу мэрцишоры с бело-красным шнурком как символ весны.",
+          "grammar_note_ru": "«Își dăruiesc» = дарят друг другу; «șnur» = шнурок."
+        },
+        {
+          "step_id": "B1_002_02",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте рассказ о культурной ценности старинных городов.",
+          "scene_emoji": "🏰",
+          "scene_title_ru": "Архитектура и наследие",
+          "romanian_text": "Centrul vechi al Sibiului păstrează ziduri medievale, piețe largi și muzee fascinante.",
+          "translation_ru": "Старый центр Сибиу хранит средневековые стены, просторные площади и увлекательные музеи.",
+          "grammar_note_ru": "«A păstra» = сохранять / беречь; «medieval» = средневековый."
+        },
+        {
+          "step_id": "B1_002_03",
+          "type": "recognize",
+          "instruction_ru": "Как традиционно празднуют Рождество и Новый год в Румынии?",
+          "scene_emoji": "🎄",
+          "scene_title_ru": "Зимние обычаи",
+          "romanian_text": "În ajunul Crăciunului, grupurile de copii merg din casă în casă să cânte colinde tradiționale.",
+          "translation_ru": "В канун Рождества группы детей ходят из дома в дом петь традиционные колядки.",
+          "grammar_note_ru": "«În ajunul...» = накануне; «colinde» = рождественские колядки.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Дети ходят по домам и поют традиционные колядки", "emoji": "🎶", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Все уезжают к морю на неделю", "emoji": "🌊", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Подарки открывают только в конце января", "emoji": "🎁", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Устраивают тихий день без музыки", "emoji": "🤫", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_002_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "От простого поздравления до тёплой речи на празднике.",
+          "scene_emoji": "🥂",
+          "scene_title_ru": "Праздничное поздравление",
+          "romanian_text": "La mulți ani! → Sănătate și bucurie! → Cu ocazia zilei tale de naștere, îți doresc multă sănătate, succes și împliniri!",
+          "translation_ru": "С днём рождения / С праздником! → Здоровья и радости! → По случаю твоего дня рождения желаю тебе крепкого здоровья, успехов и свершений!",
+          "grammar_note_ru": "«La mulți ani!» (букв. «многих лет!») универсально и для Нового года, и для дня рождения, и для именин."
+        },
+        {
+          "step_id": "B1_002_05",
+          "type": "tpr_action",
+          "instruction_ru": "Экскурсовод в музее обращается к группе.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "В этнографическом музее",
+          "romanian_text": "Vă rog să nu atingeți obiectele expuse și să folosiți aparatul foto fără bliț.",
+          "translation_ru": "Пожалуйста, не трогайте экспонаты и используйте фотоаппарат без вспышки.",
+          "grammar_note_ru": "«A atinge» = трогать / прикасаться; «fără bliț» = без вспышки.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Не трогать экспонаты и снимать без вспышки", "emoji": "📷", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Оставить телефоны в раздевалке", "emoji": "📱", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Выйти через внутренний двор", "emoji": "🚪", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Надеть бахилы перед входом", "emoji": "👟", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_002_06",
+          "type": "recognize",
+          "instruction_ru": "О чём говорит гостеприимный хозяин перед застольем?",
+          "scene_emoji": "🍞",
+          "scene_title_ru": "Румынское гостеприимство",
+          "romanian_text": "Pentru noi, ospitalitatea înseamnă să primim oaspeții cu brațele deschise și cu masa plină.",
+          "translation_ru": "Для нас гостеприимство означает встречать гостей с распростёртыми объятиями и щедрым столом.",
+          "grammar_note_ru": "«Cu brațele deschise» = с распростёртыми объятиями; «oaspeți» = гости.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Гостей встречают тепло, радушно и с богатым столом", "emoji": "🤗", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Приходить в гости нужно строго без предупреждения", "emoji": "🔔", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Ужины принято проводить в одиночестве", "emoji": "🕯️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "На праздниках подают только холодные закуски", "emoji": "🥗", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_002_07",
+          "type": "tpr_action",
+          "instruction_ru": "На фольклорном фестивале вас приглашают поучаствовать.",
+          "scene_emoji": "🎻",
+          "scene_title_ru": "Народный праздник",
+          "romanian_text": "Alăturați-vă horei din piață, pașii sunt foarte simpli!",
+          "translation_ru": "Присоединяйтесь к хороводу «хора» на площади, шаги очень простые!",
+          "grammar_note_ru": "«Hora» — знаменитый румынский народный танец в кругу.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Встать в круг и поучаствовать в народном танце", "emoji": "💃", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Купить национальный костюм в палатке", "emoji": "👘", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Заказать горячую мамалыгу у повара", "emoji": "🍲", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Поаплодировать оркестру с балкона", "emoji": "👏", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_002_08",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух размышление о культуре и языке.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Погружение в культуру",
+          "romanian_text": "Când cunoști tradițiile locale, înțelegi mult mai profund sufletul unei țări.",
+          "translation_ru": "Когда знаешь местные традиции, понимаешь душу страны гораздо глубже.",
+          "grammar_note_ru": "«Mult mai profund» = намного глубже."
+        },
+        {
+          "step_id": "B1_002_09",
+          "type": "repeat",
+          "instruction_ru": "Закрепите красивое пожелание на праздник.",
+          "scene_emoji": "🎁",
+          "scene_title_ru": "Тёплое пожелание",
+          "romanian_text": "Sărbători fericite alături de cei dragi și un an plin de bucurii!",
+          "translation_ru": "Счастливых праздников рядом с близкими и года, полного радости!",
+          "grammar_note_ru": "«Cei dragi» = дорогие / близкие люди."
+        },
+        {
+          "step_id": "B1_002_10",
+          "type": "story",
+          "instruction_ru": "Послушайте историю о фестивале и ярмарке в Сибиу.",
+          "scene_emoji": "🏰",
+          "scene_title_ru": "История: Праздник в Сибиу",
+          "romanian_text": "Primăvara, piața mare din Sibiu se umple de meșteșugari, muzică și vizitatori curioși.",
+          "translation_ru": "Весной большая площадь в Сибиу наполняется ремесленниками, музыкой и любознательными гостями.",
+          "story_id": "story_b1_sibiu"
+        }
+      ]
+    },
+    {
+      "lesson_id": "B1_003",
+      "title": "Acte, bancă și cetățenie (ANC)",
+      "subtitle_ru": "Официальные учреждения, банк, нотариат и подготовка к присяге",
+      "level": "B1",
+      "topic_id": "official_anc",
+      "estimated_minutes": 35,
+      "steps": [
+        {
+          "step_id": "B1_003_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте официальное обращение в банке.",
+          "scene_emoji": "🏦",
+          "scene_title_ru": "Открытие счёта",
+          "romanian_text": "Bună ziua! Doresc să deschid un cont curent în lei și să solicit un card de debit.",
+          "translation_ru": "Добрый день! Я хочу открыть текущий счёт в леях и оформить дебетовую карту.",
+          "grammar_note_ru": "«Cont curent» = расчётный / текущий счёт; «a solicita» = запрашивать / подавать заявку."
+        },
+        {
+          "step_id": "B1_003_02",
+          "type": "listen_scene",
+          "instruction_ru": "Разговор у нотариуса или в учреждении по делам документов.",
+          "scene_emoji": "📜",
+          "scene_title_ru": "Нотариальный перевод",
+          "romanian_text": "Aceste certificate trebuie traduse în limba română și legalizate la un notar public.",
+          "translation_ru": "Эти свидетельства должны быть переведены на румынский язык и заверены у нотариуса.",
+          "grammar_note_ru": "«Traduse și legalizate» = переведены и заверены (согласование во мн. ч. с «certificate»)."
+        },
+        {
+          "step_id": "B1_003_03",
+          "type": "recognize",
+          "instruction_ru": "Что проверяет сотрудник перед приёмом заявления?",
+          "scene_emoji": "🗂️",
+          "scene_title_ru": "Проверка досье",
+          "romanian_text": "Vă rog să verificați dacă toate copiile sunt clare și dacă dosarul conține și dovada adresei.",
+          "translation_ru": "Пожалуйста, проверьте, чёткие ли все копии и содержит ли папка документов подтверждение адреса.",
+          "grammar_note_ru": "«Dosar» = папка / досье документов; «dovada adresei» = подтверждение адреса.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Проверить качество копий и наличие подтверждения адреса", "emoji": "📋", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Заменить фотографию на новый формат", "emoji": "🖼️", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Оплатить госпошлину в другом отделении", "emoji": "💳", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Вернуться с оригиналами через месяц", "emoji": "📅", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_003_04",
+          "type": "tpr_action",
+          "instruction_ru": "На входе в учреждение или на церемонию присяги вам дают указание.",
+          "scene_emoji": "🇷🇴",
+          "scene_title_ru": "В зале регистрации",
+          "romanian_text": "Luați un bon de ordine de la automat și așteptați numărul dumneavoastră pe ecran.",
+          "translation_ru": "Возьмите талончик очереди в автомате и дождитесь своего номера на экране.",
+          "grammar_note_ru": "«Bon de ordine» = талон электронной очереди; «dumneavoastră» = Вы (вежливая форма).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Взять талон в терминале и следить за номером на табло", "emoji": "🎫", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Занять живую очередь у 5-го окна", "emoji": "🧍", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Подать документы через электронную почту", "emoji": "📧", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Оставить паспорт на охране", "emoji": "🛂", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_003_05",
+          "type": "phrase_expansion",
+          "instruction_ru": "Как простое намерение превращается в грамотный официальный ответ.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "Официальная речь",
+          "romanian_text": "Cetățenie. → Cer cetățenia română. → Solicit redobândirea cetățeniei române pentru că am rădăcini familiale în această țară.",
+          "translation_ru": "Гражданство. → Я прошу румынское гражданство. → Я прошу о восстановлении румынского гражданства, так как имею семейные корни в этой стране.",
+          "grammar_note_ru": "«Redobândirea cetățeniei» = восстановление гражданства (основной термин ANC)."
+        },
+        {
+          "step_id": "B1_003_06",
+          "type": "recognize",
+          "instruction_ru": "Что спрашивает комиссия или инспектор на собеседовании?",
+          "scene_emoji": "🎙️",
+          "scene_title_ru": "Вопросы комиссии",
+          "romanian_text": "De ce ați ales să obțineți cetățenia română și ce cunoașteți despre cultura României?",
+          "translation_ru": "Почему вы решили получить румынское гражданство и что вы знаете о культуре Румынии?",
+          "grammar_note_ru": "«A alege să...» = выбрать / решить; «a obține» = получить.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Спрашивает о мотивации получения гражданства и знаниях о культуре", "emoji": "🇷🇴", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Уточняет номер вашего банковского счёта", "emoji": "🏦", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Проверяет билет на обратный рейс", "emoji": "✈️", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Спрашивает о вашей любимой спортивной команде", "emoji": "⚽", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_003_07",
+          "type": "tpr_action",
+          "instruction_ru": "В банкомате или терминале появляется подсказка.",
+          "scene_emoji": "💳",
+          "scene_title_ru": "Операция с картой",
+          "romanian_text": "Introduceți codul PIN, confirmați suma și nu uitați să ridicați cardul la final!",
+          "translation_ru": "Введите ПИН-код, подтвердите сумму и не забудьте забрать карту в конце!",
+          "grammar_note_ru": "«A ridica» здесь = забрать / получить (карту, документ, посылку).",
+          "options": [
+            {"id": "opt_1", "label_ru": "Ввести PIN, подтвердить сумму и забрать карту", "emoji": "🏧", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Запросить выписку за прошлый год", "emoji": "📄", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Заблокировать приложение банка", "emoji": "📵", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Поменять валюту в кассе", "emoji": "💱", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B1_003_08",
+          "type": "repeat",
+          "instruction_ru": "Произнесите вслух торжественный текст присяги (Jurământul de credință).",
+          "scene_emoji": "🇷🇴",
+          "scene_title_ru": "Присяга на верность",
+          "romanian_text": "Jur să fiu devotat patriei și poporului român, să apăr drepturile și interesele naționale.",
+          "translation_ru": "Клянусь быть преданным родине и румынскому народу, защищать национальные права и интересы.",
+          "grammar_note_ru": "Первая часть официальной присяги (Jurământul)."
+        },
+        {
+          "step_id": "B1_003_09",
+          "type": "repeat",
+          "instruction_ru": "Повторите вслух вторую часть текста присяги.",
+          "scene_emoji": "⚖️",
+          "scene_title_ru": "Завершение присяги",
+          "romanian_text": "Jur să respect Constituția și legile României!",
+          "translation_ru": "Клянусь соблюдать Конституцию и законы Румынии!",
+          "grammar_note_ru": "Важно произносить чётко, спокойно и уверенно."
+        },
+        {
+          "step_id": "B1_003_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте историю о важном дне в Бухаресте и ответьте на 3 вопроса.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "История: Важный день в ANC",
+          "romanian_text": "După luni de pregătire atentă, Alexandru ajunge la sediul Autorității Naționale pentru Cetățenie.",
+          "translation_ru": "После месяцев тщательной подготовки Александр приходит в здание Национального органа по вопросам гражданства.",
+          "story_id": "story_b1_cetatenie"
+        }
+      ]
+    },
+    {
+      "lesson_id": "B2_001",
+      "title": "Dezbatere, opinii și nuanțe",
+      "subtitle_ru": "Выражение мнения, условное наклонение, идиомы и беглая аргументация",
+      "level": "B2",
+      "topic_id": "debate_b2",
+      "estimated_minutes": 35,
+      "steps": [
+        {
+          "step_id": "B2_001_01",
+          "type": "listen_scene",
+          "instruction_ru": "Слушайте взвешенное мнение о жизни в большом городе.",
+          "scene_emoji": "⚖️",
+          "scene_title_ru": "Аргументы за и против",
+          "romanian_text": "Din punctul meu de vedere, viața într-un oraș mare oferă oportunități excelente, cu condiția să îți păstrezi echilibrul.",
+          "translation_ru": "С моей точки зрения, жизнь в большом городе даёт прекрасные возможности при условии, что сохраняешь баланс.",
+          "grammar_note_ru": "«Din punctul meu de vedere» — с моей точки зрения; «cu condiția să...» — при условии, что..."
+        },
+        {
+          "step_id": "B2_001_02",
+          "type": "listen_scene",
+          "instruction_ru": "Обратите внимание на условное наклонение (Condițional-optativ).",
+          "scene_emoji": "💡",
+          "scene_title_ru": "Гипотетический сценарий",
+          "romanian_text": "Dacă aș avea mai mult timp liber, m-aș implica într-un proiect de voluntariat pentru educație.",
+          "translation_ru": "Если бы у меня было больше свободного времени, я бы включился в волонтёрский проект в сфере образования.",
+          "grammar_note_ru": "В условном предложении «Dacă + aș/ai/ar + инфинитив» используется в ОБЕИХ частях!"
+        },
+        {
+          "step_id": "B2_001_03",
+          "type": "recognize",
+          "instruction_ru": "Какова главная мысль спикера об изучении языков?",
+          "scene_emoji": "🧠",
+          "scene_title_ru": "Мнение о методике",
+          "romanian_text": "Nu contează atât de mult câte reguli memorezi pe de rost, cât contează consecvența cu care asculți și vorbești zilnic.",
+          "translation_ru": "Не так важно, сколько правил ты заучишь наизусть, как важна регулярность, с которой ты слушаешь и говоришь каждый день.",
+          "grammar_note_ru": "«Pe de rost» = наизусть; «consecvența» = последовательность / регулярность.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Ежедневная последовательная практика важнее зубрёжки правил", "emoji": "🎯", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Нужно сначала выучить 500 грамматических таблиц", "emoji": "📚", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Аудирование бесполезно на уровне B2", "emoji": "🔇", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Говорить можно только без единой ошибки", "emoji": "❌", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B2_001_04",
+          "type": "phrase_expansion",
+          "instruction_ru": "От простого несогласия к дипломатичной дискуссии уровня B2.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Вежливая полемика",
+          "romanian_text": "Înțeleg. → Aveți dreptate parțial. → Înțeleg perfect perspectiva dumneavoastră, totuși merită să luăm în calcul și impactul pe termen lung.",
+          "translation_ru": "Понимаю. → Вы отчасти правы. → Я прекрасно понимаю вашу точку зрения, однако стоит учесть и долгосрочный эффект.",
+          "grammar_note_ru": "«Totuși» = тем не менее / однако; «pe termen lung» = в долгосрочной перспективе."
+        },
+        {
+          "step_id": "B2_001_05",
+          "type": "tpr_action",
+          "instruction_ru": "Модератор дискуссии обращается к участникам. Какой шаг требуется?",
+          "scene_emoji": "🎙️",
+          "scene_title_ru": "Круглый стол",
+          "romanian_text": "Rezumați concluzia principală în două fraze și dați cuvântul următorului vorbitor.",
+          "translation_ru": "Сформулируйте главный вывод в двух фразах и передайте слово следующему выступающему.",
+          "grammar_note_ru": "«A rezuma» = подытожить; «a da cuvântul» = предоставить слово.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Кратко подытожить в 2 фразах и передать слово следующему", "emoji": "🗣️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Зачитать весь отчёт с первой страницы", "emoji": "📄", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Объявить перерыв на кофе", "emoji": "☕", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Задать вопрос аудитории без микрофона", "emoji": "👥", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B2_001_06",
+          "type": "recognize",
+          "instruction_ru": "Поймите смысл румынской идиомы в контексте.",
+          "scene_emoji": "🦉",
+          "scene_title_ru": "Живая идиоматика",
+          "romanian_text": "Deși proiectul părea complicat, am reușit să îl ducem la bun sfârșit și acum putem răsufla ușurați.",
+          "translation_ru": "Хотя проект казался сложным, нам удалось довести его до успешного завершения, и теперь мы можем вздохнуть с облегчением.",
+          "grammar_note_ru": "«A duce la bun sfârșit» = довести до хорошего конца; «a răsufla ușurat» = вздохнуть с облегчением.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Успешно завершили сложный проект и испытали облегчение", "emoji": "🏁", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Отказались от идеи в самом начале", "emoji": "🛑", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Передали работу другой команде", "emoji": "🤝", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Попросили дополнительный бюджет", "emoji": "💶", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B2_001_07",
+          "type": "tpr_action",
+          "instruction_ru": "Что предлагает аналитик при разборе проблемы?",
+          "scene_emoji": "🔍",
+          "scene_title_ru": "Поиск причины",
+          "romanian_text": "Priviți situația din ambele perspective înainte să trageți o concluzie pripită.",
+          "translation_ru": "Посмотрите на ситуацию с обеих сторон, прежде чем делать поспешный вывод.",
+          "grammar_note_ru": "«A trage o concluzie pripită» = сделать поспешный вывод.",
+          "options": [
+            {"id": "opt_1", "label_ru": "Оценить обе стороны ситуации без поспешных выводов", "emoji": "⚖️", "is_correct": true},
+            {"id": "opt_2", "label_ru": "Немедленно согласиться с большинством", "emoji": "👍", "is_correct": false},
+            {"id": "opt_3", "label_ru": "Отложить обсуждение на полгода", "emoji": "📅", "is_correct": false},
+            {"id": "opt_4", "label_ru": "Игнорировать статистику за последний квартал", "emoji": "📉", "is_correct": false}
+          ]
+        },
+        {
+          "step_id": "B2_001_08",
+          "type": "repeat",
+          "instruction_ru": "Потренируйте выразительную аргументацию вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Связная позиция",
+          "romanian_text": "Pe de o parte este comod să lucrezi de acasă, dar pe de altă parte contactul direct cu echipa inspiră.",
+          "translation_ru": "С одной стороны удобно работать из дома, но с другой стороны живой контакт с командой вдохновляет.",
+          "grammar_note_ru": "Классическая связка: «Pe de o parte..., pe de altă parte...» (С одной стороны..., с другой стороны...)."
+        },
+        {
+          "step_id": "B2_001_09",
+          "type": "repeat",
+          "instruction_ru": "Отработайте условную конструкцию высокого уровня вслух.",
+          "scene_emoji": "✨",
+          "scene_title_ru": "Свободное владение",
+          "romanian_text": "Indiferent cât de dificil pare un început, perseverența transformă treptat orice obstacol în experiență.",
+          "translation_ru": "Независимо от того, насколько сложным кажется начало, настойчивость постепенно превращает любое препятствие в опыт.",
+          "grammar_note_ru": "«Indiferent cât de...» = как бы ни... / независимо от того, насколько..."
+        },
+        {
+          "step_id": "B2_001_10",
+          "type": "story",
+          "instruction_ru": "Прослушайте итоговую историю уровня B2 о выборе между мегаполисом и тихим городом.",
+          "scene_emoji": "🏙️",
+          "scene_title_ru": "История: Выбор жизненного пути",
+          "romanian_text": "După zece ani petrecuți într-o capitală aglomerată, Ioana analizează dacă merită să se mute lângă munți.",
+          "translation_ru": "После десяти лет, проведённых в оживлённой столице, Иоана размышляет, стоит ли переехать ближе к горам.",
+          "story_id": "story_b2_dezbatere"
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "story_id": "story_a0_maria",
+      "title_ro": "Maria este acasă",
+      "title_ru": "Мария дома",
+      "level": "A0",
+      "cover_emoji": "🏠",
+      "lines": [
+        {"ro": "Este seară, iar Maria este acasă cu familia ei.", "ru": "Вечер, и Мария дома со своей семьёй.", "emoji": "🏡"},
+        {"ro": "Ea deschide ușa de la intrare și aprinde lumina.", "ru": "Она открывает входную дверь и включает свет.", "emoji": "🚪"},
+        {"ro": "Intră în cameră și pune geanta pe masă.", "ru": "Заходит в комнату и кладёт сумку на стол.", "emoji": "👜"},
+        {"ro": "Se așază pe scaun lângă fereastră.", "ru": "Садится на стул возле окна.", "emoji": "🪑"},
+        {"ro": "Mama îi aduce un pahar cu apă și o felie de tort.", "ru": "Мама приносит ей стакан воды и кусочек торта.", "emoji": "🍰"}
+      ],
+      "questions": [
+        {
+          "id": "q_maria_1",
+          "question_ru": "Где находится Мария?",
+          "options": ["На улице", "Дома с семьёй", "В магазине", "На работе"],
+          "correct_index": 1,
+          "explanation_ru": "В первом предложении сказано: «Maria este acasă cu familia ei»."
+        },
+        {
+          "id": "q_maria_2",
+          "question_ru": "Куда Мария кладёт свою сумку?",
+          "options": ["На диван", "На пол", "На стол", "В шкаф"],
+          "correct_index": 2,
+          "explanation_ru": "«Pune geanta pe masă» — кладёт сумку на стол."
+        },
+        {
+          "id": "q_maria_3",
+          "question_ru": "Что приносит ей мама?",
+          "options": ["Стакан воды и кусочек торта", "Горячий суп", "Книгу и ручку", "Зонт и ключи"],
+          "correct_index": 0,
+          "explanation_ru": "«Un pahar cu apă și o felie de tort»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a0_cafea",
+      "title_ro": "Dimineața la cafenea",
+      "title_ru": "Утро в кофейне",
+      "level": "A0",
+      "cover_emoji": "☕",
+      "lines": [
+        {"ro": "Este ora opt și jumătate dimineața.", "ru": "Сейчас половина девятого утра.", "emoji": "🕗"},
+        {"ro": "Radu intră într-o cafenea mică din colț.", "ru": "Раду заходит в маленькое кафе на углу.", "emoji": "☕"},
+        {"ro": "El spune: Bună dimineața! Aș dori o cafea cu lapte și un croissant cald.", "ru": "Он говорит: Доброе утро! Я хотел бы кофе с молоком и тёплый круассан.", "emoji": "🥐"},
+        {"ro": "Barista zâmbește și pregătește comanda foarte repede.", "ru": "Бариста улыбается и очень быстро готовит заказ.", "emoji": "😊"},
+        {"ro": "Radu plătește cu cardul și spune mulțumesc.", "ru": "Раду платит картой и говорит спасибо.", "emoji": "💳"}
+      ],
+      "questions": [
+        {
+          "id": "q_cafea_1",
+          "question_ru": "В котором часу Раду заходит в кофейню?",
+          "options": ["В 7:00", "В 8:30", "В 10:00", "В 12:30"],
+          "correct_index": 1,
+          "explanation_ru": "«Ora opt și jumătate» = половина девятого (8:30)."
+        },
+        {
+          "id": "q_cafea_2",
+          "question_ru": "Что именно заказывает Раду?",
+          "options": ["Чай и бутерброд", "Кофе с молоком и тёплый круассан", "Только воду", "Апельсиновый сок"],
+          "correct_index": 1,
+          "explanation_ru": "«O cafea cu lapte și un croissant cald»."
+        },
+        {
+          "id": "q_cafea_3",
+          "question_ru": "Как он оплачивает заказ?",
+          "options": ["Наличными", "Картой", "Позже вечером", "Бесплатно по купону"],
+          "correct_index": 1,
+          "explanation_ru": "«Plătește cu cardul» — платит картой."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a0_dimineata",
+      "title_ro": "Întâlnirea de luni",
+      "title_ru": "Встреча в понедельник",
+      "level": "A0",
+      "cover_emoji": "🗓️",
+      "lines": [
+        {"ro": "Luni dimineața, Vlad se trezește la ora șapte.", "ru": "В понедельник утром Влад просыпается в семь часов.", "emoji": "⏰"},
+        {"ro": "La ora nouă, el are un curs de limba română.", "ru": "В девять часов у него урок румынского языка.", "emoji": "📘"},
+        {"ro": "În clasă cunoaște o colegă nouă pe nume Elena.", "ru": "В классе он знакомится с новой одногруппницей по имени Елена.", "emoji": "🤝"},
+        {"ro": "După curs, ei beau un ceai și vorbesc românește.", "ru": "После урока они пьют чай и разговаривают по-румынски.", "emoji": "🍵"},
+        {"ro": "Se despart la ora douăsprezece și spun: Pe mâine!", "ru": "Они прощаются в двенадцать часов и говорят: До завтра!", "emoji": "👋"}
+      ],
+      "questions": [
+        {
+          "id": "q_dim_1",
+          "question_ru": "Во сколько Влад просыпается в понедельник?",
+          "options": ["В шесть", "В семь", "В восемь", "В девять"],
+          "correct_index": 1,
+          "explanation_ru": "«Se trezește la ora șapte» — просыпается в семь."
+        },
+        {
+          "id": "q_dim_2",
+          "question_ru": "С кем он знакомится на занятии?",
+          "options": ["С преподавателем Андрем", "С новой одногруппницей Еленой", "С директором школы", "Со старым другом"],
+          "correct_index": 1,
+          "explanation_ru": "«Cunoaște o colegă nouă pe nume Elena»."
+        },
+        {
+          "id": "q_dim_3",
+          "question_ru": "Во сколько они прощаются?",
+          "options": ["В 10:00", "В 11:00", "В 12:00", "В 15:00"],
+          "correct_index": 2,
+          "explanation_ru": "«La ora douăsprezece» = в двенадцать часов."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a0_magazin",
+      "title_ro": "O geacă nouă pentru toamnă",
+      "title_ru": "Новая куртка к осени",
+      "level": "A0",
+      "cover_emoji": "🧥",
+      "lines": [
+        {"ro": "Afară bate vântul și este destul de rece.", "ru": "На улице дует ветер и довольно прохладно.", "emoji": "🍂"},
+        {"ro": "Ana intră într-un magazin de haine din centru.", "ru": "Ана заходит в магазин одежды в центре.", "emoji": "🛍️"},
+        {"ro": "Ea probează o geacă albastră și o eșarfă galbenă.", "ru": "Она примеряет синюю куртку и жёлтый шарф.", "emoji": "🧣"},
+        {"ro": "Geaca îi vine foarte bine, dar mărimea este puțin mică.", "ru": "Куртка ей очень идёт, но размер немного маловат.", "emoji": "🪞"},
+        {"ro": "Vânzătoarea îi aduce mărimea potrivită și Ana o cumpără imediat.", "ru": "Продавщица приносит ей подходящий размер, и Ана сразу её покупает.", "emoji": "💳"}
+      ],
+      "questions": [
+        {
+          "id": "q_mag_1",
+          "question_ru": "Какая погода на улице?",
+          "options": ["Жарко и солнечно", "Ветрено и прохладно", "Идёт сильный снег", "Гроза"],
+          "correct_index": 1,
+          "explanation_ru": "«Bate vântul și este destul de rece»."
+        },
+        {
+          "id": "q_mag_2",
+          "question_ru": "Какого цвета куртка и шарф?",
+          "options": ["Чёрная куртка и белый шарф", "Синяя куртка и жёлтый шарф", "Зелёная куртка и красный шарф", "Серая куртка и синий шарф"],
+          "correct_index": 1,
+          "explanation_ru": "«Geacă albastră și o eșarfă galbenă»."
+        },
+        {
+          "id": "q_mag_3",
+          "question_ru": "Какая проблема возникла при первой примерке?",
+          "options": ["Цвет не понравился", "Цена была слишком высокой", "Размер оказался немного мал", "Молния не закрывалась"],
+          "correct_index": 2,
+          "explanation_ru": "«Mărimea este puțin mică» — размер немного мал."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a1_piata",
+      "title_ro": "Ion merge la piață",
+      "title_ru": "Ион идёт на рынок",
+      "level": "A1",
+      "cover_emoji": "🧺",
+      "lines": [
+        {"ro": "Este sâmbătă dimineața și soarele strălucește.", "ru": "Субботнее утро, и ярко светит солнце.", "emoji": "☀️"},
+        {"ro": "Ion merge la piață pe jos cu o sacoșă mare.", "ru": "Ион идёт на рынок пешком с большой сумкой.", "emoji": "🚶"},
+        {"ro": "El cumpără roșii proaspete, brânză de vaci și pâine caldă.", "ru": "Он покупает свежие помидоры, творожный сыр и тёплый хлеб.", "emoji": "🍅"},
+        {"ro": "Vânzătoarea îi zâmbește și îi urează o zi frumoasă.", "ru": "Продавщица улыбается ему и желает хорошего дня.", "emoji": "😊"},
+        {"ro": "Ion plătește cu numerar, ia bonul și se întoarce acasă.", "ru": "Ион платит наличными, берёт чек и возвращается домой.", "emoji": "💶"}
+      ],
+      "questions": [
+        {
+          "id": "q_piata_1",
+          "question_ru": "Как Ион добирается до рынка?",
+          "options": ["На автобусе", "На машине", "Пешком", "На велосипеде"],
+          "correct_index": 2,
+          "explanation_ru": "«Pe jos» означает «пешком»."
+        },
+        {
+          "id": "q_piata_2",
+          "question_ru": "Как он оплачивает покупки?",
+          "options": ["Картой", "Наличными", "Переводом", "Он забыл деньги"],
+          "correct_index": 1,
+          "explanation_ru": "«Plătește cu numerar» — платит наличными."
+        },
+        {
+          "id": "q_piata_3",
+          "question_ru": "Что ещё купил Ион кроме помидоров и хлеба?",
+          "options": ["Яблоки", "Сыр", "Рыбу", "Молоко"],
+          "correct_index": 1,
+          "explanation_ru": "В тексте упоминается «brânză de vaci» (сыр/брынза)."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a1_gara",
+      "title_ro": "Călătoria spre Brașov",
+      "title_ru": "Поездка в Брашов",
+      "level": "A1",
+      "cover_emoji": "🚆",
+      "lines": [
+        {"ro": "Mihai ajunge la Gara de Nord cu douăzeci de minute mai devreme.", "ru": "Михай приезжает на Северный вокзал на двадцать минут раньше.", "emoji": "🚉"},
+        {"ro": "El cumpără un bilet dus-întors cu loc la fereastră.", "ru": "Он покупает билет туда-обратно с местом у окна.", "emoji": "🎫"},
+        {"ro": "Pe tabelă vede că trenul pleacă de la linia cinci.", "ru": "На табло он видит, что поезд отправляется с пятого пути.", "emoji": "📺"},
+        {"ro": "Urcă în vagonul trei și își pune rucsacul sus.", "ru": "Заходит в третий вагон и кладёт свой рюкзак наверх.", "emoji": "🎒"},
+        {"ro": "Pe drum citește o revistă și admiră dealurile verzi.", "ru": "В дороге он читает журнал и любуется зелёными холмами.", "emoji": "🌿"}
+      ],
+      "questions": [
+        {
+          "id": "q_gara_1",
+          "question_ru": "Насколько раньше Михай приехал на вокзал?",
+          "options": ["На 5 минут", "На 20 минут", "На 1 час", "Опоздал на 10 минут"],
+          "correct_index": 1,
+          "explanation_ru": "«Cu douăzeci de minute mai devreme»."
+        },
+        {
+          "id": "q_gara_2",
+          "question_ru": "Какой билет он купил?",
+          "options": ["В одну сторону у прохода", "Туда-обратно с местом у окна", "Только до следующей станции", "Со скидкой для группы"],
+          "correct_index": 1,
+          "explanation_ru": "«Bilet dus-întors cu loc la fereastră»."
+        },
+        {
+          "id": "q_gara_3",
+          "question_ru": "С какого пути отправляется поезд?",
+          "options": ["С 1-го", "Со 2-го", "С 3-го", "С 5-го"],
+          "correct_index": 3,
+          "explanation_ru": "«De la linia cinci» — с пятого пути."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a1_ziua",
+      "title_ro": "O zi obișnuită pentru Diana",
+      "title_ru": "Обычный день Дианы",
+      "level": "A1",
+      "cover_emoji": "📅",
+      "lines": [
+        {"ro": "Diana se trezește la șapte și face zece minute de gimnastică.", "ru": "Диана просыпается в семь и десять минут делает зарядку.", "emoji": "🤸‍♀️"},
+        {"ro": "La opt și jumătate pleacă de acasă cu metroul spre birou.", "ru": "В половине девятого она выезжает из дома на метро в офис.", "emoji": "🚇"},
+        {"ro": "La prânz mănâncă o supă caldă împreună cu colegii ei.", "ru": "В обед она ест горячий суп вместе со своими коллегами.", "emoji": "🥣"},
+        {"ro": "Seara merge la sală de două ori pe săptămână ca să rămână în formă.", "ru": "Вечером она ходит в зал два раза в неделю, чтобы оставаться в форме.", "emoji": "🏋️"},
+        {"ro": "Înainte de culcare citește câteva pagini dintr-un roman polițist.", "ru": "Перед сном она читает несколько страниц детективного романа.", "emoji": "📖"}
+      ],
+      "questions": [
+        {
+          "id": "q_ziua_1",
+          "question_ru": "На каком транспорте Диана едет в офис?",
+          "options": ["На автобусе", "На метро", "На велосипеде", "Пешком"],
+          "correct_index": 1,
+          "explanation_ru": "«Pleacă cu metroul spre birou»."
+        },
+        {
+          "id": "q_ziua_2",
+          "question_ru": "Как часто она ходит в спортзал?",
+          "options": ["Каждый день", "Два раза в неделю", "Раз в месяц", "Только в субботу"],
+          "correct_index": 1,
+          "explanation_ru": "«De două ori pe săptămână»."
+        },
+        {
+          "id": "q_ziua_3",
+          "question_ru": "Что она делает перед сном?",
+          "options": ["Смотрит новости", "Читает детектив", "Готовит завтрак", "Звонит родителям"],
+          "correct_index": 1,
+          "explanation_ru": "«Citește câteva pagini dintr-un roman polițist»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a1_restaurant",
+      "title_ro": "Cina din centrul vechi",
+      "title_ru": "Ужин в старом центре",
+      "level": "A1",
+      "cover_emoji": "🍽️",
+      "lines": [
+        {"ro": "Vineri seară, Mara și Matei au o rezervare la un restaurant tradițional.", "ru": "В пятницу вечером у Мары и Матея бронь в традиционном ресторане.", "emoji": "🍲"},
+        {"ro": "Ospătarul le recomandă sarmale cu mămăligă și o salată de varză.", "ru": "Официант рекомендует им голубцы с мамалыгой и капустный салат.", "emoji": "🥗"},
+        {"ro": "Mara nu mănâncă carne, așa că comandă ciuperci la grătar cu legume.", "ru": "Мара не ест мясо, поэтому заказывает грибы на гриле с овощами.", "emoji": "🍄"},
+        {"ro": "La final, împart o porție de papanași calzi cu smântână și dulceață.", "ru": "В конце они делят на двоих порцию тёплых папанаши со сметаной и вареньем.", "emoji": "🍩"},
+        {"ro": "Mâncarea a fost excelentă, iar muzica liniștită a creat o atmosferă caldă.", "ru": "Еда была превосходной, а тихая музыка создала тёплую атмосферу.", "emoji": "🎶"}
+      ],
+      "questions": [
+        {
+          "id": "q_rest_1",
+          "question_ru": "В какой день друзья пошли в ресторан?",
+          "options": ["В среду днём", "В пятницу вечером", "В субботу утром", "В воскресенье"],
+          "correct_index": 1,
+          "explanation_ru": "«Vineri seară» — в пятницу вечером."
+        },
+        {
+          "id": "q_rest_2",
+          "question_ru": "Почему Мара выбрала грибы с овощами?",
+          "options": ["Ей не понравился суп", "Она не ест мясо", "Это было самое дешёвое блюдо", "Официант так попросил"],
+          "correct_index": 1,
+          "explanation_ru": "«Mara nu mănâncă carne»."
+        },
+        {
+          "id": "q_rest_3",
+          "question_ru": "Какой десерт они разделили в конце?",
+          "options": ["Мороженое", "Папанаши со сметаной и вареньем", "Яблочный пирог", "Чизкейк"],
+          "correct_index": 1,
+          "explanation_ru": "«Împart o porție de papanași calzi cu smântână și dulceață»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a2_ploaie",
+      "title_ro": "O zi ploioasă în București",
+      "title_ru": "Дождливый день в Бухаресте",
+      "level": "A2",
+      "cover_emoji": "🌧️",
+      "lines": [
+        {"ro": "După-amiaza începe o ploaie puternică pe bulevard.", "ru": "После полудня на бульваре начинается сильный дождь.", "emoji": "⛈️"},
+        {"ro": "Elena își dă seama că a uitat umbrela acasă pe hol.", "ru": "Елена понимает, что забыла зонт дома в прихожей.", "emoji": "☂️"},
+        {"ro": "Pentru a nu se uda, intră într-o cafenea mică și primitoare.", "ru": "Чтобы не промокнуть, она заходит в маленькое уютное кафе.", "emoji": "☕"},
+        {"ro": "Comandă un ceai fierbinte cu lămâie și miere ca să nu răcească.", "ru": "Она заказывает горячий чай с лимоном и мёдом, чтобы не простудиться.", "emoji": "🍯"},
+        {"ro": "Peste treizeci de minute, norii dispar și soarele apare din nou.", "ru": "Через тридцать минут тучи исчезают, и снова появляется солнце.", "emoji": "🌤️"}
+      ],
+      "questions": [
+        {
+          "id": "q_ploaie_1",
+          "question_ru": "Почему Елена зашла в кафе?",
+          "options": ["Она была голодна", "У неё не было с собой зонта", "Она ждала подругу", "Там работал её брат"],
+          "correct_index": 1,
+          "explanation_ru": "Она забыла зонт дома («a uitat umbrela acasă») и хотела укрыться от дождя."
+        },
+        {
+          "id": "q_ploaie_2",
+          "question_ru": "Почему она заказала чай с лимоном и мёдом?",
+          "options": ["Чтобы согреться и не простудиться", "Потому что кофе закончился", "Она не любит сладкое", "Официант подал его бесплатно"],
+          "correct_index": 0,
+          "explanation_ru": "«Ca să nu răcească» — чтобы не простудиться."
+        },
+        {
+          "id": "q_ploaie_3",
+          "question_ru": "Что изменилось через полчаса?",
+          "options": ["Пошёл снег", "Кафе закрылось", "Выглянуло солнце", "Она поехала домой на такси"],
+          "correct_index": 2,
+          "explanation_ru": "«Soarele apare din nou» — солнце снова появляется."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a2_apartament",
+      "title_ro": "Mutarea în apartamentul nou",
+      "title_ru": "Переезд в новую квартиру",
+      "level": "A2",
+      "cover_emoji": "📦",
+      "lines": [
+        {"ro": "Vlad și Irina au căutat aproape o lună o locuință aproape de metrou.", "ru": "Влад и Ирина почти месяц искали жильё рядом с метро.", "emoji": "🔍"},
+        {"ro": "În sfârșit au găsit un apartament cu două camere la etajul trei.", "ru": "Наконец они нашли двухкомнатную квартиру на третьем этаже.", "emoji": "🏢"},
+        {"ro": "Au semnat contractul pe un an și au verificat împreună contoarele.", "ru": "Они подписали договор на год и вместе проверили счётчики.", "emoji": "📝"},
+        {"ro": "Singura problemă a fost o lampă stricată pe balcon, pe care proprietarul a schimbat-o a doua zi.", "ru": "Единственной проблемой была сломанная лампа на балконе, которую хозяин заменил на следующий день.", "emoji": "💡"},
+        {"ro": "Acum beau cafeaua dimineața pe balcon și se bucură de liniștea curții.", "ru": "Теперь они пьют кофе по утрам на балконе и радуются тишине двора.", "emoji": "☕"}
+      ],
+      "questions": [
+        {
+          "id": "q_apt_1",
+          "question_ru": "Как долго они искали квартиру?",
+          "options": ["Три дня", "Почти месяц", "Полтора года", "Одну неделю"],
+          "correct_index": 1,
+          "explanation_ru": "«Aproape o lună» — почти месяц."
+        },
+        {
+          "id": "q_apt_2",
+          "question_ru": "На какой срок подписали договор?",
+          "options": ["На 3 месяца", "На 6 месяцев", "На 1 год", "Бессрочно"],
+          "correct_index": 2,
+          "explanation_ru": "«Contractul pe un an» — договор на один год."
+        },
+        {
+          "id": "q_apt_3",
+          "question_ru": "Что хозяин починил на следующий день?",
+          "options": ["Стиральную машину", "Лампу на балконе", "Замок на двери", "Холодильник"],
+          "correct_index": 1,
+          "explanation_ru": "«O lampă stricată pe balcon» — сломанную лампу на балконе."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a2_birou",
+      "title_ro": "Prima zi la birou",
+      "title_ru": "Первый день в офисе",
+      "level": "A2",
+      "cover_emoji": "💼",
+      "lines": [
+        {"ro": "Astăzi este prima zi a lui Tudor la o companie de software din Cluj.", "ru": "Сегодня первый день Тудора в IT-компании в Клуже.", "emoji": "💻"},
+        {"ro": "Dimineața, managerul îi arată biroul și îi prezintă colegii din echipă.", "ru": "Утром руководитель показывает ему офис и знакомит с коллегами по команде.", "emoji": "🤝"},
+        {"ro": "După ce își configurează laptopul, participă la prima ședință săptămânală.", "ru": "После настройки ноутбука он участвует в первой еженедельной планёрке.", "emoji": "📊"},
+        {"ro": "Deși la început are emoții, colegii îi explică totul cu răbdare.", "ru": "Хотя вначале он волнуется, коллеги терпеливо объясняют ему все детали.", "emoji": "😊"},
+        {"ro": "La sfârșitul zilei, Tudor știe deja exact care sunt prioritățile lui.", "ru": "В конце дня Тудор уже точно знает, каковы его приоритеты.", "emoji": "🎯"}
+      ],
+      "questions": [
+        {
+          "id": "q_birou_1",
+          "question_ru": "В каком городе находится новая компания Тудора?",
+          "options": ["В Бухаресте", "В Клуже", "В Яссах", "В Брашове"],
+          "correct_index": 1,
+          "explanation_ru": "«La o companie de software din Cluj»."
+        },
+        {
+          "id": "q_birou_2",
+          "question_ru": "Что он делает сразу после настройки ноутбука?",
+          "options": ["Идёт на обед", "Участвует в еженедельной встрече", "Пишет итоговый отчёт", "Едет домой"],
+          "correct_index": 1,
+          "explanation_ru": "«Participă la prima ședință săptămânală»."
+        },
+        {
+          "id": "q_birou_3",
+          "question_ru": "Как помогли ему коллеги?",
+          "options": ["Терпеливо всё объяснили", "Сделали за него отчёт", "Подарили словарь", "Дали выходной"],
+          "correct_index": 0,
+          "explanation_ru": "«Colegii îi explică totul cu răbdare»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_a2_weekend",
+      "title_ro": "Duminică pe bicicletă",
+      "title_ru": "Воскресенье на велосипеде",
+      "level": "A2",
+      "cover_emoji": "🚲",
+      "lines": [
+        {"ro": "Duminică, Ștefan și colega lui au ieșit devreme în parc pentru o plimbare cu bicicleta.", "ru": "В воскресенье Штефан и его коллега рано вышли в парк на велопрогулку.", "emoji": "🌳"},
+        {"ro": "Au închiriat două biciclete de lângă intrare și au mers pe pista de pe malul lacului.", "ru": "Они арендовали два велосипеда у входа и поехали по дорожке вдоль берега озера.", "emoji": "🚴"},
+        {"ro": "După o oră s-au oprit la o terasă ca să bea limonadă cu mentă.", "ru": "Через час они остановились на террасе выпить лимонад с мятой.", "emoji": "🍋"},
+        {"ro": "Au făcut fotografii frumoase și au stabilit să repete plimbarea și luna viitoare.", "ru": "Они сделали красивые фотографии и договорились повторить прогулку и в следующем месяце.", "emoji": "📸"},
+        {"ro": "Seara, Ștefan s-a întors acasă obosit, dar foarte mulțumit.", "ru": "Вечером Штефан вернулся домой уставший, но очень довольный.", "emoji": "😌"}
+      ],
+      "questions": [
+        {
+          "id": "q_wk_1",
+          "question_ru": "Где именно они катались на велосипедах?",
+          "options": ["По центру города", "По дорожке вдоль берега озера", "В горах", "На стадионе"],
+          "correct_index": 1,
+          "explanation_ru": "«Pe pista de pe malul lacului»."
+        },
+        {
+          "id": "q_wk_2",
+          "question_ru": "Что они заказали на остановке через час?",
+          "options": ["Кофе и торт", "Лимонад с мятой", "Чай с лимоном", "Свежий сок"],
+          "correct_index": 1,
+          "explanation_ru": "«Limonadă cu mentă»."
+        },
+        {
+          "id": "q_wk_3",
+          "question_ru": "О чём они договорились?",
+          "options": ["Купить собственные велосипеды завтра", "Повторить прогулку в следующем месяце", "Пойти в кино вечером", "Уехать на море"],
+          "correct_index": 1,
+          "explanation_ru": "«Au stabilit să repete plimbarea și luna viitoare»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_b1_munte",
+      "title_ro": "Weekend la munte",
+      "title_ru": "Выходные в горах",
+      "level": "B1",
+      "cover_emoji": "🏔️",
+      "lines": [
+        {"ro": "Andrei și prietenii lui plănuiesc o excursie la Brașov.", "ru": "Андрей и его друзья планируют поездку в Брашов.", "emoji": "🗺️"},
+        {"ro": "Deși preferă să călătorească cu mașina, de data aceasta iau trenul.", "ru": "Хотя они предпочитают путешествовать на машине, на этот раз едут на поезде.", "emoji": "🚆"},
+        {"ro": "Motivul este simplu: vor să evite aglomerația de pe drum.", "ru": "Причина проста: они хотят избежать пробок на дороге.", "emoji": "🚗"},
+        {"ro": "După ce ajung, lasă bagajele la pensiune și urcă pe traseu.", "ru": "Когда приезжают, оставляют багаж в пансионе и поднимаются на тропу.", "emoji": "🥾"},
+        {"ro": "Aerul curat și liniștea pădurii îi ajută să se relaxeze complet.", "ru": "Чистый воздух и тишина леса помогают им полностью расслабиться.", "emoji": "🌲"}
+      ],
+      "questions": [
+        {
+          "id": "q_munte_1",
+          "question_ru": "Почему друзья выбрали поезд вместо машины?",
+          "options": ["Машина сломалась", "Билеты были бесплатными", "Хотели избежать пробок на трассе", "Вокзал ближе к горам"],
+          "correct_index": 2,
+          "explanation_ru": "«Vor să evite aglomerația de pe drum» — хотят избежать загруженности на дороге."
+        },
+        {
+          "id": "q_munte_2",
+          "question_ru": "Что они делают сразу после прибытия?",
+          "options": ["Идут в ресторан", "Оставляют багаж в пансионе и выходят на маршрут", "Ложатся спать", "Возвращаются на вокзал"],
+          "correct_index": 1,
+          "explanation_ru": "«Lasă bagajele la pensiune și urcă pe traseu»."
+        },
+        {
+          "id": "q_munte_3",
+          "question_ru": "Что помогло им полностью расслабиться?",
+          "options": ["Спа-центр", "Чистый воздух и тишина леса", "Долгий сон", "Вкусный ужин"],
+          "correct_index": 1,
+          "explanation_ru": "«Aerul curat și liniștea pădurii»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_b1_sibiu",
+      "title_ro": "Festivalul de primăvară din Sibiu",
+      "title_ru": "Весенний фестиваль в Сибиу",
+      "level": "B1",
+      "cover_emoji": "🏰",
+      "lines": [
+        {"ro": "Primăvara, piața mare din Sibiu se umple de meșteșugari, muzică și vizitatori curioși.", "ru": "Весной большая площадь в Сибиу наполняется ремесленниками, музыкой и любознательными гостями.", "emoji": "🎻"},
+        {"ro": "La standurile din lemn sunt expuse ceramică pictată manual și ii tradiționale.", "ru": "На деревянных прилавках выставлена расписанная вручную керамика и традиционные вышиванки «ия».", "emoji": "🏺"},
+        {"ro": "Un ghid local le povestește turiștilor legenda Podului Minciunilor.", "ru": "Местный гид рассказывает туристам легенду Моста Лжецов.", "emoji": "🌉"},
+        {"ro": "Seara, luminile calde ale felinarelor pun în valoare acoperișurile cu «ochi» ale orașului.", "ru": "Вечером тёплый свет фонарей подчёркивает знаменитые крыши с «глазами» этого города.", "emoji": "✨"},
+        {"ro": "Cine vizitează Sibiul o dată își dorește aproape întotdeauna să revină.", "ru": "Кто посещает Сибиу однажды, почти всегда мечтает вернуться снова.", "emoji": "❤️"}
+      ],
+      "questions": [
+        {
+          "id": "q_sib_1",
+          "question_ru": "Что можно увидеть на деревянных прилавках ярмарки?",
+          "options": ["Старинные книги", "Расписную керамику и традиционные рубашки (ия)", "Горнолыжное снаряжение", "Антикварные часы"],
+          "correct_index": 1,
+          "explanation_ru": "«Ceramică pictată manual și ii tradiționale»."
+        },
+        {
+          "id": "q_sib_2",
+          "question_ru": "О каком известном месте рассказывает местный гид?",
+          "options": ["О Чёрной церкви", "О Мосте Лжецов", "О Парламенте", "О Дунае"],
+          "correct_index": 1,
+          "explanation_ru": "«Legenda Podului Minciunilor» — легенда Моста Лжецов."
+        },
+        {
+          "id": "q_sib_3",
+          "question_ru": "Что особенного на крышах старых домов Сибиу?",
+          "options": ["Медные шпили", "Окошки в виде «глаз»", "Солнечные панели", "Флюгеры"],
+          "correct_index": 1,
+          "explanation_ru": "«Acoperișurile cu ochi» — крыши с «глазами» (знаменитый символ Сибиу)."
+        }
+      ]
+    },
+    {
+      "story_id": "story_b1_cetatenie",
+      "title_ro": "Ziua jurământului la București",
+      "title_ru": "День присяги в Бухаресте",
+      "level": "B1",
+      "cover_emoji": "🇷🇴",
+      "lines": [
+        {"ro": "După luni de pregătire atentă, Alexandru ajunge la sediul Autorității Naționale pentru Cetățenie.", "ru": "После месяцев тщательной подготовки Александр приходит в здание ANC.", "emoji": "🏛️"},
+        {"ro": "În sala de așteptare verifică încă o dată pașaportul și toate documentele din dosar.", "ru": "В зале ожидания он ещё раз проверяет паспорт и все документы в папке.", "emoji": "🗂️"},
+        {"ro": "Când îi este strigat numele, intră în sală și salută respectuos comisia.", "ru": "Когда вызывают его имя, он входит в зал и уважительно приветствует комиссию.", "emoji": "🤝"},
+        {"ro": "Răspunde calm la două întrebări scurte despre orașul natal și motivele cererii.", "ru": "Он спокойно отвечает на два коротких вопроса о родном городе и причинах заявления.", "emoji": "🎙️"},
+        {"ro": "Apoi citește clar jurământul de credință și primește certificatul mult așteptat.", "ru": "Затем он чётко зачитывает текст присяги на верность и получает долгожданный сертификат.", "emoji": "📜"}
+      ],
+      "questions": [
+        {
+          "id": "q_anc_1",
+          "question_ru": "Что Александр проверяет в зале ожидания?",
+          "options": ["Билет на поезд", "Паспорт и документы в папке", "Почту в телефоне", "Расписание банков"],
+          "correct_index": 1,
+          "explanation_ru": "«Verifică încă o dată pașaportul și toate documentele din dosar»."
+        },
+        {
+          "id": "q_anc_2",
+          "question_ru": "О чём были вопросы комиссии?",
+          "options": ["О грамматических падежах", "О родном городе и мотивах заявления", "О работе банков", "О румынской кухне"],
+          "correct_index": 1,
+          "explanation_ru": "«Despre orașul natal și motivele cererii»."
+        },
+        {
+          "id": "q_anc_3",
+          "question_ru": "Что он получает после произнесения присяги?",
+          "options": ["Удостоверение водителя", "Сертификат о гражданстве", "Приглашение на работу", "Банковскую карту"],
+          "correct_index": 1,
+          "explanation_ru": "«Primește certificatul mult așteptat»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_b2_dezbatere",
+      "title_ro": "Între metropolă și liniștea munților",
+      "title_ru": "Между мегаполисом и тишиной гор",
+      "level": "B2",
+      "cover_emoji": "🏙️",
+      "lines": [
+        {"ro": "După zece ani petrecuți într-o capitală aglomerată, Ioana analizează dacă merită să se mute lângă munți.", "ru": "После десяти лет в оживлённой столице Иоана размышляет, стоит ли переехать ближе к горам.", "emoji": "⛰️"},
+        {"ro": "Pe de o parte, Bucureștiul îi oferă evenimente culturale zilnice și o rețea profesională solidă.", "ru": "С одной стороны, Бухарест даёт ей ежедневные культурные события и сильный круг деловых контактов.", "emoji": "🎭"},
+        {"ro": "Pe de altă parte, traficul intens și ritmul alert o împiedică să se bucure de natură.", "ru": "С другой стороны, плотный трафик и стремительный ритм мешают ей наслаждаться природой.", "emoji": "🚗"},
+        {"ro": "Dacă ar lucra integral de la distanță, și-ar putea împărți anul între ambele orașe.", "ru": "Если бы она работала полностью удалённо, она могла бы делить год между двумя городами.", "emoji": "💻"},
+        {"ro": "În cele din urmă, decide să testeze această variantă timp de șase luni înainte de o decizie definitivă.", "ru": "В конце концов она решает протестировать этот вариант в течение шести месяцев до окончательного решения.", "emoji": "⚖️"}
+      ],
+      "questions": [
+        {
+          "id": "q_b2_1",
+          "question_ru": "Что удерживает Иоану в Бухаресте?",
+          "options": ["Дешёвая аренда", "Культурная жизнь и профессиональные контакты", "Близость к морю", "Семья мужа"],
+          "correct_index": 1,
+          "explanation_ru": "«Evenimente culturale zilnice și o rețea profesională solidă»."
+        },
+        {
+          "id": "q_b2_2",
+          "question_ru": "При каком условии она могла бы жить в обоих городах?",
+          "options": ["При полной удалённой работе", "Если бы купила машину", "Если бы сменила профессию", "Только летом"],
+          "correct_index": 0,
+          "explanation_ru": "«Dacă ar lucra integral de la distanță» — при полностью удалённой работе."
+        },
+        {
+          "id": "q_b2_3",
+          "question_ru": "Какое решение она приняла в итоге?",
+          "options": ["Переехать навсегда завтра", "Остаться в столице", "Протестировать гибридный вариант 6 месяцев", "Уехать в другую страну"],
+          "correct_index": 2,
+          "explanation_ru": "«Decide să testeze această variantă timp de șase luni»."
+        }
+      ]
+    }
+  ],
+  "phrase_chains": [
+    {
+      "chain_id": "chain_apa",
+      "core_word": "Apă",
+      "core_translation_ru": "Вода",
+      "emoji": "🥛",
+      "context_tag": "Ресторан и просьба",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Apă.",
+          "translation_ru": "Вода.",
+          "familiar_part": "",
+          "new_part": "Apă",
+          "grammar_pattern": "Базовое существительное"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Vreau apă.",
+          "translation_ru": "Я хочу воды.",
+          "familiar_part": "apă",
+          "new_part": "Vreau",
+          "grammar_pattern": "vreau + существительное"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Vreau un pahar cu apă.",
+          "translation_ru": "Я хочу стакан воды.",
+          "familiar_part": "Vreau ... apă",
+          "new_part": "un pahar cu",
+          "grammar_pattern": "указание порции / ёмкости"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Poți să-mi aduci un pahar cu apă?",
+          "translation_ru": "Можешь принести мне стакан воды?",
+          "familiar_part": "un pahar cu apă",
+          "new_part": "Poți să-mi aduci",
+          "grammar_pattern": "неформальная просьба через conjunctiv (să)"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Aș dori un pahar cu apă plată, dacă se poate.",
+          "translation_ru": "Я хотел бы стакан воды без газа, если можно.",
+          "familiar_part": "un pahar cu apă",
+          "new_part": "Aș dori ... plată, dacă se poate",
+          "grammar_pattern": "вежливый условный оборот (Optativ)"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_casa",
+      "core_word": "Casă",
+      "core_translation_ru": "Дом",
+      "emoji": "🏠",
+      "context_tag": "Дом и описание",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "O casă.",
+          "translation_ru": "Дом.",
+          "familiar_part": "",
+          "new_part": "O casă",
+          "grammar_pattern": "артикль ж.р. «o» + слово"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Aceasta este o casă.",
+          "translation_ru": "Это дом.",
+          "familiar_part": "o casă",
+          "new_part": "Aceasta este",
+          "grammar_pattern": "указательная конструкция"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Aceasta este casa mea.",
+          "translation_ru": "Это мой дом.",
+          "familiar_part": "Aceasta este",
+          "new_part": "casa mea",
+          "grammar_pattern": "определённый артикль + притяжательное"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Casa mea este mare și luminoasă.",
+          "translation_ru": "Мой дом большой и светлый.",
+          "familiar_part": "Casa mea este",
+          "new_part": "mare și luminoasă",
+          "grammar_pattern": "согласование прилагательных"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Locuiesc într-o casă luminoasă aproape de parc.",
+          "translation_ru": "Я живу в светлом доме рядом с парком.",
+          "familiar_part": "casă luminoasă",
+          "new_part": "Locuiesc într-o ... aproape de parc",
+          "grammar_pattern": "полное связное высказывание"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_ajutor",
+      "core_word": "Ajutor",
+      "core_translation_ru": "Помощь",
+      "emoji": "🤝",
+      "context_tag": "Улица и общение",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Ajutor!",
+          "translation_ru": "Помогите! / Помощь!",
+          "familiar_part": "",
+          "new_part": "Ajutor",
+          "grammar_pattern": "ключевое слово"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Am nevoie de ajutor.",
+          "translation_ru": "Мне нужна помощь.",
+          "familiar_part": "ajutor",
+          "new_part": "Am nevoie de",
+          "grammar_pattern": "конструкция «a avea nevoie de»"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Puteți să mă ajutați?",
+          "translation_ru": "Вы можете мне помочь?",
+          "familiar_part": "ajut-",
+          "new_part": "Puteți să mă",
+          "grammar_pattern": "вежливая просьба на «Вы»"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Scuzați-mă, puteți să mă ajutați să găsesc gara?",
+          "translation_ru": "Извините, вы можете помочь мне найти вокзал?",
+          "familiar_part": "puteți să mă ajutați",
+          "new_part": "Scuzați-mă, ... să găsesc gara",
+          "grammar_pattern": "целевая конструкция"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Nu vă supărați, ați putea să îmi arătați pe hartă unde este gara centrală?",
+          "translation_ru": "Извините за беспокойство, не могли бы вы показать мне на карте, где центральный вокзал?",
+          "familiar_part": "gara",
+          "new_part": "Nu vă supărați, ați putea să îmi arătați pe hartă",
+          "grammar_pattern": "вежливейшая условная форма (ați putea)"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_bilet",
+      "core_word": "Bilet",
+      "core_translation_ru": "Билет",
+      "emoji": "🎫",
+      "context_tag": "Транспорт и поездки",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Un bilet.",
+          "translation_ru": "Билет.",
+          "familiar_part": "",
+          "new_part": "Un bilet",
+          "grammar_pattern": "артикль ср.р. «un» + существительное"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Vreau un bilet.",
+          "translation_ru": "Я хочу билет.",
+          "familiar_part": "un bilet",
+          "new_part": "Vreau",
+          "grammar_pattern": "базовое желание"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Vreau un bilet până la București.",
+          "translation_ru": "Я хочу билет до Бухареста.",
+          "familiar_part": "Vreau un bilet",
+          "new_part": "până la București",
+          "grammar_pattern": "указание пункта назначения"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Aș dori un bilet dus-întors pentru trenul de dimineață.",
+          "translation_ru": "Я хотел бы билет туда-обратно на утренний поезд.",
+          "familiar_part": "un bilet",
+          "new_part": "Aș dori ... dus-întors pentru trenul de dimineață",
+          "grammar_pattern": "полный заказ на вокзале"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Aș dori două bilete dus-întors cu loc rezervat la fereastră pentru trenul de la ora opt.",
+          "translation_ru": "Я хотел бы два билета туда-обратно с местом у окна на поезд в восемь часов.",
+          "familiar_part": "dus-întors pentru trenul",
+          "new_part": "două bilete ... cu loc rezervat la fereastră",
+          "grammar_pattern": "множественное число + детализация места"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_timp",
+      "core_word": "Timp",
+      "core_translation_ru": "Время",
+      "emoji": "⏰",
+      "context_tag": "Встречи и планирование",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Timp.",
+          "translation_ru": "Время.",
+          "familiar_part": "",
+          "new_part": "Timp",
+          "grammar_pattern": "ключевое существительное"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Am timp.",
+          "translation_ru": "У меня есть время.",
+          "familiar_part": "timp",
+          "new_part": "Am",
+          "grammar_pattern": "глагол «a avea»"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Astăzi am timp liber.",
+          "translation_ru": "Сегодня у меня есть свободное время.",
+          "familiar_part": "am timp",
+          "new_part": "Astăzi ... liber",
+          "grammar_pattern": "определение времени суток/дня"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Dacă ai timp diseară, putem bea o cafea împreună.",
+          "translation_ru": "Если у тебя есть время сегодня вечером, мы можем выпить кофе вместе.",
+          "familiar_part": "ai timp",
+          "new_part": "Dacă ... diseară, putem bea o cafea împreună",
+          "grammar_pattern": "условие + предложение"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Deși săptămâna aceasta este aglomerată, îmi fac timp să exersez zilnic.",
+          "translation_ru": "Хотя эта неделя загружена, я нахожу время практиковаться ежедневно.",
+          "familiar_part": "timp",
+          "new_part": "Deși săptămâna aceasta este aglomerată, îmi fac ... să exersez zilnic",
+          "grammar_pattern": "идиома «a-și face timp» (найти время)"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_sanatate",
+      "core_word": "Doctor",
+      "core_translation_ru": "Врач",
+      "emoji": "🩺",
+      "context_tag": "Здоровье и клиника",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "La doctor.",
+          "translation_ru": "У врача.",
+          "familiar_part": "",
+          "new_part": "La doctor",
+          "grammar_pattern": "предлог направления/места «la»"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Merg la doctor.",
+          "translation_ru": "Я иду к врачу.",
+          "familiar_part": "la doctor",
+          "new_part": "Merg",
+          "grammar_pattern": "глагол движения «a merge»"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Trebuie să merg la doctor.",
+          "translation_ru": "Мне нужно пойти к врачу.",
+          "familiar_part": "să merg la doctor",
+          "new_part": "Trebuie",
+          "grammar_pattern": "необходимость «trebuie să»"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Aș dori să fac o programare la doctor pentru mâine.",
+          "translation_ru": "Я хотел бы записаться к врачу на завтра.",
+          "familiar_part": "la doctor",
+          "new_part": "Aș dori să fac o programare ... pentru mâine",
+          "grammar_pattern": "запись на приём"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Mă doare capul de două zile și aș dori să fac o programare la medicul de familie.",
+          "translation_ru": "У меня два дня болит голова, и я хотел бы записаться к семейному врачу.",
+          "familiar_part": "aș dori să fac o programare",
+          "new_part": "Mă doare capul de două zile și ... la medicul de familie",
+          "grammar_pattern": "жалоба + запись на приём"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_cumparaturi",
+      "core_word": "Preț",
+      "core_translation_ru": "Цена",
+      "emoji": "🛒",
+      "context_tag": "Магазин и рынок",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Cât costă?",
+          "translation_ru": "Сколько стоит?",
+          "familiar_part": "",
+          "new_part": "Cât costă",
+          "grammar_pattern": "вопрос о цене"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Cât costă un kilogram?",
+          "translation_ru": "Сколько стоит один килограмм?",
+          "familiar_part": "Cât costă",
+          "new_part": "un kilogram",
+          "grammar_pattern": "единица веса"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Cât costă un kilogram de roșii proaspete?",
+          "translation_ru": "Сколько стоит килограмм свежих помидоров?",
+          "familiar_part": "Cât costă un kilogram",
+          "new_part": "de roșii proaspete",
+          "grammar_pattern": "предлог «de» после меры веса"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Dați-mi un kilogram de roșii și spuneți-mi cât costă totul.",
+          "translation_ru": "Дайте мне килограмм помидоров и скажите, сколько всё стоит.",
+          "familiar_part": "un kilogram de roșii ... cât costă",
+          "new_part": "Dați-mi ... și spuneți-mi ... totul",
+          "grammar_pattern": "связка просьб"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Mulțumesc, iau două kilograme și aș vrea să plătesc cu cardul dacă aveți POS.",
+          "translation_ru": "Спасибо, беру два килограмма и хотел бы оплатить картой, если у вас есть терминал.",
+          "familiar_part": "kilograme",
+          "new_part": "iau două ... și aș vrea să plătesc cu cardul",
+          "grammar_pattern": "оплата на рынке / в магазине"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_munca",
+      "core_word": "Proiect",
+      "core_translation_ru": "Проект",
+      "emoji": "💼",
+      "context_tag": "Работа и офис",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Un proiect.",
+          "translation_ru": "Проект.",
+          "familiar_part": "",
+          "new_part": "Un proiect",
+          "grammar_pattern": "существительное ср.р."
+        },
+        {
+          "level_number": 2,
+          "romanian": "Lucrez la un proiect.",
+          "translation_ru": "Я работаю над проектом.",
+          "familiar_part": "un proiect",
+          "new_part": "Lucrez la",
+          "grammar_pattern": "управление «a lucra la»"
+        },
+        {
+          "level_number": 3,
+          "romanian": "Lucrez la un proiect nou cu echipa.",
+          "translation_ru": "Я работаю над новым проектом с командой.",
+          "familiar_part": "Lucrez la un proiect",
+          "new_part": "nou cu echipa",
+          "grammar_pattern": "добавление участников"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Trebuie să terminăm acest proiect până vineri la prânz.",
+          "translation_ru": "Нам нужно закончить этот проект до обеда в пятницу.",
+          "familiar_part": "proiect",
+          "new_part": "Trebuie să terminăm acest ... până vineri la prânz",
+          "grammar_pattern": "установка дедлайна"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Deși termenul este strâns, vom livra proiectul la timp datorită organizării bune.",
+          "translation_ru": "Хотя срок сжатый, мы сдадим проект вовремя благодаря хорошей организации.",
+          "familiar_part": "proiectul",
+          "new_part": "Deși termenul este strâns, vom livra ... datorită organizării bune",
+          "grammar_pattern": "аргументация причины «datorită + датив»"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_calatorie",
+      "core_word": "Vacanță",
+      "core_translation_ru": "Отпуск / поездка",
+      "emoji": "🏔️",
+      "context_tag": "Путешествия",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "În vacanță.",
+          "translation_ru": "В отпуске / на каникулах.",
+          "familiar_part": "",
+          "new_part": "În vacanță",
+          "grammar_pattern": "устойчивый оборот"
+        },
+        {
+          "level_number": 2,
+          "romanian": "Plec în vacanță.",
+          "translation_ru": "Я уезжаю в отпуск.",
+          "familiar_part": "în vacanță",
+          "new_part": "Plec",
+          "grammar_pattern": "глагол «a pleca»"
+        },
+        {
+          "level_number": 3,
+          "romanian": "În august plec în vacanță la munte.",
+          "translation_ru": "В августе я еду в отпуск в горы.",
+          "familiar_part": "plec în vacanță",
+          "new_part": "În august ... la munte",
+          "grammar_pattern": "месяц и направление"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Am rezervat deja o pensiune mică aproape de pădure.",
+          "translation_ru": "Я уже забронировал небольшой пансион рядом с лесом.",
+          "familiar_part": "pensiune",
+          "new_part": "Am rezervat deja o ... aproape de pădure",
+          "grammar_pattern": "прошедшее время perfect compus"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Abia aștept să plec în vacanță la munte, pentru că aerul curat mă încarcă cu energie.",
+          "translation_ru": "Я с нетерпением жду поездки в горы, потому что чистый воздух заряжает меня энергией.",
+          "familiar_part": "să plec în vacanță la munte",
+          "new_part": "Abia aștept ..., pentru că aerul curat mă încarcă cu energie",
+          "grammar_pattern": "идиома «abia aștept să...» (едва жду / очень жду)"
+        }
+      ]
+    },
+    {
+      "chain_id": "chain_opinie",
+      "core_word": "Părere",
+      "core_translation_ru": "Мнение",
+      "emoji": "💡",
+      "context_tag": "Дискуссия B1–B2",
+      "steps": [
+        {
+          "level_number": 1,
+          "romanian": "Părerea mea.",
+          "translation_ru": "Моё мнение.",
+          "familiar_part": "",
+          "new_part": "Părerea mea",
+          "grammar_pattern": "определённый артикль + притяжательное"
+        },
+        {
+          "level_number": 2,
+          "romanian": "După părerea mea...",
+          "translation_ru": "По моему мнению...",
+          "familiar_part": "părerea mea",
+          "new_part": "După",
+          "grammar_pattern": "вводная конструкция"
+        },
+        {
+          "level_number": 3,
+          "romanian": "După părerea mea, această idee este practică.",
+          "translation_ru": "По моему мнению, эта идея практична.",
+          "familiar_part": "După părerea mea",
+          "new_part": "această idee este practică",
+          "grammar_pattern": "оценка предложения"
+        },
+        {
+          "level_number": 4,
+          "romanian": "Din punctul meu de vedere, merită să încercăm varianta mai rapidă.",
+          "translation_ru": "С моей точки зрения, стоит попробовать более быстрый вариант.",
+          "familiar_part": "varianta",
+          "new_part": "Din punctul meu de vedere, merită să încercăm",
+          "grammar_pattern": "безличный оборот «merită să» (стоит...)"
+        },
+        {
+          "level_number": 5,
+          "romanian": "Deși înțeleg argumentul dumneavoastră, consider că o soluție echilibrată ne-ar ajuta pe termen lung.",
+          "translation_ru": "Хотя я понимаю ваш аргумент, считаю, что сбалансированное решение помогло бы нам в долгосрочной перспективе.",
+          "familiar_part": "argumentul",
+          "new_part": "Deși înțeleg ... consider că o soluție echilibrată ne-ar ajuta",
+          "grammar_pattern": "дипломатичное несогласие уровня B2"
+        }
+      ]
+    }
+  ]
+}

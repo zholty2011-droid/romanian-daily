@@ -18,11 +18,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.AccountBalance
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Autorenew
+import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,10 +45,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.data.model.PetSpecies
+import com.aistudio.romaniandaily.data.model.PetState
 import com.aistudio.romaniandaily.data.model.Word
 import com.aistudio.romaniandaily.ui.components.AppCard
 import com.aistudio.romaniandaily.ui.components.DailySteps
 import com.aistudio.romaniandaily.ui.components.IconBadge
+import com.aistudio.romaniandaily.ui.components.PetArtwork
+import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.SectionLabel
 import com.aistudio.romaniandaily.ui.theme.*
 
@@ -58,6 +67,9 @@ fun HomeScreen(
     onSelectDay: (Int) -> Unit,
     onStartDay: () -> Unit,
     onNavigate: (String) -> Unit,
+    onSpeak: (String) -> Unit = {},
+    petState: PetState = PetState(),
+    onQuickPet: () -> Unit = {},
     modifier: Modifier = Modifier,
     streak: Int = 0,
     wrongCount: Int = 0
@@ -79,6 +91,12 @@ fun HomeScreen(
             onStartDay = onStartDay
         )
 
+        HomePetCard(
+            petState = petState,
+            onQuickPet = onQuickPet,
+            onOpenPet = { onNavigate("pet") }
+        )
+
         // Быстрые показатели
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -89,7 +107,7 @@ fun HomeScreen(
                 label = "к повторению",
                 accent = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f),
-                onClick = { onNavigate("practice") }
+                onClick = { onNavigate("natural_review") }
             )
             QuickStat(
                 value = "$streak",
@@ -141,7 +159,7 @@ fun HomeScreen(
                     contentPadding = PaddingValues(end = 4.dp)
                 ) {
                     items(dailyWords, key = { it.id }) { w ->
-                        WordChip(word = w)
+                        WordChip(word = w, onClick = { onSpeak(w.word) })
                     }
                 }
             }
@@ -155,6 +173,10 @@ fun HomeScreen(
                 HomeTile("dialogs", "Диалоги", "Кафе, врач, магазин", Icons.AutoMirrored.Rounded.Chat, TileTone.Tertiary, "action_dialogs"),
                 HomeTile("phrases", "Фразы", "100 фраз на каждый день", Icons.Rounded.FormatQuote, TileTone.Secondary, "action_phrases"),
                 HomeTile("dictionary", "Словарь", "$allWordsCount слов с озвучкой", Icons.AutoMirrored.Rounded.MenuBook, TileTone.Success, "action_dictionary"),
+                HomeTile("natural_hub", "Natural курс", "Истории, цепочки и SRS", Icons.Rounded.AutoAwesome, TileTone.Primary, "action_natural_hub"),
+                HomeTile("verbs", "Глаголы", "Спряжение и тест дня", Icons.Rounded.Translate, TileTone.Tertiary, "action_verbs"),
+                HomeTile("numbers", "Числа и цены", "Счёт, время и покупки", Icons.Rounded.Calculate, TileTone.Secondary, "action_numbers"),
+                HomeTile("pronunciation", "Произношение", "Тренировка с микрофоном", Icons.Rounded.Mic, TileTone.Success, "action_pronunciation"),
                 HomeTile("import", "Свои слова", "Импорт своих списков", Icons.Rounded.UploadFile, TileTone.Neutral, "action_custom_words"),
                 HomeTile("settings", "Настройки", "Озвучка, тема, сброс", Icons.Rounded.Settings, TileTone.Neutral, "action_settings")
             )
@@ -429,8 +451,8 @@ private fun DayPicker(
 }
 
 @Composable
-private fun WordChip(word: Word) {
-    AppCard(shape = RoundedCornerShape(16.dp)) {
+private fun WordChip(word: Word, onClick: () -> Unit = {}) {
+    AppCard(shape = RoundedCornerShape(16.dp), onClick = onClick) {
         Column(
             modifier = Modifier
                 .widthIn(min = 96.dp, max = 180.dp)
@@ -514,3 +536,173 @@ private fun FeatureTile(
         }
     }
 }
+
+@Composable
+private fun HomePetCard(
+    petState: PetState,
+    onQuickPet: () -> Unit,
+    onOpenPet: () -> Unit
+) {
+    val scheme = MaterialTheme.colorScheme
+    var tapReact by remember { mutableIntStateOf(0) }
+
+    if (!petState.isAdopted) {
+        AppCard(
+            color = scheme.secondaryContainer.copy(alpha = 0.55f),
+            shape = RoundedCornerShape(22.dp),
+            onClick = onOpenPet,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("home_pet_adopt_card")
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                IconBadge(
+                    icon = Icons.Rounded.Pets,
+                    tint = scheme.secondary,
+                    background = scheme.surface,
+                    size = 48.dp
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Тамагочи-спутник",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.onSurface
+                    )
+                    Text(
+                        text = "Выбери животное! Проходи задания и дни, получай бонусы и расти вместе с ним.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(CircleShape)
+                        .background(scheme.primary)
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = "Выбрать",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = scheme.onPrimary
+                    )
+                }
+            }
+        }
+        return
+    }
+
+    val species = petState.species ?: PetSpecies.URSULET
+    AppCard(
+        shape = RoundedCornerShape(22.dp),
+        onClick = onOpenPet,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("home_pet_card")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            PetArtwork(
+                species = species,
+                stage = petState.stage,
+                mood = petState.mood,
+                accessory = petState.equippedAccessory,
+                reactionTrigger = tapReact,
+                onTapPet = {
+                    tapReact++
+                    onQuickPet()
+                },
+                modifier = Modifier
+                    .size(72.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(scheme.primaryContainer.copy(alpha = 0.45f))
+            )
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = petState.name,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = scheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(scheme.primaryContainer)
+                            .padding(horizontal = 8.dp, vertical = 2.dp)
+                    ) {
+                        Text(
+                            text = "Ур. ${petState.level}",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.primary
+                        )
+                    }
+                }
+                Text(
+                    text = "${petState.stage.titleRu} · ${petState.mood.titleRu} · 🪙 ${petState.coins}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = scheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                ProgressBar(
+                    progress = petState.levelProgress,
+                    color = FlagYellow,
+                    height = 6.dp
+                )
+                Text(
+                    text = "🍎 ${petState.hunger}%  💛 ${petState.happiness}%  ⚡ ${petState.energy}%",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant
+                )
+            }
+
+            Column(
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalAlignment = Alignment.End
+            ) {
+                FilledTonalButton(
+                    onClick = {
+                        tapReact++
+                        onQuickPet()
+                    },
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                    modifier = Modifier
+                        .height(34.dp)
+                        .testTag("home_quick_pet_button")
+                ) {
+                    Text("Погладить", fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+                Text(
+                    text = if (petState.needsCare) "Нужна забота!" else "Ухаживать →",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = if (petState.needsCare) AppPalette.danger else scheme.primary
+                )
+            }
+        }
+    }
+}
+

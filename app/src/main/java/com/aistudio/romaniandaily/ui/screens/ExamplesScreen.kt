@@ -18,9 +18,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.ExampleItem
+import com.aistudio.romaniandaily.data.repository.RomanianWordForms
+import com.aistudio.romaniandaily.ui.components.DeclinedSentencesSection
 import com.aistudio.romaniandaily.ui.components.ProgressBar
+import com.aistudio.romaniandaily.ui.components.SentenceWordFormsSection
 import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
+import com.aistudio.romaniandaily.ui.components.WordFormsPanel
 import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
@@ -31,6 +35,7 @@ fun ExamplesScreen(
     onMark: (wordId: String, ro: String, isKnown: Boolean) -> Unit,
     onBack: () -> Unit,
     onFinish: (() -> Unit)? = null,
+    onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Завершить день",
     modifier: Modifier = Modifier
 ) {
@@ -113,7 +118,7 @@ fun ExamplesScreen(
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TopBackButton(onBack = onBack)
+            TopBackButton(onBack = onBack, onSkip = onSkipStep)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -143,6 +148,7 @@ fun ExamplesScreen(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(24.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -172,6 +178,30 @@ fun ExamplesScreen(
                             text = "[${ex.transcription}]",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    val isRomanian = !item.word.id.startsWith("en-") && !item.word.id.startsWith("de-")
+                    val wordForms = item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null
+                    if (wordForms != null) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        WordFormsPanel(
+                            forms = wordForms,
+                            onSpeak = onSpeak
+                        )
+                    }
+                    if (isRomanian) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        SentenceWordFormsSection(
+                            sentence = ex.ro,
+                            onSpeak = onSpeak,
+                            excludeWordForms = wordForms
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        DeclinedSentencesSection(
+                            word = item.word.word,
+                            forms = wordForms,
+                            onSpeak = onSpeak
                         )
                     }
 
