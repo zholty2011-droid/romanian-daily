@@ -70,6 +70,27 @@ class RomanianRepository(private val context: Context) {
         refreshCombinedPhrases()
     }
 
+    private fun parseGenderForms(obj: JSONObject?): GenderForms? {
+        if (obj == null) return null
+        val sg = obj.optString("sg", "").trim()
+        val pl = obj.optString("pl", "").trim()
+        if (sg.isEmpty() || pl.isEmpty()) return null
+        return GenderForms(
+            sg = sg,
+            sgDef = obj.optString("sgDef", "").trim(),
+            pl = pl,
+            plDef = obj.optString("plDef", "").trim()
+        )
+    }
+
+    private fun parseAdjectiveForms(obj: JSONObject?): AdjectiveForms? {
+        if (obj == null) return null
+        val m = parseGenderForms(obj.optJSONObject("m")) ?: return null
+        val f = parseGenderForms(obj.optJSONObject("f")) ?: return null
+        val n = parseGenderForms(obj.optJSONObject("n")) ?: return null
+        return AdjectiveForms(m = m, f = f, n = n)
+    }
+
     private fun loadAssets() {
         if (_builtInWords.isNotEmpty()) return
 
@@ -108,7 +129,8 @@ class RomanianRepository(private val context: Context) {
                             translation = translation,
                             transcription = transcription,
                             day = day,
-                            examples = examples
+                            examples = examples,
+                            forms = parseAdjectiveForms(obj.optJSONObject("forms"))
                         )
                     )
                 }

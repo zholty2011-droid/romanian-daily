@@ -306,9 +306,29 @@
  {
   "id": "2-7",
   "word": "rău",
-  "translation": "плохо",
+  "translation": "плохо; плохой, злой",
   "transcription": "рэу",
   "day": 2,
+  "forms": {
+   "m": {
+    "sg": "rău",
+    "sgDef": "răul",
+    "pl": "răi",
+    "plDef": "răii"
+   },
+   "f": {
+    "sg": "rea",
+    "sgDef": "reaua",
+    "pl": "rele",
+    "plDef": "relele"
+   },
+   "n": {
+    "sg": "rău",
+    "sgDef": "răul",
+    "pl": "rele",
+    "plDef": "relele"
+   }
+  },
   "examples": [
    {
     "ro": "Îmi e rău.",
@@ -518,6 +538,26 @@
   "translation": "дешёвый",
   "transcription": "йефтин",
   "day": 3,
+  "forms": {
+   "m": {
+    "sg": "ieftin",
+    "sgDef": "ieftinul",
+    "pl": "ieftini",
+    "plDef": "ieftinii"
+   },
+   "f": {
+    "sg": "ieftină",
+    "sgDef": "ieftina",
+    "pl": "ieftine",
+    "plDef": "ieftinele"
+   },
+   "n": {
+    "sg": "ieftin",
+    "sgDef": "ieftinul",
+    "pl": "ieftine",
+    "plDef": "ieftinele"
+   }
+  },
   "examples": [
    {
     "ro": "E ieftin.",
@@ -537,6 +577,26 @@
   "translation": "дорогой (по цене)",
   "transcription": "скумп",
   "day": 3,
+  "forms": {
+   "m": {
+    "sg": "scump",
+    "sgDef": "scumpul",
+    "pl": "scumpi",
+    "plDef": "scumpii"
+   },
+   "f": {
+    "sg": "scumpă",
+    "sgDef": "scumpa",
+    "pl": "scumpe",
+    "plDef": "scumpele"
+   },
+   "n": {
+    "sg": "scump",
+    "sgDef": "scumpul",
+    "pl": "scumpe",
+    "plDef": "scumpele"
+   }
+  },
   "examples": [
    {
     "ro": "E scump.",
@@ -1503,9 +1563,29 @@
  {
   "id": "8-10",
   "word": "urgent",
-  "translation": "срочно",
+  "translation": "срочно; срочный",
   "transcription": "уржент",
   "day": 8,
+  "forms": {
+   "m": {
+    "sg": "urgent",
+    "sgDef": "urgentul",
+    "pl": "urgenți",
+    "plDef": "urgenții"
+   },
+   "f": {
+    "sg": "urgentă",
+    "sgDef": "urgenta",
+    "pl": "urgente",
+    "plDef": "urgentele"
+   },
+   "n": {
+    "sg": "urgent",
+    "sgDef": "urgentul",
+    "pl": "urgente",
+    "plDef": "urgentele"
+   }
+  },
   "examples": [
    {
     "ro": "E urgent.",

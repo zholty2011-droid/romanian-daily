@@ -499,6 +499,26 @@
   "word": "supărat",
   "transcription": "супэрат",
   "translation": "расстроенный, сердитый",
+  "forms": {
+   "m": {
+    "sg": "supărat",
+    "sgDef": "supăratul",
+    "pl": "supărați",
+    "plDef": "supărații"
+   },
+   "f": {
+    "sg": "supărată",
+    "sgDef": "supărata",
+    "pl": "supărate",
+    "plDef": "supăratele"
+   },
+   "n": {
+    "sg": "supărat",
+    "sgDef": "supăratul",
+    "pl": "supărate",
+    "plDef": "supăratele"
+   }
+  },
   "examples": [
    {
     "ro": "Ești supărat?",

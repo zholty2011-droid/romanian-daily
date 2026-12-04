@@ -101,7 +101,7 @@ fun RomanianDailyApp(
                     currentScreen = "home"
                 }
             }
-            "cards", "quiz", "write", "examples", "listening", "sentence_builder", "sprint", "grammar_overview", "grammar_quiz" -> {
+            "cards", "quiz", "write", "examples", "listening", "sentence_builder", "sprint", "grammar_overview", "grammar_quiz", "forms_trainer" -> {
                 currentScreen = "practice"
             }
             "phrases_study" -> {
@@ -423,6 +423,9 @@ fun RomanianDailyApp(
                                 onStartGrammarOverview = {
                                     currentScreen = "grammar_overview"
                                 },
+                                onStartFormsTrainer = {
+                                    currentScreen = "forms_trainer"
+                                },
                                 onStartPhrases = {
                                     currentScreen = "phrases"
                                 },
@@ -610,6 +613,14 @@ fun RomanianDailyApp(
                         "sentence_builder" -> {
                             SentenceBuilderScreen(
                                 wordsPool = words,
+                                onSpeak = { text -> ttsManager.speak(text) },
+                                onBack = { currentScreen = "practice" }
+                            )
+                        }
+
+                        "forms_trainer" -> {
+                            FormsTrainerScreen(
+                                words = words,
                                 onSpeak = { text -> ttsManager.speak(text) },
                                 onBack = { currentScreen = "practice" }
                             )

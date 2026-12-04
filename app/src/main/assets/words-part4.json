@@ -214,6 +214,26 @@
   "word": "încântat",
   "transcription": "ынкынтат",
   "translation": "рад (познакомиться)",
+  "forms": {
+   "m": {
+    "sg": "încântat",
+    "sgDef": "încântatul",
+    "pl": "încântați",
+    "plDef": "încântații"
+   },
+   "f": {
+    "sg": "încântată",
+    "sgDef": "încântata",
+    "pl": "încântate",
+    "plDef": "încântatele"
+   },
+   "n": {
+    "sg": "încântat",
+    "sgDef": "încântatul",
+    "pl": "încântate",
+    "plDef": "încântatele"
+   }
+  },
   "examples": [
    {
     "ro": "Încântat de cunoștință!",
@@ -1107,6 +1127,26 @@
   "word": "gustos",
   "transcription": "густос",
   "translation": "вкусный",
+  "forms": {
+   "m": {
+    "sg": "gustos",
+    "sgDef": "gustosul",
+    "pl": "gustoși",
+    "plDef": "gustoșii"
+   },
+   "f": {
+    "sg": "gustoasă",
+    "sgDef": "gustoasa",
+    "pl": "gustoase",
+    "plDef": "gustoasele"
+   },
+   "n": {
+    "sg": "gustos",
+    "sgDef": "gustosul",
+    "pl": "gustoase",
+    "plDef": "gustoasele"
+   }
+  },
   "examples": [
    {
     "ro": "Foarte gustos!",
@@ -1449,6 +1489,26 @@
   "word": "sănătos",
   "transcription": "сэнэтос",
   "translation": "здоровый",
+  "forms": {
+   "m": {
+    "sg": "sănătos",
+    "sgDef": "sănătosul",
+    "pl": "sănătoși",
+    "plDef": "sănătoșii"
+   },
+   "f": {
+    "sg": "sănătoasă",
+    "sgDef": "sănătoasa",
+    "pl": "sănătoase",
+    "plDef": "sănătoasele"
+   },
+   "n": {
+    "sg": "sănătos",
+    "sgDef": "sănătosul",
+    "pl": "sănătoase",
+    "plDef": "sănătoasele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt sănătos.",
@@ -1696,6 +1756,26 @@
   "word": "mare",
   "transcription": "маре",
   "translation": "большой",
+  "forms": {
+   "m": {
+    "sg": "mare",
+    "sgDef": "marele",
+    "pl": "mari",
+    "plDef": "marii"
+   },
+   "f": {
+    "sg": "mare",
+    "sgDef": "marea",
+    "pl": "mari",
+    "plDef": "marile"
+   },
+   "n": {
+    "sg": "mare",
+    "sgDef": "marele",
+    "pl": "mari",
+    "plDef": "marile"
+   }
+  },
   "examples": [
    {
     "ro": "O casă mare.",
@@ -1715,6 +1795,26 @@
   "word": "mic",
   "transcription": "мик",
   "translation": "маленький",
+  "forms": {
+   "m": {
+    "sg": "mic",
+    "sgDef": "micul",
+    "pl": "mici",
+    "plDef": "micii"
+   },
+   "f": {
+    "sg": "mică",
+    "sgDef": "mica",
+    "pl": "mici",
+    "plDef": "micile"
+   },
+   "n": {
+    "sg": "mic",
+    "sgDef": "micul",
+    "pl": "mici",
+    "plDef": "micile"
+   }
+  },
   "examples": [
    {
     "ro": "Un apartament mic.",
@@ -1734,6 +1834,26 @@
   "word": "bun",
   "transcription": "бун",
   "translation": "хороший, добрый",
+  "forms": {
+   "m": {
+    "sg": "bun",
+    "sgDef": "bunul",
+    "pl": "buni",
+    "plDef": "bunii"
+   },
+   "f": {
+    "sg": "bună",
+    "sgDef": "buna",
+    "pl": "bune",
+    "plDef": "bunele"
+   },
+   "n": {
+    "sg": "bun",
+    "sgDef": "bunul",
+    "pl": "bune",
+    "plDef": "bunele"
+   }
+  },
   "examples": [
    {
     "ro": "Un om bun.",
@@ -1753,6 +1873,26 @@
   "word": "nou",
   "transcription": "ноу",
   "translation": "новый",
+  "forms": {
+   "m": {
+    "sg": "nou",
+    "sgDef": "noul",
+    "pl": "noi",
+    "plDef": "noii"
+   },
+   "f": {
+    "sg": "nouă",
+    "sgDef": "noua",
+    "pl": "noi",
+    "plDef": "noile"
+   },
+   "n": {
+    "sg": "nou",
+    "sgDef": "noul",
+    "pl": "noi",
+    "plDef": "noile"
+   }
+  },
   "examples": [
    {
     "ro": "Am o mașină nouă.",
@@ -1772,6 +1912,26 @@
   "word": "vechi",
   "transcription": "векь",
   "translation": "старый",
+  "forms": {
+   "m": {
+    "sg": "vechi",
+    "sgDef": "vechiul",
+    "pl": "vechi",
+    "plDef": "vechii"
+   },
+   "f": {
+    "sg": "veche",
+    "sgDef": "vechea",
+    "pl": "vechi",
+    "plDef": "vechile"
+   },
+   "n": {
+    "sg": "vechi",
+    "sgDef": "vechiul",
+    "pl": "vechi",
+    "plDef": "vechile"
+   }
+  },
   "examples": [
    {
     "ro": "O carte veche.",
@@ -1791,6 +1951,26 @@
   "word": "frumos",
   "transcription": "фрумос",
   "translation": "красивый",
+  "forms": {
+   "m": {
+    "sg": "frumos",
+    "sgDef": "frumosul",
+    "pl": "frumoși",
+    "plDef": "frumoșii"
+   },
+   "f": {
+    "sg": "frumoasă",
+    "sgDef": "frumoasa",
+    "pl": "frumoase",
+    "plDef": "frumoasele"
+   },
+   "n": {
+    "sg": "frumos",
+    "sgDef": "frumosul",
+    "pl": "frumoase",
+    "plDef": "frumoasele"
+   }
+  },
   "examples": [
    {
     "ro": "Ce peisaj frumos!",
@@ -1810,6 +1990,26 @@
   "word": "urât",
   "transcription": "урыт",
   "translation": "некрасивый, плохой",
+  "forms": {
+   "m": {
+    "sg": "urât",
+    "sgDef": "urâtul",
+    "pl": "urâți",
+    "plDef": "urâții"
+   },
+   "f": {
+    "sg": "urâtă",
+    "sgDef": "urâta",
+    "pl": "urâte",
+    "plDef": "urâtele"
+   },
+   "n": {
+    "sg": "urât",
+    "sgDef": "urâtul",
+    "pl": "urâte",
+    "plDef": "urâtele"
+   }
+  },
   "examples": [
    {
     "ro": "Vremea este urâtă.",
@@ -1829,6 +2029,26 @@
   "word": "tânăr",
   "transcription": "тынэр",
   "translation": "молодой",
+  "forms": {
+   "m": {
+    "sg": "tânăr",
+    "sgDef": "tânărul",
+    "pl": "tineri",
+    "plDef": "tinerii"
+   },
+   "f": {
+    "sg": "tânără",
+    "sgDef": "tânăra",
+    "pl": "tinere",
+    "plDef": "tinerele"
+   },
+   "n": {
+    "sg": "tânăr",
+    "sgDef": "tânărul",
+    "pl": "tinere",
+    "plDef": "tinerele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt tânăr.",
@@ -1848,6 +2068,26 @@
   "word": "bătrân",
   "transcription": "бэтрын",
   "translation": "пожилой, старый",
+  "forms": {
+   "m": {
+    "sg": "bătrân",
+    "sgDef": "bătrânul",
+    "pl": "bătrâni",
+    "plDef": "bătrânii"
+   },
+   "f": {
+    "sg": "bătrână",
+    "sgDef": "bătrâna",
+    "pl": "bătrâne",
+    "plDef": "bătrânele"
+   },
+   "n": {
+    "sg": "bătrân",
+    "sgDef": "bătrânul",
+    "pl": "bătrâne",
+    "plDef": "bătrânele"
+   }
+  },
   "examples": [
    {
     "ro": "Un om bătrân.",

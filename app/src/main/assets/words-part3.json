@@ -1069,6 +1069,26 @@
   "translation": "потерянный",
   "transcription": "пиердут",
   "day": 26,
+  "forms": {
+   "m": {
+    "sg": "pierdut",
+    "sgDef": "pierdutul",
+    "pl": "pierduți",
+    "plDef": "pierduții"
+   },
+   "f": {
+    "sg": "pierdută",
+    "sgDef": "pierduta",
+    "pl": "pierdute",
+    "plDef": "pierdutele"
+   },
+   "n": {
+    "sg": "pierdut",
+    "sgDef": "pierdutul",
+    "pl": "pierdute",
+    "plDef": "pierdutele"
+   }
+  },
   "examples": [
    {
     "ro": "Am pierdut cheia.",

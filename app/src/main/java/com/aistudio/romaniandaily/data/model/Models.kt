@@ -12,7 +12,23 @@ data class Word(
     val translation: String,
     val transcription: String = "",
     val day: Int = 1,
-    val examples: List<Example> = emptyList()
+    val examples: List<Example> = emptyList(),
+    val forms: AdjectiveForms? = null
+)
+
+/** Одна строка таблицы: ед. и мн. число, без артикля и с определённым артиклем. */
+data class GenderForms(
+    val sg: String,
+    val sgDef: String,
+    val pl: String,
+    val plDef: String
+)
+
+/** Формы прилагательного: мужской, женский и средний род. */
+data class AdjectiveForms(
+    val m: GenderForms,
+    val f: GenderForms,
+    val n: GenderForms
 )
 
 data class Phrase(

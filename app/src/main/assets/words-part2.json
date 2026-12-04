@@ -176,6 +176,26 @@
   "translation": "острый (про еду)",
   "transcription": "пикант",
   "day": 11,
+  "forms": {
+   "m": {
+    "sg": "picant",
+    "sgDef": "picantul",
+    "pl": "picanți",
+    "plDef": "picanții"
+   },
+   "f": {
+    "sg": "picantă",
+    "sgDef": "picanta",
+    "pl": "picante",
+    "plDef": "picantele"
+   },
+   "n": {
+    "sg": "picant",
+    "sgDef": "picantul",
+    "pl": "picante",
+    "plDef": "picantele"
+   }
+  },
   "examples": [
    {
     "ro": "E picant.",
@@ -746,6 +766,26 @@
   "translation": "забронировано",
   "transcription": "резерват",
   "day": 14,
+  "forms": {
+   "m": {
+    "sg": "rezervat",
+    "sgDef": "rezervatul",
+    "pl": "rezervați",
+    "plDef": "rezervații"
+   },
+   "f": {
+    "sg": "rezervată",
+    "sgDef": "rezervata",
+    "pl": "rezervate",
+    "plDef": "rezervatele"
+   },
+   "n": {
+    "sg": "rezervat",
+    "sgDef": "rezervatul",
+    "pl": "rezervate",
+    "plDef": "rezervatele"
+   }
+  },
   "examples": [
    {
     "ro": "Este rezervat.",
@@ -860,6 +900,26 @@
   "translation": "тёплый / жарко",
   "transcription": "калд",
   "day": 15,
+  "forms": {
+   "m": {
+    "sg": "cald",
+    "sgDef": "caldul",
+    "pl": "calzi",
+    "plDef": "calzii"
+   },
+   "f": {
+    "sg": "caldă",
+    "sgDef": "calda",
+    "pl": "calde",
+    "plDef": "caldele"
+   },
+   "n": {
+    "sg": "cald",
+    "sgDef": "caldul",
+    "pl": "calde",
+    "plDef": "caldele"
+   }
+  },
   "examples": [
    {
     "ro": "Aici e cald.",
@@ -955,6 +1015,26 @@
   "translation": "счастливый",
   "transcription": "феричит",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "fericit",
+    "sgDef": "fericitul",
+    "pl": "fericiți",
+    "plDef": "fericiții"
+   },
+   "f": {
+    "sg": "fericită",
+    "sgDef": "fericita",
+    "pl": "fericite",
+    "plDef": "fericitele"
+   },
+   "n": {
+    "sg": "fericit",
+    "sgDef": "fericitul",
+    "pl": "fericite",
+    "plDef": "fericitele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt fericit.",
@@ -974,6 +1054,26 @@
   "translation": "грустный",
   "transcription": "трист",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "trist",
+    "sgDef": "tristul",
+    "pl": "triști",
+    "plDef": "triștii"
+   },
+   "f": {
+    "sg": "tristă",
+    "sgDef": "trista",
+    "pl": "triste",
+    "plDef": "tristele"
+   },
+   "n": {
+    "sg": "trist",
+    "sgDef": "tristul",
+    "pl": "triste",
+    "plDef": "tristele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt trist.",
@@ -993,6 +1093,26 @@
   "translation": "уставший",
   "transcription": "обосит",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "obosit",
+    "sgDef": "obositul",
+    "pl": "obosiți",
+    "plDef": "obosiții"
+   },
+   "f": {
+    "sg": "obosită",
+    "sgDef": "obosita",
+    "pl": "obosite",
+    "plDef": "obositele"
+   },
+   "n": {
+    "sg": "obosit",
+    "sgDef": "obositul",
+    "pl": "obosite",
+    "plDef": "obositele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt obosit.",
@@ -1012,6 +1132,26 @@
   "translation": "голодный",
   "transcription": "флэмынд",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "flămând",
+    "sgDef": "flămândul",
+    "pl": "flămânzi",
+    "plDef": "flămânzii"
+   },
+   "f": {
+    "sg": "flămândă",
+    "sgDef": "flămânda",
+    "pl": "flămânde",
+    "plDef": "flămândele"
+   },
+   "n": {
+    "sg": "flămând",
+    "sgDef": "flămândul",
+    "pl": "flămânde",
+    "plDef": "flămândele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt flămând.",
@@ -1050,6 +1190,26 @@
   "translation": "в стрессе",
   "transcription": "стресат",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "stresat",
+    "sgDef": "stresatul",
+    "pl": "stresați",
+    "plDef": "stresații"
+   },
+   "f": {
+    "sg": "stresată",
+    "sgDef": "stresata",
+    "pl": "stresate",
+    "plDef": "stresatele"
+   },
+   "n": {
+    "sg": "stresat",
+    "sgDef": "stresatul",
+    "pl": "stresate",
+    "plDef": "stresatele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt stresat.",
@@ -1069,6 +1229,26 @@
   "translation": "удивлённый",
   "transcription": "сурпринс",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "surprins",
+    "sgDef": "surprinsul",
+    "pl": "surprinși",
+    "plDef": "surprinșii"
+   },
+   "f": {
+    "sg": "surprinsă",
+    "sgDef": "surprinsa",
+    "pl": "surprinse",
+    "plDef": "surprinsele"
+   },
+   "n": {
+    "sg": "surprins",
+    "sgDef": "surprinsul",
+    "pl": "surprinse",
+    "plDef": "surprinsele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt surprins.",
@@ -1088,6 +1268,26 @@
   "translation": "нервный",
   "transcription": "нервос",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "nervos",
+    "sgDef": "nervosul",
+    "pl": "nervoși",
+    "plDef": "nervoșii"
+   },
+   "f": {
+    "sg": "nervoasă",
+    "sgDef": "nervoasa",
+    "pl": "nervoase",
+    "plDef": "nervoasele"
+   },
+   "n": {
+    "sg": "nervos",
+    "sgDef": "nervosul",
+    "pl": "nervoase",
+    "plDef": "nervoasele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt nervos.",
@@ -1107,6 +1307,26 @@
   "translation": "спокойный",
   "transcription": "лиништит",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "liniștit",
+    "sgDef": "liniștitul",
+    "pl": "liniștiți",
+    "plDef": "liniștiții"
+   },
+   "f": {
+    "sg": "liniștită",
+    "sgDef": "liniștita",
+    "pl": "liniștite",
+    "plDef": "liniștitele"
+   },
+   "n": {
+    "sg": "liniștit",
+    "sgDef": "liniștitul",
+    "pl": "liniștite",
+    "plDef": "liniștitele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt liniștit.",
@@ -1126,6 +1346,26 @@
   "translation": "испуганный",
   "transcription": "спериат",
   "day": 16,
+  "forms": {
+   "m": {
+    "sg": "speriat",
+    "sgDef": "speriatul",
+    "pl": "speriați",
+    "plDef": "speriații"
+   },
+   "f": {
+    "sg": "speriată",
+    "sgDef": "speriata",
+    "pl": "speriate",
+    "plDef": "speriatele"
+   },
+   "n": {
+    "sg": "speriat",
+    "sgDef": "speriatul",
+    "pl": "speriate",
+    "plDef": "speriatele"
+   }
+  },
   "examples": [
    {
     "ro": "Sunt speriat.",
@@ -1525,6 +1765,26 @@
   "translation": "чистый",
   "transcription": "курат",
   "day": 19,
+  "forms": {
+   "m": {
+    "sg": "curat",
+    "sgDef": "curatul",
+    "pl": "curați",
+    "plDef": "curații"
+   },
+   "f": {
+    "sg": "curată",
+    "sgDef": "curata",
+    "pl": "curate",
+    "plDef": "curatele"
+   },
+   "n": {
+    "sg": "curat",
+    "sgDef": "curatul",
+    "pl": "curate",
+    "plDef": "curatele"
+   }
+  },
   "examples": [
    {
     "ro": "Aici e curat.",
@@ -1544,6 +1804,26 @@
   "translation": "грязный",
   "transcription": "мурдар",
   "day": 19,
+  "forms": {
+   "m": {
+    "sg": "murdar",
+    "sgDef": "murdarul",
+    "pl": "murdari",
+    "plDef": "murdarii"
+   },
+   "f": {
+    "sg": "murdară",
+    "sgDef": "murdara",
+    "pl": "murdare",
+    "plDef": "murdarele"
+   },
+   "n": {
+    "sg": "murdar",
+    "sgDef": "murdarul",
+    "pl": "murdare",
+    "plDef": "murdarele"
+   }
+  },
   "examples": [
    {
     "ro": "E murdar.",
@@ -1772,6 +2052,26 @@
   "translation": "сломанный",
   "transcription": "стрикат",
   "day": 20,
+  "forms": {
+   "m": {
+    "sg": "stricat",
+    "sgDef": "stricatul",
+    "pl": "stricați",
+    "plDef": "stricații"
+   },
+   "f": {
+    "sg": "stricată",
+    "sgDef": "stricata",
+    "pl": "stricate",
+    "plDef": "stricatele"
+   },
+   "n": {
+    "sg": "stricat",
+    "sgDef": "stricatul",
+    "pl": "stricate",
+    "plDef": "stricatele"
+   }
+  },
   "examples": [
    {
     "ro": "E stricat.",

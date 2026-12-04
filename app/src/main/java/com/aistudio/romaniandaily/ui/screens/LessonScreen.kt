@@ -3,6 +3,8 @@ package com.aistudio.romaniandaily.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -16,6 +18,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.ui.components.AdjectiveFormsTable
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
@@ -95,7 +98,9 @@ fun LessonScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
@@ -138,6 +143,10 @@ fun LessonScreen(
                             color = MaterialTheme.colorScheme.primary,
                             textAlign = TextAlign.Center
                         )
+                        word.forms?.let { forms ->
+                            Spacer(modifier = Modifier.height(16.dp))
+                            AdjectiveFormsTable(forms = forms, onSpeak = onSpeak)
+                        }
                     } else {
                         Text(
                             text = "Нажмите кнопку внизу для перевода",

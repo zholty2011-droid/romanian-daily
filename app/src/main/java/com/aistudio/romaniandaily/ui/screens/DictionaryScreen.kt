@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.Word
+import com.aistudio.romaniandaily.ui.components.AdjectiveFormsTable
 import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
@@ -38,6 +39,7 @@ fun DictionaryScreen(
 ) {
     var searchQuery by remember { mutableStateOf("") }
     var selectedTab by remember { mutableStateOf("all") } // "all", "new", "wrong"
+    var expandedId by remember { mutableStateOf<String?>(null) }
 
     val filtered = remember(words, searchQuery, selectedTab, learnedIds, wrongIds) {
         val q = searchQuery.trim().lowercase()
@@ -129,12 +131,21 @@ fun DictionaryScreen(
                 val isLearned = learnedIds.contains(word.id)
                 val isWrong = wrongIds.contains(word.id)
 
+                val forms = word.forms
+                val isExpanded = forms != null && expandedId == word.id
                 Surface(
                     shape = RoundedCornerShape(18.dp),
                     color = MaterialTheme.colorScheme.surface,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .then(
+                            if (forms != null) Modifier.clickable {
+                                expandedId = if (isExpanded) null else word.id
+                            } else Modifier
+                        ),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
                 ) {
+                  Column {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -198,6 +209,23 @@ fun DictionaryScreen(
 
                         SpeakerButton(onClick = { onSpeak(word.word) }, isGhost = true)
                     }
+                    if (forms != null) {
+                        if (isExpanded) {
+                            AdjectiveFormsTable(
+                                forms = forms,
+                                onSpeak = onSpeak,
+                                modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
+                            )
+                        } else {
+                            Text(
+                                text = "▸ формы: ${forms.f.sg}, ${forms.m.pl}, ${forms.f.pl} — нажмите",
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 58.dp, end = 14.dp, bottom = 10.dp)
+                            )
+                        }
+                    }
+                  }
                 }
             }
         }
