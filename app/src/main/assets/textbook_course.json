@@ -1,0 +1,5139 @@
+{
+  "pack_id": "textbook_integrare_sociala_v1",
+  "version": 1,
+  "title": "Учебник «Limba – mijloc de integrare socială», уроки 3–16",
+  "lessons": [
+    {
+      "lesson_id": "LECTIA_03",
+      "title": "Lecția 3. Noi suntem împreună",
+      "subtitle_ru": "Учебник, урок 3. Мы вместе: этот/эта, кто? что?, предметы в учебном зале",
+      "level": "A0",
+      "topic_id": "textbook_03",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_03_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏫",
+          "scene_title_ru": "Учебный зал",
+          "romanian_text": "Suntem împreună la lecție. Aceasta este o sală de curs.",
+          "translation_ru": "Мы вместе на уроке. Это учебный зал.",
+          "grammar_note_ru": "Слова урока: bancă — парта, скамья; burete — губка; caiet — тетрадь; carte — книга; clădire — здание; creion — карандаш; cretă — мел; curs — курс; cursant — слушатель курсов; dicționar — словарь; fereastră — окно; floare — цветок; lecție — урок; manual — учебник; masă — стол; perete — стена; pix — ручка; radieră — ластик; sală — зал; scaun — стул; stilou — перьевая ручка; tablă — доска; tablou — картина; ușă — дверь; împreună — вместе; pe — на; lângă — возле"
+        },
+        {
+          "step_id": "LECTIA_03_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "✏️",
+          "scene_title_ru": "Этот и эта",
+          "romanian_text": "Acesta este un creion, iar aceasta este o carte.",
+          "translation_ru": "Это карандаш, а это книга.",
+          "grammar_note_ru": "Указательное местоимение (ед. ч.):\n• acesta — «этот, это» для мужского и среднего рода (un creion, un scaun);\n• aceasta — «эта» для женского рода (o carte, o masă).\nРазговорно сокращают: acesta → ăsta, aceasta → asta; este → e, -i: «Acesta-i un pix»."
+        },
+        {
+          "step_id": "LECTIA_03_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🪟",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "___ este o fereastră.",
+          "translation_ru": "Это окно.",
+          "grammar_note_ru": "Fereastră — женского рода (o fereastră), поэтому aceasta.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Acesta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Cine",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Ce",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Aceasta",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_03_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🧽",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "___ este un burete.",
+          "translation_ru": "Это губка.",
+          "grammar_note_ru": "Burete — мужского рода (un burete), поэтому acesta. Род в румынском и русском часто не совпадает!",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Aceasta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Cine",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Unde",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Acesta",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_03_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "❓",
+          "scene_title_ru": "Кто? Что?",
+          "romanian_text": "Cine este acesta? — Acesta este un domn. El este Armen.",
+          "translation_ru": "Кто это? — Это господин. Он — Армен.",
+          "grammar_note_ru": "Вопросительные местоимения:\n• cine? — кто? (о людях)\n• ce? — что? (о предметах)\nCine este aceasta? — Aceasta este Elena.\nCe este acesta? — Acesta este un tablou."
+        },
+        {
+          "step_id": "LECTIA_03_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📓",
+          "scene_title_ru": "Кто или что?",
+          "romanian_text": "___ este pe masă? — Pe masă este un caiet.",
+          "translation_ru": "Что на столе? — На столе тетрадь.",
+          "grammar_note_ru": "Спрашиваем о предмете — используем ce?",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Acesta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Aceasta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Ce",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Cine",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_03_07",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "👩",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Cine este aceasta? — Aceasta este Maria. Ea e juristă.",
+          "translation_ru": "Кто это? — Это Мария. Она юрист.",
+          "grammar_note_ru": "Ea e juristă: e = este. Профессии женского рода часто образуются суффиксом: jurist → juristă.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Что это? — Это книга Марии.",
+              "emoji": "📕",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Где Мария? — Мария у доски.",
+              "emoji": "🧑‍🏫",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Кто это? — Это Ион, он инженер.",
+              "emoji": "👷",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Кто это? — Это Мария, она юрист.",
+              "emoji": "👩‍⚖️",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_03_08",
+          "type": "tpr_action",
+          "instruction_ru": "Послушайте просьбу и выберите действие.",
+          "scene_emoji": "🖐️",
+          "scene_title_ru": "Команда преподавателя",
+          "romanian_text": "Arătați tabla, vă rog!",
+          "translation_ru": "Покажите, пожалуйста, доску!",
+          "grammar_note_ru": "Arătați — вежливая форма «покажите»; vă rog — «пожалуйста» (на «вы»).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Открыть окно",
+              "emoji": "🪟",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Сесть на стул",
+              "emoji": "🪑",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Взять мел",
+              "emoji": "🖍️",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Показать на доску",
+              "emoji": "🟩",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_03_09",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите, как короткое слово вырастает в полную фразу.",
+          "scene_emoji": "🌼",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "O bancă. → Lângă fereastră este o bancă. → Pe bancă sunt un caiet, un creion și un dicționar.",
+          "translation_ru": "Парта. → Возле окна парта. → На парте тетрадь, карандаш и словарь.",
+          "grammar_note_ru": "lângă — возле, pe — на. Когда предметов несколько, глагол во мн. ч.: sunt."
+        },
+        {
+          "step_id": "LECTIA_03_10",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Скажите вслух",
+          "romanian_text": "Acesta este un cursant, iar aceasta este o cursantă.",
+          "translation_ru": "Это слушатель курсов, а это слушательница.",
+          "grammar_note_ru": "Союз iar — «а» при сопоставлении: «Acesta-i un stilou, iar aceasta e o floare»."
+        },
+        {
+          "step_id": "LECTIA_03_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🏫",
+          "scene_title_ru": "Текст: Мы вместе",
+          "romanian_text": "Suntem împreună la lecție.",
+          "translation_ru": "Мы вместе на уроке.",
+          "story_id": "story_lectia_03"
+        },
+        {
+          "step_id": "LECTIA_03_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Unde-s doi, puterea crește.",
+          "translation_ru": "Где двое — там и сила растёт.",
+          "grammar_note_ru": "Unde-s = unde sunt. В разговорной речи sunt часто сокращается до -s."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_04",
+      "title": "Lecția 4. Sunt acasă",
+      "subtitle_ru": "Учебник, урок 4. Дома: множественное число, niște, эти, вежливые местоимения",
+      "level": "A0",
+      "topic_id": "textbook_04",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_04_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏠",
+          "scene_title_ru": "Моя квартира",
+          "romanian_text": "Sunt acasă. În apartament sunt un antreu, o bucătărie, un dormitor, un salon și o baie.",
+          "translation_ru": "Я дома. В квартире есть прихожая, кухня, спальня, гостиная и ванная.",
+          "grammar_note_ru": "Слова урока: antreu — прихожая; apartament — квартира; baie — ванная; bloc — многоэтажный дом; bucătărie — кухня; cadă — ванна; cameră — комната; canapea — диван; chiuvetă — раковина; covor — ковёр; cuier — вешалка; dormitor — спальня; dulap — шкаф; fotoliu — кресло; frigider — холодильник; mobilă — мебель; noptieră — тумбочка; oglindă — зеркало; pat — кровать; podea — пол; raft — полка; revistă — журнал; robinet — кран; salon — гостиная; tavan — потолок; ziar — газета; acasă — дома; acum — сейчас; aproape — близко; departe — далеко; sub — под; pentru — для"
+        },
+        {
+          "step_id": "LECTIA_04_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🛋️",
+          "scene_title_ru": "Один — несколько",
+          "romanian_text": "Aici este un fotoliu, acolo sunt niște fotolii.",
+          "translation_ru": "Здесь одно кресло, там несколько кресел.",
+          "grammar_note_ru": "Множественное число:\n• муж.: profesor → profesori, părinte → părinți, ministru → miniștri;\n• жен.: casă → case, bancă → bănci, clădire → clădiri, cafea → cafele;\n• ср.: pix → pixuri, oraș → orașe, tablou → tablouri, fotoliu → fotolii, teatru → teatre.\nНеопределённый артикль: un / o → во мн. ч. niște («какие-то, несколько»)."
+        },
+        {
+          "step_id": "LECTIA_04_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🛏️",
+          "scene_title_ru": "Поставьте во мн. число",
+          "romanian_text": "În dormitor sunt două ___.",
+          "translation_ru": "В спальне два дивана.",
+          "grammar_note_ru": "Существительные на -ea образуют мн. ч. на -ele: canapea → canapele, cafea → cafele.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "canapeli",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "canapeauri",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "canapele",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "canapea",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_04_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🖊️",
+          "scene_title_ru": "Поставьте во мн. число",
+          "romanian_text": "Pe masă sunt niște ___.",
+          "translation_ru": "На столе несколько ручек.",
+          "grammar_note_ru": "Pix — среднего рода, мн. ч. на -uri: pix → pixuri, tablou → tablouri.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "pixe",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "pix",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "pixuri",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "pixi",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_04_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👨‍💼",
+          "scene_title_ru": "Эти",
+          "romanian_text": "Acesta este un domn. Aceștia sunt niște domni.",
+          "translation_ru": "Это господин. Это господа.",
+          "grammar_note_ru": "Указательное местоимение во мн. ч.:\n• aceștia — эти (муж. род);\n• acestea — эти (жен. и ср. род).\nЧередования при образовании мн. ч.: d → z (oglindă → oglinzi), t → ț (cursant → cursanți), st → șt (jurist → juriști), s → ș (rus → ruși), oa → o (școală → școli)."
+        },
+        {
+          "step_id": "LECTIA_04_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🪞",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "___ sunt niște oglinzi.",
+          "translation_ru": "Это зеркала.",
+          "grammar_note_ru": "Oglindă — жен. род, мн. ч. oglinzi (d → z). Для жен. рода во мн. ч. — acestea.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Aceștia",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Acesta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Aceasta",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Acestea",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_04_07",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🎩",
+          "scene_title_ru": "Вежливое местоимение",
+          "romanian_text": "Dumnealui este economist.",
+          "translation_ru": "Он (уважительно) — экономист.",
+          "grammar_note_ru": "Вежливые местоимения:\n• dumneata — ты (вежливо, к знакомому);\n• dumneavoastră — Вы;\n• dumnealui — он; dumneaei — она; dumnealor — они (уважительно).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Они — экономисты.",
+              "emoji": "👥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Он (вежливо) — экономист.",
+              "emoji": "👨‍💼",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Вы — экономист.",
+              "emoji": "🫵",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Она (вежливо) — экономист.",
+              "emoji": "👩‍💼",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_04_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🤝",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Cine sunteți dumneavoastră? — Sunt arhitect.",
+          "translation_ru": "Кто вы? — Я архитектор.",
+          "grammar_note_ru": "С dumneavoastră глагол во 2-м лице мн. ч.: sunteți, aveți.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Кто они? — Они архитекторы.",
+              "emoji": "👥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Кто вы? — Я архитектор.",
+              "emoji": "📐",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Кто он? — Он архитектор.",
+              "emoji": "👷",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Где вы? — Я дома.",
+              "emoji": "🏠",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_04_09",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите, как короткое слово вырастает в полную фразу.",
+          "scene_emoji": "🧥",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Un cuier. → În antreu este un cuier. → În antreu este un cuier, iar lângă cuier este o oglindă.",
+          "translation_ru": "Вешалка. → В прихожей вешалка. → В прихожей вешалка, а возле вешалки зеркало.",
+          "grammar_note_ru": "Порядок «место + este + предмет» очень частый: În antreu este…, Pe noptieră este…"
+        },
+        {
+          "step_id": "LECTIA_04_10",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Скажите вслух",
+          "romanian_text": "Dumnealor sunt medici, iar dumneaei este manager.",
+          "translation_ru": "Они — врачи, а она — менеджер.",
+          "grammar_note_ru": "Medic → medici: c перед i читается как «ч» — «медичь»."
+        },
+        {
+          "step_id": "LECTIA_04_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🏠",
+          "scene_title_ru": "Текст: Дома",
+          "romanian_text": "Sunt acasă.",
+          "translation_ru": "Я дома.",
+          "story_id": "story_lectia_04"
+        },
+        {
+          "step_id": "LECTIA_04_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Acasă este ca în rai.",
+          "translation_ru": "Дома — как в раю.",
+          "grammar_note_ru": "ca — «как» при сравнении; rai — рай."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_05",
+      "title": "Lecția 5. Îmbrăcămintea",
+      "subtitle_ru": "Учебник, урок 5. Одежда: определённый артикль, прилагательные с 4 формами, где?",
+      "level": "A0",
+      "topic_id": "textbook_05",
+      "estimated_minutes": 31,
+      "steps": [
+        {
+          "step_id": "LECTIA_05_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👔",
+          "scene_title_ru": "Шкаф с одеждой",
+          "romanian_text": "Iată un dulap. În dulap este îmbrăcăminte pentru bărbați și pentru femei.",
+          "translation_ru": "Вот шкаф. В шкафу одежда для мужчин и для женщин.",
+          "grammar_note_ru": "Слова урока: bluză — блузка; cămașă — рубашка; căciulă — шапка; cravată — галстук; fular — шарф; fustă — юбка; impermeabil — плащ; îmbrăcăminte — одежда; mănușă — перчатка; palton — пальто; pantaloni — брюки; pulover — свитер; rochie — платье; tricou — футболка; alb — белый; albastru — синий; bun — хороший; comod — удобный; elegant — элегантный; frumos — красивый; galben — жёлтый; modern — современный; negru — чёрный; rău — плохой; scurt — короткий; cum? — как?; unde? — где?; de asemenea — также; iată — вот"
+        },
+        {
+          "step_id": "LECTIA_05_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🤵",
+          "scene_title_ru": "Определённый артикль",
+          "romanian_text": "Ce este acesta? — Acesta este un costum. Costumul este comod.",
+          "translation_ru": "Что это? — Это костюм. Костюм удобный.",
+          "grammar_note_ru": "Определённый артикль пишется в конце слова:\n• муж./ср.: băiat → băiatul, creion → creionul, frate → fratele, tablou → tabloul;\n• жен.: fată → fata, floare → floarea, lecție → lecția, cafea → cafeaua;\n• мн. ч.: băieți → băieții, fete → fetele, creioane → creioanele.\nСначала «un costum» (какой-то), потом «costumul» (этот, уже известный)."
+        },
+        {
+          "step_id": "LECTIA_05_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👕",
+          "scene_title_ru": "Определённая форма",
+          "romanian_text": "Iată o cămașă. ___ este albă.",
+          "translation_ru": "Вот рубашка. Рубашка белая.",
+          "grammar_note_ru": "Женский род на -ă: -ă → -a (cămașă → cămașa).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Cămășile",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Cămașa",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Cămașă",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Cămașul",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_05_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🧥",
+          "scene_title_ru": "Определённая форма",
+          "romanian_text": "Iată un palton. ___ este negru.",
+          "translation_ru": "Вот пальто. Пальто чёрное.",
+          "grammar_note_ru": "Мужской/средний род на согласный: + -ul (palton → paltonul).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Palton",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Paltonul",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Paltona",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Paltonle",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_05_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👗",
+          "scene_title_ru": "Прилагательное: 4 формы",
+          "romanian_text": "Băiatul este bun. Fata este bună. Băieții sunt buni. Fetele sunt bune.",
+          "translation_ru": "Мальчик хороший. Девочка хорошая. Мальчики хорошие. Девочки хорошие.",
+          "grammar_note_ru": "Прилагательные с 4 формами:\n• bun — bună — buni — bune;\n• frumos — frumoasă — frumoși — frumoase;\n• negru — neagră — negri — negre; albastru — albastră — albaștri — albastre.\nСредний род: в ед. ч. как мужской (scaun bun), во мн. ч. как женский (scaune bune)."
+        },
+        {
+          "step_id": "LECTIA_05_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🟡",
+          "scene_title_ru": "Согласуйте прилагательное",
+          "romanian_text": "Fusta este ___.",
+          "translation_ru": "Юбка жёлтая.",
+          "grammar_note_ru": "Fustă — жен. род, ед. ч. → galbenă.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "galben",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "galbeni",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "galbene",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "galbenă",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_05_07",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👖",
+          "scene_title_ru": "Согласуйте прилагательное",
+          "romanian_text": "Pantalonii sunt ___.",
+          "translation_ru": "Брюки чёрные.",
+          "grammar_note_ru": "Pantaloni — муж. род, мн. ч. → negri (negru → negri).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "negre",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "negri",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "negru",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "neagră",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_05_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "📍",
+          "scene_title_ru": "Где?",
+          "romanian_text": "Unde este Mihai? — Mihai e în cameră.",
+          "translation_ru": "Где Михай? — Михай в комнате.",
+          "grammar_note_ru": "Unde? — где? Ответ: în cameră, la bucătărie, pe scaun, aici, acolo, aproape, departe.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Какой Михай? — Михай хороший.",
+              "emoji": "👍",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Где пальто? — Пальто в шкафу.",
+              "emoji": "🧥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Где Михай? — Михай в комнате.",
+              "emoji": "🚪",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Кто это? — Это Михай.",
+              "emoji": "🙋",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_05_09",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Скажите вслух",
+          "romanian_text": "Cravata este albastră, iar mănușile sunt negre.",
+          "translation_ru": "Галстук синий, а перчатки чёрные.",
+          "grammar_note_ru": "Mănușă → mănuși → mănușile: жен. род во мн. ч. получает артикль -le."
+        },
+        {
+          "step_id": "LECTIA_05_10",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "👗",
+          "scene_title_ru": "Текст: Одежда",
+          "romanian_text": "Iată un dulap. Ce este în dulap? În dulap este îmbrăcăminte.",
+          "translation_ru": "Вот шкаф. Что в шкафу? В шкафу одежда.",
+          "story_id": "story_lectia_05"
+        },
+        {
+          "step_id": "LECTIA_05_11",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Frumusețea va salva lumea.",
+          "translation_ru": "Красота спасёт мир.",
+          "grammar_note_ru": "Frumusețe — красота (от frumos — красивый)."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_06",
+      "title": "Lecția 6. În familie",
+      "subtitle_ru": "Учебник, урок 6. В семье: глагол a avea, притяжательные мой/твой/наш",
+      "level": "A0",
+      "topic_id": "textbook_06",
+      "estimated_minutes": 31,
+      "steps": [
+        {
+          "step_id": "LECTIA_06_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👨‍👩‍👧‍👦",
+          "scene_title_ru": "Наша семья",
+          "romanian_text": "Aceasta este familia noastră. Eu am părinți, un frate, surori și bunici.",
+          "translation_ru": "Это наша семья. У меня есть родители, брат, сёстры, дедушка и бабушка.",
+          "grammar_note_ru": "Слова урока: bunic — дедушка; bunică — бабушка; copil — ребёнок; familie — семья; fecior / fiu — сын; fiică — дочь; frate — брат; mamă — мама; mătușă (tanti) — тётя; membru — член; nepot — внук, племянник; părinte — родитель; nume — фамилия; prenume — имя; noroc — удача; rudă — родственник; soră — сестра; soț — муж; soție — жена; tată — отец; unchi — дядя; bătrân — старый (о людях); bogat — богатый; bolnav — больной; deștept — умный; harnic — трудолюбивый; sănătos — здоровый; sărac — бедный; scund — низкий; slab — худой; tânăr — молодой; bine — хорошо"
+        },
+        {
+          "step_id": "LECTIA_06_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🙋",
+          "scene_title_ru": "Глагол a avea",
+          "romanian_text": "Eu am o soră. Tu ai un frate. El are un unchi.",
+          "translation_ru": "У меня есть сестра. У тебя есть брат. У него есть дядя.",
+          "grammar_note_ru": "A avea — иметь (по-русски «у меня есть»):\neu am, tu ai, el/ea are, noi avem, voi aveți, ei/ele au.\nОтрицание: n-am, n-ai, n-are, n-avem, n-aveți, n-au (= nu am, nu ai…)."
+        },
+        {
+          "step_id": "LECTIA_06_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👪",
+          "scene_title_ru": "Форма a avea",
+          "romanian_text": "Noi ___ rude în Constanța.",
+          "translation_ru": "У нас есть родственники в Констанце.",
+          "grammar_note_ru": "Noi → avem.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "are",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "avem",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "au",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "aveți",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_06_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🚫",
+          "scene_title_ru": "Отрицательная форма",
+          "romanian_text": "Ei ___ frați.",
+          "translation_ru": "У них нет братьев.",
+          "grammar_note_ru": "Ei/ele → au, отрицание n-au.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "n-are",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "n-avem",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "n-am",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "n-au",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_06_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "💞",
+          "scene_title_ru": "Мой, моя, мои",
+          "romanian_text": "Fratele meu este economist, iar sora mea este medic.",
+          "translation_ru": "Мой брат — экономист, а моя сестра — врач.",
+          "grammar_note_ru": "Притяжательные стоят ПОСЛЕ существительного с артиклем:\n• meu / mea / mei / mele — мой, моя, мои;\n• tău / ta / tăi / tale — твой;\n• său / sa / săi / sale = lui (его), ei (её);\n• nostru / noastră / noștri / noastre — наш;\n• vostru / voastră / voștri / voastre — ваш;\n• lor — их (не меняется)."
+        },
+        {
+          "step_id": "LECTIA_06_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👨‍⚕️",
+          "scene_title_ru": "Притяжательное",
+          "romanian_text": "Părinții ___ sunt medici.",
+          "translation_ru": "Мои родители — врачи.",
+          "grammar_note_ru": "Părinți — муж. род, мн. ч. → mei.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "meu",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "mea",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "mele",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "mei",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_06_07",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👭",
+          "scene_title_ru": "Притяжательное",
+          "romanian_text": "Surorile ___ sunt la colegiu.",
+          "translation_ru": "Наши сёстры в колледже.",
+          "grammar_note_ru": "Surori — жен. род, мн. ч. → noastre.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "noștri",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "noastre",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "nostru",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "noastră",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_06_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "⚖️",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Fiul lui este jurist.",
+          "translation_ru": "Его сын — юрист.",
+          "grammar_note_ru": "lui — его, ei — её, lor — их. Эти формы не меняются по роду: fiul lui, fiica lui.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Её сын — юрист.",
+              "emoji": "👩",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Мой сын — юрист.",
+              "emoji": "🙋",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Их сын — юрист.",
+              "emoji": "👥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Его сын — юрист.",
+              "emoji": "👨‍⚖️",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_06_09",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Диалог",
+          "romanian_text": "Ce este tatăl tău? — Tatăl meu este medic.",
+          "translation_ru": "Кем работает твой отец? — Мой отец — врач.",
+          "grammar_note_ru": "Ce este…? — вопрос о профессии («кто он по профессии?»). Tată → tatăl (особая форма с артиклем)."
+        },
+        {
+          "step_id": "LECTIA_06_10",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "👨‍👩‍👧",
+          "scene_title_ru": "Текст: Наша семья",
+          "romanian_text": "Aceasta este familia noastră.",
+          "translation_ru": "Это наша семья.",
+          "story_id": "story_lectia_06"
+        },
+        {
+          "step_id": "LECTIA_06_11",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Ai casă, ai masă.",
+          "translation_ru": "Есть дом — есть и стол.",
+          "grammar_note_ru": "Ai — «у тебя есть» (от a avea). Пословица: свой дом — основа достатка."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_07",
+      "title": "Lecția 7. Portrete",
+      "subtitle_ru": "Учебник, урок 7. Портреты: прилагательные с 3 и 2 формами, a vrea, числа 1–19, a avea nevoie de",
+      "level": "A1",
+      "topic_id": "textbook_07",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_07_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🧑",
+          "scene_title_ru": "Портрет коллеги",
+          "romanian_text": "Acesta este colegul meu Victor. El este înalt și slab, are ochi negri și păr blond.",
+          "translation_ru": "Это мой коллега Виктор. Он высокий и худой, у него чёрные глаза и светлые волосы.",
+          "grammar_note_ru": "Слова урока: a vrea — хотеть; a avea nevoie de — нуждаться в; ajutor — помощь; an — год; atenție — внимание; ban / bani — монета / деньги; bere — пиво; ciocolată — шоколад; față — лицо; înghețată — мороженое; leu — лей; ochi — глаз, глаза; păr — волосы; pâine — хлеб; blond — светловолосый; brunet — темноволосый; cuminte — послушный; dulce — сладкий; gras — толстый; înalt — высокий; larg — широкий; lung — длинный; mare — большой; mic — маленький; nou — новый; vechi — старый; verde — зелёный; câți, câte — сколько"
+        },
+        {
+          "step_id": "LECTIA_07_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏡",
+          "scene_title_ru": "Прилагательные: 3 и 2 формы",
+          "romanian_text": "Casa este mică, iar camerele sunt mici.",
+          "translation_ru": "Дом маленький, и комнаты маленькие.",
+          "grammar_note_ru": "3 формы: mic — mică — mici (мн. ч. одинаково для обоих родов); vechi — veche — vechi.\n2 формы: mare — mari; verde — verzi (ед. ч. одинаково для м. и ж. рода).\nПримеры: băiat mare — băieți mari; casă mare — case mari; perete verde — pereți verzi."
+        },
+        {
+          "step_id": "LECTIA_07_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🟩",
+          "scene_title_ru": "Согласуйте прилагательное",
+          "romanian_text": "Pereții sunt ___.",
+          "translation_ru": "Стены зелёные.",
+          "grammar_note_ru": "Verde — 2 формы: verde (ед. ч.) / verzi (мн. ч.), d → z.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "verdă",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "verdi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "verzi",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "verde",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_07_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🛋️",
+          "scene_title_ru": "Согласуйте прилагательное",
+          "romanian_text": "Canapeaua este ___.",
+          "translation_ru": "Диван старый.",
+          "grammar_note_ru": "Vechi — vechi (м.), veche (ж.), vechi (мн. ч.). Canapea — жен. род.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "veche",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "vechi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "vechie",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "vech",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_07_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🍦",
+          "scene_title_ru": "Глагол a vrea",
+          "romanian_text": "Eu vreau o bere, iar copilul vrea o înghețată.",
+          "translation_ru": "Я хочу пиво, а ребёнок хочет мороженое.",
+          "grammar_note_ru": "A vrea — хотеть: eu vreau, tu vrei, el/ea vrea, noi vrem, voi vreți, ei/ele vor."
+        },
+        {
+          "step_id": "LECTIA_07_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🍵",
+          "scene_title_ru": "Форма a vrea",
+          "romanian_text": "Ei ___ ceai.",
+          "translation_ru": "Они хотят чаю.",
+          "grammar_note_ru": "Ei/ele → vor.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "vreți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "vor",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "vrea",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "vrem",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_07_07",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🔢",
+          "scene_title_ru": "Числа 1–19 и «сколько?»",
+          "romanian_text": "Câți copii sunt aici? — Aici sunt doisprezece copii.",
+          "translation_ru": "Сколько здесь детей? — Здесь двенадцать детей.",
+          "grammar_note_ru": "1 unu/una, 2 doi/două, 3 trei, 4 patru, 5 cinci, 6 șase, 7 șapte, 8 opt, 9 nouă, 10 zece;\n11 unsprezece, 12 doisprezece/douăsprezece, 13 treisprezece, 14 paisprezece, 15 cincisprezece, 16 șaisprezece, 17 șaptesprezece, 18 optsprezece, 19 nouăsprezece.\nCâți? — с муж. родом (câți băieți), câte? — с жен. и ср. (câte fete, câte creioane)."
+        },
+        {
+          "step_id": "LECTIA_07_08",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📚",
+          "scene_title_ru": "Câți или câte?",
+          "romanian_text": "___ cărți sunt pe masă?",
+          "translation_ru": "Сколько книг на столе?",
+          "grammar_note_ru": "Carte — жен. род, поэтому câte.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Câte",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Câți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Cât",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Ce",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_07_09",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🆘",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Am nevoie de ajutorul tău.",
+          "translation_ru": "Мне нужна твоя помощь.",
+          "grammar_note_ru": "A avea nevoie de… — нуждаться в…: am nevoie de bani, ai nevoie de cărți, are nevoie de ajutor.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Мне нужна твоя помощь.",
+              "emoji": "🤝",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Я хочу тебе помочь.",
+              "emoji": "🙋",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Тебе нужна моя помощь.",
+              "emoji": "🫵",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "У меня есть твоя помощь.",
+              "emoji": "✅",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_07_10",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите, как короткое слово вырастает в полную фразу.",
+          "scene_emoji": "📖",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Un dicționar. → Am nevoie de un dicționar. → De ce ai nevoie? — Am nevoie de un dicționar nou.",
+          "translation_ru": "Словарь. → Мне нужен словарь. → Что тебе нужно? — Мне нужен новый словарь.",
+          "grammar_note_ru": "De ce ai nevoie? — «Что тебе нужно?» (дословно: в чём у тебя нужда?)."
+        },
+        {
+          "step_id": "LECTIA_07_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🧑‍🎨",
+          "scene_title_ru": "Текст: Портрет мужчины, портрет женщины",
+          "romanian_text": "Acesta este colegul meu. Numele lui este Victor Dumbravă. El este inginer.",
+          "translation_ru": "Это мой коллега. Его фамилия — Виктор Думбравэ. Он инженер.",
+          "story_id": "story_lectia_07"
+        },
+        {
+          "step_id": "LECTIA_07_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "N-aduce anul ce aduce ceasul.",
+          "translation_ru": "Не принесёт год того, что принесёт час.",
+          "grammar_note_ru": "Всё может измениться в один миг. N-aduce = nu aduce."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_08",
+      "title": "Lecția 8. La studii",
+      "subtitle_ru": "Учебник, урок 8. Учёба: глаголы I спряжения без суффикса, a sta, который час?",
+      "level": "A1",
+      "topic_id": "textbook_08",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_08_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "Университет",
+          "romanian_text": "Universitatea este o instituție de învățământ superior.",
+          "translation_ru": "Университет — это высшее учебное заведение.",
+          "grammar_note_ru": "Слова урока: a asculta — слушать; a explica — объяснять; a întârzia — опаздывать; a întreba — спрашивать; a învăța — учить(ся); a repeta — повторять; a rezolva — решать; a sta — стоять, сидеть, жить; absolvent — выпускник; catedră — кафедра; examen — экзамен; exercițiu — упражнение; facultate — факультет; liceu — лицей; materie — предмет, материал; orar — расписание; oră — час, урок; sesiune — сессия; sfert — четверть; jumătate — половина; specialitate — специальность; studii — образование; azi, astăzi — сегодня; fix — ровно; mult — много; puțin — мало; spațios — просторный; cu — с; fără — без; sau — или"
+        },
+        {
+          "step_id": "LECTIA_08_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👨‍🏫",
+          "scene_title_ru": "Глаголы I спряжения",
+          "romanian_text": "Profesorul explică lecția, iar studenții ascultă.",
+          "translation_ru": "Преподаватель объясняет урок, а студенты слушают.",
+          "grammar_note_ru": "Окончания: -, -i, -ă, -ăm, -ați, -ă.\na asculta: ascult, asculți, ascultă, ascultăm, ascultați, ascultă;\na învăța: învăț, înveți, învață, învățăm, învățați, învață;\na întreba: întreb, întrebi, întreabă, întrebăm, întrebați, întreabă.\nВнимание: t + i → ți (asculți), формы 3-го лица ед. и мн. ч. совпадают."
+        },
+        {
+          "step_id": "LECTIA_08_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🎓",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Noi ___ la universitate.",
+          "translation_ru": "Мы учимся в университете.",
+          "grammar_note_ru": "Noi → окончание -ăm.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "învățați",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "învățăm",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "învață",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "înveți",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_08_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🎧",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Tu ___ muzică.",
+          "translation_ru": "Ты слушаешь музыку.",
+          "grammar_note_ru": "Tu → -i, при этом t + i = ți: asculți.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "ascult",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "ascultă",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "ascultați",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "asculți",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_08_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "⏰",
+          "scene_title_ru": "A sta и a întârzia",
+          "romanian_text": "Maria stă departe, de aceea întârzie la lecție.",
+          "translation_ru": "Мария живёт далеко, поэтому опаздывает на урок.",
+          "grammar_note_ru": "a sta: stau, stai, stă, stăm, stați, stau (стоять, сидеть, а также «жить где-то»);\na întârzia: întârzii, întârzii, întârzie, întârziem, întârziați, întârzie."
+        },
+        {
+          "step_id": "LECTIA_08_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🍽️",
+          "scene_title_ru": "Форма a sta",
+          "romanian_text": "Ei ___ la masă.",
+          "translation_ru": "Они сидят за столом.",
+          "grammar_note_ru": "Ei/ele → stau.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "stau",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "stă",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "stăm",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "stați",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_08_07",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🕘",
+          "scene_title_ru": "Который час?",
+          "romanian_text": "Cât e ceasul? — Este ora nouă și jumătate.",
+          "translation_ru": "Который час? — Половина десятого (9:30).",
+          "grammar_note_ru": "Ce oră este? / Cât e ceasul? — Который час?\n• Este ora nouă fix — ровно девять;\n• ora douăsprezece și un sfert — 12:15;\n• ora nouă și jumătate — 9:30;\n• ora optsprezece fără un sfert — 17:45;\n• ora opt și douăzeci de minute — 8:20; ora opt fără zece minute — 7:50."
+        },
+        {
+          "step_id": "LECTIA_08_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🕖",
+          "scene_title_ru": "Сколько времени?",
+          "romanian_text": "Este ora opt fără zece minute.",
+          "translation_ru": "Без десяти восемь.",
+          "grammar_note_ru": "fără — «без»: opt fără zece = без десяти восемь.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "7:30",
+              "emoji": "🕢",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "7:50",
+              "emoji": "🕗",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "8:10",
+              "emoji": "🕗",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "8:50",
+              "emoji": "🕘",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_08_09",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🕛",
+          "scene_title_ru": "Сколько времени?",
+          "romanian_text": "E ora douăsprezece și un sfert.",
+          "translation_ru": "Четверть первого.",
+          "grammar_note_ru": "și un sfert — «и четверть» (+15 минут), și jumătate — +30 минут.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "12:15",
+              "emoji": "🕛",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "11:45",
+              "emoji": "🕚",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "12:30",
+              "emoji": "🕧",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "12:00",
+              "emoji": "🕛",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_08_10",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Скажите вслух",
+          "romanian_text": "După cursuri stau la bibliotecă și repet materia.",
+          "translation_ru": "После занятий я сижу в библиотеке и повторяю материал.",
+          "grammar_note_ru": "repet — от a repeta; e в корне меняется: tu repeți, el repetă."
+        },
+        {
+          "step_id": "LECTIA_08_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🎓",
+          "scene_title_ru": "Текст: На учёбе",
+          "romanian_text": "Universitatea este o instituție de învățământ superior.",
+          "translation_ru": "Университет — высшее учебное заведение.",
+          "story_id": "story_lectia_08"
+        },
+        {
+          "step_id": "LECTIA_08_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Ai carte, ai parte.",
+          "translation_ru": "Есть знания — есть и удача.",
+          "grammar_note_ru": "Carte здесь — «образование, грамотность», parte — «доля, удача»."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_09",
+      "title": "Lecția 9. O zi la serviciu",
+      "subtitle_ru": "Учебник, урок 9. Рабочий день: глаголы I спряжения с суффиксом -ez, профессии",
+      "level": "A1",
+      "topic_id": "textbook_09",
+      "estimated_minutes": 31,
+      "steps": [
+        {
+          "step_id": "LECTIA_09_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "📰",
+          "scene_title_ru": "Знакомьтесь: Дан",
+          "romanian_text": "Prenumele meu e Dan. Lucrez la o redacție. Sunt ziarist.",
+          "translation_ru": "Меня зовут Дан. Я работаю в редакции. Я журналист.",
+          "grammar_note_ru": "Слова урока: a angaja — нанимать; a completa — заполнять; a concedia — увольнять; a desena — рисовать; a examina — рассматривать; a executa — выполнять; a lucra — работать; a nota — записывать; a organiza — организовывать; a schița — набрасывать (план); a semna — подписывать; a studia — изучать; a verifica — проверять; act — документ; agendă — ежедневник; anticameră — приёмная; calculator — компьютер; cerere — заявление; concurs — конкурс; conducător — руководитель; formular — бланк; muncitor — рабочий; oficiu — офис; parter — первый этаж; post — должность; secretară — секретарь; serviciu — работа; ședință — совещание; translator — переводчик; atent — внимательный; binevoitor — доброжелательный; exigent — требовательный; punctual — пунктуальный; vacant — вакантный; de unde — откуда; în calitate de — в качестве"
+        },
+        {
+          "step_id": "LECTIA_09_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "✍️",
+          "scene_title_ru": "Глаголы с суффиксом -ez",
+          "romanian_text": "Șeful semnează contractul, iar secretara notează numele în agendă.",
+          "translation_ru": "Начальник подписывает договор, а секретарь записывает фамилии в ежедневник.",
+          "grammar_note_ru": "Многие глаголы I спряжения получают суффикс -ez / -ea-:\na semna: semnez, semnezi, semnează, semnăm, semnați, semnează;\na studia: studiez, studiezi, studiază, studiem, studiați, studiază.\nТак же: a lucra (lucrez), a organiza, a nota, a completa, a desena, a verifica."
+        },
+        {
+          "step_id": "LECTIA_09_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🧪",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Eu ___ chimia la universitate.",
+          "translation_ru": "Я изучаю химию в университете.",
+          "grammar_note_ru": "Eu → -ez: studiez.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "studiu",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "studiază",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "studiem",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "studiez",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_09_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🏆",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Colegii ___ un concurs.",
+          "translation_ru": "Коллеги организуют конкурс.",
+          "grammar_note_ru": "Ei (colegii) → -ează.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "organizăm",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "organizezi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "organiza",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "organizează",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_09_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📝",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Noi ___ contractul.",
+          "translation_ru": "Мы подписываем договор.",
+          "grammar_note_ru": "Noi → -ăm, суффикс -ez во мн. ч. исчезает.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "semnați",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "semnăm",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "semnează",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "semnezi",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_09_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🧑‍⚖️",
+          "scene_title_ru": "Профессия",
+          "romanian_text": "Ce este el de profesie? — Dan lucrează în calitate de avocat.",
+          "translation_ru": "Кто он по профессии? — Дан работает адвокатом.",
+          "grammar_note_ru": "О профессии: Ce este el (de profesie)? — El este ziarist.\nLucrează în calitate de… — работает в качестве…\nCe profesie are Dana? — Dana este bibliotecară."
+        },
+        {
+          "step_id": "LECTIA_09_07",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🏢",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Unde lucrează prietenul tău? — Prietenul meu lucrează la universitate.",
+          "translation_ru": "Где работает твой друг? — Мой друг работает в университете.",
+          "grammar_note_ru": "Unde? — где? Место действия: la universitate, la oficiu, în birou, în oraș.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Где учится твой друг? — В университете.",
+              "emoji": "🎓",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Кем работает твой друг? — Преподавателем.",
+              "emoji": "👨‍🏫",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Откуда твой друг? — Из Бухареста.",
+              "emoji": "🗺️",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Где работает твой друг? — В университете.",
+              "emoji": "🏛️",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_09_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🧥",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "De unde ai paltonul acesta elegant? — De la supermarket.",
+          "translation_ru": "Откуда у тебя это элегантное пальто? — Из супермаркета.",
+          "grammar_note_ru": "De unde? — откуда? Ответ с de la: de la magazin, de la bibliotecă.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Какое у тебя пальто? — Элегантное.",
+              "emoji": "✨",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Откуда у тебя это пальто? — Из супермаркета.",
+              "emoji": "🛍️",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Где твоё пальто? — В супермаркете.",
+              "emoji": "📍",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Сколько стоит пальто? — Недорого.",
+              "emoji": "💰",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_09_09",
+          "type": "phrase_expansion",
+          "instruction_ru": "Проследите, как короткое слово вырастает в полную фразу.",
+          "scene_emoji": "📋",
+          "scene_title_ru": "Рост фразы",
+          "romanian_text": "Un post. → Un post vacant. → Azi organizăm un concurs pentru un post vacant.",
+          "translation_ru": "Должность. → Вакантная должность. → Сегодня мы проводим конкурс на вакантную должность.",
+          "grammar_note_ru": "pentru — «для, на»: un concurs pentru un post."
+        },
+        {
+          "step_id": "LECTIA_09_10",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "💼",
+          "scene_title_ru": "Текст: Один день на работе",
+          "romanian_text": "Prenumele meu e Dan. Lucrez la o redacție. Sunt ziarist.",
+          "translation_ru": "Меня зовут Дан. Я работаю в редакции. Я журналист.",
+          "story_id": "story_lectia_09"
+        },
+        {
+          "step_id": "LECTIA_09_11",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Cine primăvara nu lucrează, în lipsă iernează.",
+          "translation_ru": "Кто весной не работает, тот зимует в нужде.",
+          "grammar_note_ru": "primăvara — весной, iarna — зимой; a ierna — зимовать; lipsă — нехватка, нужда."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_10",
+      "title": "Lecția 10. După cumpărături",
+      "subtitle_ru": "Учебник, урок 10. За покупками: a da, a lua, a afla/a intra/a umbla, tot, цены",
+      "level": "A1",
+      "topic_id": "textbook_10",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_10_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🛍️",
+          "scene_title_ru": "Новый магазин",
+          "romanian_text": "Intru în magazin. E o varietate mare de mărfuri.",
+          "translation_ru": "Я вхожу в магазин. Здесь большое разнообразие товаров.",
+          "grammar_note_ru": "Слова урока: a afla — узнавать; a costa — стоить; a da — давать; a intra — входить; a lua — брать; a prefera — предпочитать; a umbla — ходить, бродить; adevăr — правда; ambalaj — упаковка; băutură — напиток; bomboană — конфета; calitate — качество; cumpărător — покупатель; cumpărătură — покупка; cutie — коробка; făină — мука; librărie — книжный магазин; marfă — товар; noutate — новинка, новость; preț — цена; produs — продукт; știre — новость; tren — поезд; varietate — разнообразие; zahăr — сахар; amabil — любезный; convenabil — выгодный; delicios — вкусный; ieftin — дешёвый; necesar — необходимый; scump — дорогой; întâmplător — случайно; tot — весь"
+        },
+        {
+          "step_id": "LECTIA_10_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "💵",
+          "scene_title_ru": "A da и a lua",
+          "romanian_text": "Dau banii și iau cumpărătura.",
+          "translation_ru": "Я отдаю деньги и беру покупку.",
+          "grammar_note_ru": "a da: dau, dai, dă, dăm, dați, dau;\na lua: iau, iei, ia, luăm, luați, iau.\nВыражения: a da telefon — звонить; a da examen — сдавать экзамен; a lua masa — обедать; a lua troleibuzul — сесть на троллейбус."
+        },
+        {
+          "step_id": "LECTIA_10_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🍦",
+          "scene_title_ru": "Форма a lua",
+          "romanian_text": "Tu ___ o înghețată.",
+          "translation_ru": "Ты берёшь мороженое.",
+          "grammar_note_ru": "Tu → iei.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "iau",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "ia",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "luați",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "iei",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_10_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📞",
+          "scene_title_ru": "Форма a da",
+          "romanian_text": "El ___ telefon acasă.",
+          "translation_ru": "Он звонит домой.",
+          "grammar_note_ru": "El/ea → dă. A da telefon — звонить.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "dăm",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "dă",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "dau",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "dai",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_10_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "💡",
+          "scene_title_ru": "A afla, a intra, a umbla",
+          "romanian_text": "Aflu întâmplător că nu departe este un magazin nou.",
+          "translation_ru": "Я случайно узнаю, что недалеко есть новый магазин.",
+          "grammar_note_ru": "У этих глаголов в 1-м лице ед. ч. -u, во 2-м -i:\na afla: aflu, afli, află, aflăm, aflați, află;\na intra: intru, intri, intră, intrăm, intrați, intră;\na umbla: umblu, umbli, umblă, umblăm, umblați, umblă."
+        },
+        {
+          "step_id": "LECTIA_10_06",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🚪",
+          "scene_title_ru": "Форма a intra",
+          "romanian_text": "Noi ___ în magazin.",
+          "translation_ru": "Мы входим в магазин.",
+          "grammar_note_ru": "Noi → intrăm.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "intră",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "intrați",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "intrăm",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "intru",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_10_07",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "📦",
+          "scene_title_ru": "Весь, вся, все",
+          "romanian_text": "Toate mărfurile sunt de calitate, dar nu toți vânzătorii sunt amabili.",
+          "translation_ru": "Все товары качественные, но не все продавцы любезные.",
+          "grammar_note_ru": "Tot согласуется с существительным:\n• tot (м./ср. ед.): tot orașul, tot timpul;\n• toată (ж. ед.): toată ziua, toată marfa;\n• toți (м. мн.): toți copiii;\n• toate (ж./ср. мн.): toate mărfurile, toate prețurile."
+        },
+        {
+          "step_id": "LECTIA_10_08",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📅",
+          "scene_title_ru": "Tot, toată, toți, toate",
+          "romanian_text": "___ ziua studiază la bibliotecă.",
+          "translation_ru": "Весь день он занимается в библиотеке.",
+          "grammar_note_ru": "Zi — жен. род, ед. ч. → toată ziua.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Toți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Toate",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Toată",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Tot",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_10_09",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏷️",
+          "scene_title_ru": "Сколько стоит?",
+          "romanian_text": "Cât costă ciocolata? — Zece lei. E de calitate bună.",
+          "translation_ru": "Сколько стоит шоколад? — Десять леев. Он хорошего качества.",
+          "grammar_note_ru": "Спросить цену:\n• Cât costă o pâine? — Сколько стоит хлеб?\n• La ce preț e acest costum? — Почём этот костюм?\n• Cum dați fructele? / Cu cât dați? — Почём фрукты? (на рынке)"
+        },
+        {
+          "step_id": "LECTIA_10_10",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🌾",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "La ce preț e făina? — Trei lei.",
+          "translation_ru": "Почём мука? — Три лея.",
+          "grammar_note_ru": "La ce preț…? — «по какой цене…?»",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Почём мука? — Три лея.",
+              "emoji": "💰",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Где мука? — На полке.",
+              "emoji": "📍",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Мука хорошая? — Да.",
+              "emoji": "👍",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Сколько муки? — Три килограмма.",
+              "emoji": "⚖️",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_10_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🛒",
+          "scene_title_ru": "Текст: За покупками",
+          "romanian_text": "Am nevoie de produse. Vreau produse de calitate și în ambalaj frumos.",
+          "translation_ru": "Мне нужны продукты. Я хочу качественные продукты в красивой упаковке.",
+          "story_id": "story_lectia_10"
+        },
+        {
+          "step_id": "LECTIA_10_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Cinstea nu se cumpără.",
+          "translation_ru": "Честь не покупается.",
+          "grammar_note_ru": "cinste — честь, честность; se cumpără — покупается."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_11",
+      "title": "Lecția 11. La munte",
+      "subtitle_ru": "Учебник, урок 11. В горах: глаголы II спряжения, a putea + инфинитив, se poate",
+      "level": "A1",
+      "topic_id": "textbook_11",
+      "estimated_minutes": 31,
+      "steps": [
+        {
+          "step_id": "LECTIA_11_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🧳",
+          "scene_title_ru": "Сборы",
+          "romanian_text": "Familia Ionescu pleacă la munte. Mama aranjează hainele în valiză.",
+          "translation_ru": "Семья Ионеску едет в горы. Мама укладывает одежду в чемодан.",
+          "grammar_note_ru": "Слова урока: a apărea — появляться; a aranja — укладывать; a bea — пить; a cădea — падать; a dispărea — исчезать; a încăpea — помещаться; a înregistra — регистрировать; a mânca — есть; a pleca — уезжать; a putea — мочь; a rezerva — бронировать; a tăcea — молчать; a urca — подниматься; a vedea — видеть; aer — воздух; agenție — агентство; autocar — междугородний автобус; cazare — размещение; cheie — ключ; călătorie — путешествие; copac — дерево; limbă — язык; loc — место; lună — луна, месяц; munte — гора; nor — облако; oboseală — усталость; plimbare — прогулка; portbagaj — багажник; recepție — ресепшн; soare — солнце; somn — сон; stațiune — курорт; traseu — маршрут; valiză — чемодан; vârf — вершина; adânc — глубокий; curat — чистый; fermecător — очаровательный; străin — иностранный; repede — быстро; când? — когда?; de ce? — почему?"
+        },
+        {
+          "step_id": "LECTIA_11_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👀",
+          "scene_title_ru": "Глаголы II спряжения",
+          "romanian_text": "Ce vezi? — Văd niște munți și un autocar.",
+          "translation_ru": "Что ты видишь? — Я вижу горы и автобус.",
+          "grammar_note_ru": "Окончания: -, -i, -e, -em, -eți, -.\na vedea: văd, vezi, vede, vedem, vedeți, văd;\na apărea: apar, apari, apare, apărem, apăreți, apar (так же a dispărea);\na cădea: cad, cazi, cade, cădem, cădeți, cad; a tăcea: tac, taci, tace, tăcem, tăceți, tac;\na bea: beau, bei, bea, bem, beți, beau."
+        },
+        {
+          "step_id": "LECTIA_11_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🍺",
+          "scene_title_ru": "Форма a bea",
+          "romanian_text": "Turiștii ___ bere.",
+          "translation_ru": "Туристы пьют пиво.",
+          "grammar_note_ru": "Ei → beau.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "bea",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "bem",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "beți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "beau",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_11_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🌥️",
+          "scene_title_ru": "Форма a dispărea",
+          "romanian_text": "Soarele ___ după nori.",
+          "translation_ru": "Солнце исчезает за облаками.",
+          "grammar_note_ru": "El (soarele) → dispare.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "dispar",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "dispari",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "dispărem",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "dispare",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_11_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🧭",
+          "scene_title_ru": "Форма a vedea",
+          "romanian_text": "Tu ___ turiștii?",
+          "translation_ru": "Ты видишь туристов?",
+          "grammar_note_ru": "Tu → vezi (d → z перед i).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "vede",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "văd",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "vedeți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "vezi",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_11_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏨",
+          "scene_title_ru": "A putea + инфинитив",
+          "romanian_text": "Pot rezerva un loc la hotel?",
+          "translation_ru": "Могу я забронировать место в гостинице?",
+          "grammar_note_ru": "a putea: pot, poți, poate, putem, puteți, pot + глагол без «a»: pot lucra, putem semna.\nSe poate…? — Можно…?  Da, se poate. — Да, можно.  Nu se poate. — Нельзя."
+        },
+        {
+          "step_id": "LECTIA_11_07",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🖋️",
+          "scene_title_ru": "Форма a putea",
+          "romanian_text": "Noi ___ semna contractul.",
+          "translation_ru": "Мы можем подписать договор.",
+          "grammar_note_ru": "Noi → putem.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "putem",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "pot",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "poate",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "puteți",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_11_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🚫",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Se poate intra aici? — Nu, nu se poate.",
+          "translation_ru": "Можно сюда войти? — Нет, нельзя.",
+          "grammar_note_ru": "Se poate + глагол — безличное «можно».",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Кто входит? — Никто.",
+              "emoji": "👤",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Можно войти? — Нет, нельзя.",
+              "emoji": "🚫",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Ты можешь войти? — Нет, не могу.",
+              "emoji": "🙅",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Где вход? — Здесь.",
+              "emoji": "🚪",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_11_09",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🚌",
+          "scene_title_ru": "Как? Быстро, медленно",
+          "romanian_text": "Autocarul urcă încet, iar turiștii văd bine munții.",
+          "translation_ru": "Автобус медленно поднимается, а туристы хорошо видят горы.",
+          "grammar_note_ru": "Cum? — как? repede (быстро), încet (медленно), bine (хорошо), rău (плохо), atent (внимательно).\nCât? — сколько? mult (много), puțin (мало)."
+        },
+        {
+          "step_id": "LECTIA_11_10",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "⛰️",
+          "scene_title_ru": "Текст: В горах",
+          "romanian_text": "Familia Ionescu pleacă la munte.",
+          "translation_ru": "Семья Ионеску едет в горы.",
+          "story_id": "story_lectia_11"
+        },
+        {
+          "step_id": "LECTIA_11_11",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Minte sănătoasă în corp sănătos.",
+          "translation_ru": "В здоровом теле — здоровый дух.",
+          "grammar_note_ru": "minte — ум, разум; corp — тело; sănătos/sănătoasă — здоровый/здоровая."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_12",
+      "title": "Lecția 12. La teatru",
+      "subtitle_ru": "Учебник, урок 12. В театре: глаголы III спряжения, тот/та, когда? утром, вечером",
+      "level": "A1",
+      "topic_id": "textbook_12",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_12_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🎭",
+          "scene_title_ru": "Любители театра",
+          "romanian_text": "Radu și Dana sunt mari amatori de teatru.",
+          "translation_ru": "Раду и Дана — большие любители театра.",
+          "grammar_note_ru": "Слова урока: a aduce — приносить; a ajunge — добираться; a aplauda — аплодировать; a cere — просить; a cunoaște — знать (быть знакомым); a duce — нести, отводить; a face — делать; a începe — начинать; a înțelege — понимать; a merge — идти, ехать; a rămâne — оставаться; a răspunde — отвечать; a scrie — писать; a spune — говорить; a trece — проходить; amator — любитель; decor — декорация; lucru — вещь, работа; prieten — друг; propunere — предложение; spectacol — спектакль; spectator — зритель; acela, aceea — тот, та; fiecare — каждый; interesant — интересный; astă seară — сегодня вечером; devreme — рано; târziu — поздно; înainte — вперёд; înapoi — назад; pe jos — пешком; până la — до"
+        },
+        {
+          "step_id": "LECTIA_12_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🚎",
+          "scene_title_ru": "Глаголы III спряжения",
+          "romanian_text": "Eu merg cu troleibuzul, iar ei merg cu mașina.",
+          "translation_ru": "Я еду на троллейбусе, а они едут на машине.",
+          "grammar_note_ru": "Окончания: -, -i, -e, -em, -eți, - (формы eu и ei совпадают).\na merge: merg, mergi, merge, mergem, mergeți, merg;\na face: fac, faci, face, facem, faceți, fac;\na spune: spun, spui, spune, spunem, spuneți, spun;\na rămâne: rămân, rămâi, rămâne, rămânem, rămâneți, rămân;\na scrie: scriu, scrii, scrie, scriem, scrieți, scriu."
+        },
+        {
+          "step_id": "LECTIA_12_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🤔",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Eu nu ___ ce spui.",
+          "translation_ru": "Я не понимаю, что ты говоришь.",
+          "grammar_note_ru": "Eu → основа без окончания: înțeleg.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "înțelegem",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "înțeleg",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "înțelege",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "înțelegi",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🎬",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Spectacolul ___ la ora opt.",
+          "translation_ru": "Спектакль начинается в восемь.",
+          "grammar_note_ru": "El (spectacolul) → începe.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "începe",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "încep",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "începi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "începem",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🏙️",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Vara noi ___ în oraș.",
+          "translation_ru": "Летом мы остаёмся в городе.",
+          "grammar_note_ru": "Noi → -em: rămânem.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "rămâneți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "rămânem",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "rămân",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "rămâne",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👉",
+          "scene_title_ru": "Этот и тот",
+          "romanian_text": "Care este fratele tău: acesta sau acela?",
+          "translation_ru": "Который твой брат: этот или тот?",
+          "grammar_note_ru": "Указательные местоимения удалённости:\n• acela — тот (м./ср.), aceea — та (ж.);\n• aceia — те (м.), acelea — те (ж./ср.).\nПосле существительного: băiatul acela, fata aceea, trenurile acelea."
+        },
+        {
+          "step_id": "LECTIA_12_07",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👩‍🎤",
+          "scene_title_ru": "Тот или та?",
+          "romanian_text": "Femeia ___ este actriță.",
+          "translation_ru": "Та женщина — актриса.",
+          "grammar_note_ru": "Femeie — жен. род, ед. ч. → aceea.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "aceea",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "acela",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "aceia",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "acelea",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_08",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🌅",
+          "scene_title_ru": "Когда?",
+          "romanian_text": "Dimineața fac gimnastică, ziua sunt la serviciu, iar seara ascult muzică.",
+          "translation_ru": "Утром я делаю зарядку, днём я на работе, а вечером слушаю музыку.",
+          "grammar_note_ru": "Când? — когда? dimineața (утром), ziua (днём), seara (вечером);\nîn fiecare zi / dimineață / seară — каждый день / утро / вечер; în fiecare an / lună — каждый год / месяц."
+        },
+        {
+          "step_id": "LECTIA_12_09",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🏖️",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Merg în fiecare an la mare.",
+          "translation_ru": "Я каждый год езжу на море.",
+          "grammar_note_ru": "în fiecare an — каждый год; la mare — на море.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Я каждый год езжу на море.",
+              "emoji": "🏖️",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Я сегодня еду на море.",
+              "emoji": "🚗",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Я каждый день хожу на море.",
+              "emoji": "🌊",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Я год не был на море.",
+              "emoji": "📅",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_10",
+          "type": "tpr_action",
+          "instruction_ru": "Послушайте просьбу и выберите действие.",
+          "scene_emoji": "🎟️",
+          "scene_title_ru": "В кассе театра",
+          "romanian_text": "Luați două bilete și cereți un program!",
+          "translation_ru": "Возьмите два билета и попросите программку!",
+          "grammar_note_ru": "a cere — просить: cer, ceri, cere, cerem, cereți, cer.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Взять два билета и программку",
+              "emoji": "🎟️",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Сдать пальто в гардероб",
+              "emoji": "🧥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Купить чай в буфете",
+              "emoji": "☕",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Подняться на балкон",
+              "emoji": "🪜",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_12_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🎭",
+          "scene_title_ru": "Текст: Друзья идут в театр",
+          "romanian_text": "Astăzi, după serviciu, Radu și Dana merg la teatru.",
+          "translation_ru": "Сегодня после работы Раду и Дана идут в театр.",
+          "story_id": "story_lectia_12"
+        },
+        {
+          "step_id": "LECTIA_12_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Orice lucru este bun la timpul său.",
+          "translation_ru": "Всякому делу своё время.",
+          "grammar_note_ru": "orice — любой, всякий; la timpul său — в своё время."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_13",
+      "title": "Lecția 13. În vizită la prieteni",
+      "subtitle_ru": "Учебник, урок 13. В гостях: глаголы IV спряжения, числа 20–1000, возраст",
+      "level": "A1",
+      "topic_id": "textbook_13",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_13_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🍽️",
+          "scene_title_ru": "У нас гости",
+          "romanian_text": "Astăzi familia Rotaru are oaspeți. Mama pune masa.",
+          "translation_ru": "Сегодня у семьи Ротару гости. Мама накрывает на стол.",
+          "grammar_note_ru": "Слова урока: a auzi — слышать; a coborî — спускаться, выходить (из транспорта); a deveni — становиться; a dormi — спать; a ieși — выходить; a invita — приглашать; a lua loc — садиться; a ști — знать; a veni — приходить; ciorbă — чорба (кислый суп); cuțit — нож; cuvânt — слово; farfurie — тарелка; furculiță — вилка; lingură — ложка; mâncare — еда; oaspete — гость; pahar — стакан, бокал; poftă — аппетит; sarma — голубец; scară — лестница; tacâm — столовый прибор; vizită — визит; zgomot — шум; nimic — ничего; cald — тёплый, горячий; gustos — вкусный; rece — холодный; afară — на улице, наружу; de obicei — обычно; Poftă bună! — Приятного аппетита!; a pune masa — накрыть на стол"
+        },
+        {
+          "step_id": "LECTIA_13_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🚶",
+          "scene_title_ru": "Глаголы IV спряжения",
+          "romanian_text": "Ieși afară? — Da, ies.",
+          "translation_ru": "Ты выходишь на улицу? — Да, выхожу.",
+          "grammar_note_ru": "Окончания: -, -i, -e, -im, -iți, -.\na dormi: dorm, dormi, doarme, dormim, dormiți, dorm;\na veni: vin, vii, vine, venim, veniți, vin;\na ști: știu, știi, știe, știm, știți, știu;\na auzi: aud, auzi, aude, auzim, auziți, aud;\na ieși: ies, ieși, iese, ieșim, ieșiți, ies."
+        },
+        {
+          "step_id": "LECTIA_13_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🚪",
+          "scene_title_ru": "Форма a veni",
+          "romanian_text": "Radu ___ în vizită.",
+          "translation_ru": "Раду приходит в гости.",
+          "grammar_note_ru": "El → vine.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "venim",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "vine",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "vin",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "vii",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_13_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "😴",
+          "scene_title_ru": "Форма a dormi",
+          "romanian_text": "Copilul ___ bine.",
+          "translation_ru": "Ребёнок хорошо спит.",
+          "grammar_note_ru": "El → doarme (o → oa под ударением).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "doarme",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "dorm",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "dormi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "dormim",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_13_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "📖",
+          "scene_title_ru": "Форма a ști",
+          "romanian_text": "Voi ___ lecția?",
+          "translation_ru": "Вы знаете урок?",
+          "grammar_note_ru": "Voi → știți.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "știți",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "știm",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "știe",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "știu",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_13_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🪜",
+          "scene_title_ru": "Глагол a coborî",
+          "romanian_text": "Oaspeții coboară din mașină și urcă scările.",
+          "translation_ru": "Гости выходят из машины и поднимаются по лестнице.",
+          "grammar_note_ru": "Глаголы на -î: a coborî — cobor, cobori, coboară, coborâm, coborâți, coboară.\nCobor la universitate — я выхожу (из транспорта) у университета."
+        },
+        {
+          "step_id": "LECTIA_13_07",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "💯",
+          "scene_title_ru": "Числа 20–1000",
+          "romanian_text": "Douăzeci de copaci, o sută de creioane, două mii de lei.",
+          "translation_ru": "Двадцать деревьев, сто карандашей, две тысячи леев.",
+          "grammar_note_ru": "20 douăzeci, 30 treizeci, 40 patruzeci, 50 cincizeci, 60 șaizeci, 70 șaptezeci, 80 optzeci, 90 nouăzeci;\n21 douăzeci și unu, 34 treizeci și patru; 100 o sută, 200 două sute; 1000 o mie, 2000 două mii.\nВажно: от 20 и выше между числом и словом ставится «de»: zece elevi, но douăzeci de elevi."
+        },
+        {
+          "step_id": "LECTIA_13_08",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🧑‍🎓",
+          "scene_title_ru": "Нужно ли «de»?",
+          "romanian_text": "În sală sunt treizeci ___ elevi.",
+          "translation_ru": "В зале тридцать учеников.",
+          "grammar_note_ru": "После чисел от 20 — «de»: treizeci de elevi.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "și",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "cu",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "la",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "de",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_13_09",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🎂",
+          "scene_title_ru": "Возраст",
+          "romanian_text": "Câți ani ai? — Am douăzeci și unu de ani.",
+          "translation_ru": "Сколько тебе лет? — Мне двадцать один год.",
+          "grammar_note_ru": "Возраст выражается глаголом a avea: Câți ani ai/aveți/are? — Am 20 de ani. Are 60 de ani.\nДо 19 — без de: Am nouăsprezece ani."
+        },
+        {
+          "step_id": "LECTIA_13_10",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "👴",
+          "scene_title_ru": "Сколько лет?",
+          "romanian_text": "Bunicul meu are șaptezeci și cinci de ani.",
+          "translation_ru": "Моему дедушке семьдесят пять лет.",
+          "grammar_note_ru": "șaptezeci — 70, cinci — 5: 70 + 5 = 75.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "70 лет",
+              "emoji": "👨‍🦳",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "65 лет",
+              "emoji": "👨",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "75 лет",
+              "emoji": "👴",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "57 лет",
+              "emoji": "🧔",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_13_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🍲",
+          "scene_title_ru": "Текст: Сегодня у нас гости",
+          "romanian_text": "Astăzi familia Rotaru are oaspeți.",
+          "translation_ru": "Сегодня у семьи Ротару гости.",
+          "story_id": "story_lectia_13"
+        },
+        {
+          "step_id": "LECTIA_13_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Mâncăm pentru a trăi, nu trăim pentru a mânca.",
+          "translation_ru": "Мы едим, чтобы жить, а не живём, чтобы есть.",
+          "grammar_note_ru": "pentru a + глагол — «чтобы…»."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_14",
+      "title": "Lecția 14. Lecturi pentru suflet",
+      "subtitle_ru": "Учебник, урок 14. Чтение для души: глаголы IV спряжения с суффиксом -esc, длительность",
+      "level": "A1",
+      "topic_id": "textbook_14",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_14_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "📖",
+          "scene_title_ru": "Отдых для души",
+          "romanian_text": "Când obosesc, am nevoie de odihnă pentru suflet.",
+          "translation_ru": "Когда я устаю, мне нужен отдых для души.",
+          "grammar_note_ru": "Слова урока: a citi — читать; a construi — строить; a folosi — использовать; a găsi — находить; a gândi — думать; a glumi — шутить; a greși — ошибаться; a hotărî — решать; a lipsi — отсутствовать; a locui — жить; a mulțumi — благодарить; a munci — трудиться; a obosi — уставать; a primi — получать; a răsfoi — листать; a vorbi — говорить; capitală — столица; cetățean — гражданин; chestiune — вопрос; dispoziție — настроение; eveniment — событие; lectură — чтение; liniște — тишина; odihnă — отдых; plăcere — удовольствие; poezie — поэзия; proză — проза; suflet — душа; știință — наука; viitor — будущее; cineva — кто-то; ceva — что-то; atunci — тогда; deja — уже; încă — ещё; niciodată — никогда; totdeauna — всегда; românește — по-румынски; rusește — по-русски"
+        },
+        {
+          "step_id": "LECTIA_14_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "📰",
+          "scene_title_ru": "Глаголы с суффиксом -esc",
+          "romanian_text": "Citesc presa în fiecare dimineață.",
+          "translation_ru": "Я читаю прессу каждое утро.",
+          "grammar_note_ru": "Суффикс -esc/-ești/-ește в ед. ч. и в 3-м лице мн. ч.:\na citi: citesc, citești, citește, citim, citiți, citesc;\na răsfoi: răsfoiesc, răsfoiești, răsfoiește, răsfoim, răsfoiți, răsfoiesc;\na hotărî: hotărăsc, hotărăști, hotărăște, hotărâm, hotărâți, hotărăsc.\nТак же: a vorbi, a primi, a găsi, a greși, a munci, a obosi, a folosi."
+        },
+        {
+          "step_id": "LECTIA_14_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "✉️",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "El ___ o scrisoare.",
+          "translation_ru": "Он получает письмо.",
+          "grammar_note_ru": "El → -ește.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "primesc",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "primești",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "primim",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "primește",
+              "emoji": "",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "✅",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Tu nu ___ niciodată.",
+          "translation_ru": "Ты никогда не ошибаешься.",
+          "grammar_note_ru": "Tu → -ești. Niciodată требует отрицания nu: nu greșești niciodată.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "greșești",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "greșesc",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "greșește",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "greșim",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Форма глагола",
+          "romanian_text": "Noi ___ românește.",
+          "translation_ru": "Мы говорим по-румынски.",
+          "grammar_note_ru": "Noi → -im, без суффикса.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "vorbiți",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "vorbim",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "vorbesc",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "vorbește",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "⏳",
+          "scene_title_ru": "Как долго?",
+          "romanian_text": "Ion muncește toată luna, iar cursanții învață tot anul.",
+          "translation_ru": "Ион трудится весь месяц, а слушатели учатся весь год.",
+          "grammar_note_ru": "Cât timp? — сколько времени? mult, puțin, totdeauna (всегда), toată ziua, toată luna, tot anul.\nîncă — ещё; deja — уже: Copilul este încă mic. — Copilul este deja mare."
+        },
+        {
+          "step_id": "LECTIA_14_07",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🧒",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Copilul este încă mic.",
+          "translation_ru": "Ребёнок ещё маленький.",
+          "grammar_note_ru": "încă — ещё; deja — уже.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Ребёнок ещё маленький.",
+              "emoji": "🧒",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Ребёнок уже большой.",
+              "emoji": "🧑",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Ребёнок всегда маленький.",
+              "emoji": "👶",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Ребёнок снова маленький.",
+              "emoji": "🔄",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🎯",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "El nu greșește niciodată.",
+          "translation_ru": "Он никогда не ошибается.",
+          "grammar_note_ru": "Двойное отрицание нормально для румынского: nu … niciodată, nu … nimic.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Он иногда ошибается.",
+              "emoji": "🤷",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Он ещё не ошибся.",
+              "emoji": "⏳",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Он никогда не ошибается.",
+              "emoji": "🎯",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Он всегда ошибается.",
+              "emoji": "❌",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_09",
+          "type": "tpr_action",
+          "instruction_ru": "Послушайте просьбу и выберите действие.",
+          "scene_emoji": "📒",
+          "scene_title_ru": "Просьба библиотекаря",
+          "romanian_text": "Răsfoiți revista, vă rog!",
+          "translation_ru": "Полистайте, пожалуйста, журнал!",
+          "grammar_note_ru": "a răsfoi — листать (журнал, альбом), a citi — читать.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Прочитать книгу вслух",
+              "emoji": "📖",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Написать письмо",
+              "emoji": "✉️",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Закрыть словарь",
+              "emoji": "📕",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Полистать журнал",
+              "emoji": "📒",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_14_10",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "В библиотеке",
+          "romanian_text": "Vreau o carte de poezii în limba română. — Iată o carte de Mihai Eminescu.",
+          "translation_ru": "Я хочу книгу стихов на румынском языке. — Вот книга Михая Эминеску.",
+          "grammar_note_ru": "Михай Эминеску — великий румынский поэт. Ответ на «Mulțumesc» — «Cu plăcere»."
+        },
+        {
+          "step_id": "LECTIA_14_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "📚",
+          "scene_title_ru": "Текст: Чтение для души",
+          "romanian_text": "Când obosesc, am nevoie de odihnă pentru suflet. Găsesc odihna în lectură.",
+          "translation_ru": "Когда я устаю, мне нужен отдых для души. Я нахожу отдых в чтении.",
+          "story_id": "story_lectia_14"
+        },
+        {
+          "step_id": "LECTIA_14_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Gusturile nu se discută.",
+          "translation_ru": "О вкусах не спорят.",
+          "grammar_note_ru": "gust — вкус; a discuta — обсуждать."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_15",
+      "title": "Lecția 15. O întâlnire de afaceri",
+      "subtitle_ru": "Учебник, урок 15. Деловая встреча: личные местоимения в винительном падеже (меня, тебя, его…)",
+      "level": "A1",
+      "topic_id": "textbook_15",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_15_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🏦",
+          "scene_title_ru": "Деловая встреча",
+          "romanian_text": "Dan are o întâlnire de afaceri cu o doamnă pe care n-o cunoaște.",
+          "translation_ru": "У Дана деловая встреча с дамой, которую он не знает.",
+          "grammar_note_ru": "Слова урока: a admira — любоваться; a ajuta — помогать; a anunța — сообщать; a aștepta — ждать; a căuta — искать; a chema — звать; a crede — верить, думать; a cumpăra — покупать; a întâlni — встречать; a întâmpina — встречать (прибывающих); a lăuda — хвалить; a observa — замечать; a recunoaște — узнавать; a vinde — продавать; afacere — дело, бизнес; domeniu — область; întâlnire — встреча; înțelegere — соглашение; om — человек; câțiva, câteva — несколько; orice — что угодно, любой; oricine — кто угодно; pe cine? — кого?; pe cineva — кого-то; calm — спокойный; important — важный; altfel — иначе; așa — так; reciproc — взаимный"
+        },
+        {
+          "step_id": "LECTIA_15_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👂",
+          "scene_title_ru": "Меня, тебя, его…",
+          "romanian_text": "Tu mă asculți? — Da, te ascult cu mare atenție.",
+          "translation_ru": "Ты меня слушаешь? — Да, я слушаю тебя очень внимательно.",
+          "grammar_note_ru": "Краткие формы (перед глаголом): mă — меня, te — тебя, îl — его, o — её,\nne — нас, vă — вас, îi — их (м.), le — их (ж.).\nПолные формы для выделения: pe mine, pe tine, pe el, pe ea, pe noi, pe voi, pe ei, pe ele.\nPe mine mă cheamă Ana. — Меня зовут Ана."
+        },
+        {
+          "step_id": "LECTIA_15_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👧",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "Pe ea ___ cheamă Lina.",
+          "translation_ru": "Её зовут Лина.",
+          "grammar_note_ru": "Pe ea → o.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "o",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "îl",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "le",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "îi",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👦",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "Pe băiatul meu ___ cheamă Petru.",
+          "translation_ru": "Моего сына зовут Петру.",
+          "grammar_note_ru": "Băiat — муж. род, ед. ч. → îl.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "îl",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "o",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "îi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "le",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_05",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👭",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "Pe ele nu ___ aștept.",
+          "translation_ru": "Их (девушек) я не жду.",
+          "grammar_note_ru": "Pe ele → le.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "vă",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "le",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "îi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "o",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_06",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🙅",
+          "scene_title_ru": "Отрицание с местоимением",
+          "romanian_text": "O căutați pe Elena? — N-o caut pe Elena, îl caut pe Dan.",
+          "translation_ru": "Вы ищете Елену? — Я ищу не Елену, я ищу Дана.",
+          "grammar_note_ru": "С отрицанием формы сливаются: nu + îl = nu-l; nu + o = n-o; nu + îi = nu-i;\nnu mă, nu te, nu ne, nu vă, nu le — без изменений."
+        },
+        {
+          "step_id": "LECTIA_15_07",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "⌛",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Nu-l aștept, e târziu.",
+          "translation_ru": "Я его не жду, уже поздно.",
+          "grammar_note_ru": "nu-l = nu + îl — «его не».",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Я их не жду, ещё рано.",
+              "emoji": "👥",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Я его не жду, уже поздно.",
+              "emoji": "⌛",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Я её не жду, уже поздно.",
+              "emoji": "👩",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Он меня не ждёт, уже поздно.",
+              "emoji": "🙋",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_08",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "☎️",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Te caută un bărbat la telefon.",
+          "translation_ru": "Тебя к телефону спрашивает мужчина.",
+          "grammar_note_ru": "te — тебя. Подлежащее (un bărbat) может стоять после глагола.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Ты ищешь мужчину по телефону.",
+              "emoji": "🔎",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Мужчина звонит мне.",
+              "emoji": "📱",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Мужчина ищет телефон.",
+              "emoji": "📵",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Тебя к телефону спрашивает мужчина.",
+              "emoji": "☎️",
+              "is_correct": true
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_09",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "⚖️",
+          "scene_title_ru": "Прав или не прав",
+          "romanian_text": "Aveți dreptate. — Nu, cred că greșesc.",
+          "translation_ru": "Вы правы. — Нет, думаю, я ошибаюсь.",
+          "grammar_note_ru": "a avea dreptate — быть правым: Tu ai dreptate. El n-are dreptate.\nSunt de acord. — Я согласен. Cred că greșiți. — Думаю, вы ошибаетесь."
+        },
+        {
+          "step_id": "LECTIA_15_10",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🤨",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Cred că nu aveți dreptate.",
+          "translation_ru": "Думаю, вы неправы.",
+          "grammar_note_ru": "Dreptate — правота (не «право»: «право» — drept).",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Верю, что вы честный.",
+              "emoji": "🤝",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "У вас нет такого права.",
+              "emoji": "📜",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Думаю, вы неправы.",
+              "emoji": "🤨",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Думаю, вы правы.",
+              "emoji": "👍",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_15_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🤝",
+          "scene_title_ru": "Текст: Деловая встреча",
+          "romanian_text": "Ana Grigorescu este un specialist bun. Acum ea este o femeie de afaceri.",
+          "translation_ru": "Ана Григореску — хороший специалист. Сейчас она бизнес-леди.",
+          "story_id": "story_lectia_15"
+        },
+        {
+          "step_id": "LECTIA_15_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Învață în tinerețe, ca să știi la bătrânețe.",
+          "translation_ru": "Учись в молодости, чтобы знать в старости.",
+          "grammar_note_ru": "tinerețe — молодость, bătrânețe — старость; ca să — чтобы."
+        }
+      ]
+    },
+    {
+      "lesson_id": "LECTIA_16",
+      "title": "Lecția 16. Caut un prieten",
+      "subtitle_ru": "Учебник, урок 16. Ищу друга: винительный падеж с pe, предлоги, как часто?",
+      "level": "A1",
+      "topic_id": "textbook_16",
+      "estimated_minutes": 32,
+      "steps": [
+        {
+          "step_id": "LECTIA_16_01",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🫂",
+          "scene_title_ru": "Настоящая дружба",
+          "romanian_text": "Consider că prietenia adevărată este o relație frumoasă.",
+          "translation_ru": "Я считаю, что настоящая дружба — это прекрасные отношения.",
+          "grammar_note_ru": "Слова урока: a accepta — принимать; a apăra — защищать; a aprecia — ценить; a certa — ругать; a conduce — вести, провожать; a considera — считать; a contrazice — возражать; a convinge — убеждать; a păstra — хранить; a prețui — ценить; a stima — уважать; a susține — поддерживать; artă — искусство; domiciliu — место жительства; drum — дорога; experiență — опыт; prietenie — дружба; relație — отношения; sentiment — чувство; stimă — уважение; des, deseori, adesea — часто; rar — редко; uneori — иногда; zilnic — ежедневно; lunar — ежемесячно; anual — ежегодно; adevărat — настоящий; fals — фальшивый; sincer — искренний; singur — один; trainic — прочный; alături de — рядом с; aproape de — близко к; în loc de — вместо; la nevoie — в беде"
+        },
+        {
+          "step_id": "LECTIA_16_02",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "👁️",
+          "scene_title_ru": "Кого? Что?",
+          "romanian_text": "Văd un copac. Văd un student. Îl văd pe prietenul meu.",
+          "translation_ru": "Я вижу дерево. Я вижу студента. Я вижу своего друга.",
+          "grammar_note_ru": "Винительный падеж (прямое дополнение):\n• предметы — без предлога: Văd (ce?) un munte.\n• незнакомые люди — можно с pe: Aștept pe un student.\n• знакомые люди и имена — pe + повтор местоимением: Îl contrazic pe Radu. O stimez pe Rodica. Le întreb pe colegele voastre."
+        },
+        {
+          "step_id": "LECTIA_16_03",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🔎",
+          "scene_title_ru": "Выберите местоимение",
+          "romanian_text": "___ caut pe prietenul tău.",
+          "translation_ru": "Я ищу твоего друга.",
+          "grammar_note_ru": "Prietenul — муж. род, ед. ч. → îl … pe prietenul.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Le",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Îi",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Îl",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "O",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_16_04",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "👩",
+          "scene_title_ru": "Выберите предлог",
+          "romanian_text": "O așteptăm ___ mama.",
+          "translation_ru": "Мы ждём маму.",
+          "grammar_note_ru": "Знакомое лицо в вин. падеже — с pe.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "cu",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "de",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "pe",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "la",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_16_05",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "🎭",
+          "scene_title_ru": "Предлоги с винительным",
+          "romanian_text": "Merg la teatru cu prietenul meu. Fără prieteni este greu.",
+          "translation_ru": "Я иду в театр со своим другом. Без друзей тяжело.",
+          "grammar_note_ru": "pe (кого), la (к, в), fără (без), după (за, после), cu (с), de (о, от), despre (о):\nMama vine după copil. — Мама приходит за ребёнком.\nAm nevoie de un prieten bun.\nСоставные: alături de (рядом с), aproape de (близко к), în loc de (вместо)."
+        },
+        {
+          "step_id": "LECTIA_16_06",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "📰",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "În loc de un ziar, el ia o revistă.",
+          "translation_ru": "Вместо газеты он берёт журнал.",
+          "grammar_note_ru": "în loc de — вместо.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Вместо газеты он берёт журнал.",
+              "emoji": "📰",
+              "is_correct": true
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Кроме газеты он берёт журнал.",
+              "emoji": "➕",
+              "is_correct": false
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Рядом с газетой лежит журнал.",
+              "emoji": "📎",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Он берёт газету и журнал.",
+              "emoji": "🗞️",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_16_07",
+          "type": "recognize",
+          "instruction_ru": "Выберите форму, которая подходит вместо пропуска.",
+          "scene_emoji": "🏛️",
+          "scene_title_ru": "Выберите предлог",
+          "romanian_text": "Casa este aproape ___ universitate.",
+          "translation_ru": "Дом находится близко к университету.",
+          "grammar_note_ru": "aproape de — близко к.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "pe",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "de",
+              "emoji": "",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "la",
+              "emoji": "",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "cu",
+              "emoji": "",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_16_08",
+          "type": "listen_scene",
+          "instruction_ru": "Послушайте фразу, посмотрите перевод и разберите пояснение.",
+          "scene_emoji": "📆",
+          "scene_title_ru": "Как часто?",
+          "romanian_text": "Vorbesc rar cu managerul, dar merg deseori la teatru cu prietenul meu.",
+          "translation_ru": "Я редко разговариваю с менеджером, но часто хожу в театр со своим другом.",
+          "grammar_note_ru": "Cât de des? — Как часто? rar (редко), uneori (иногда), des / deseori (часто), zilnic (ежедневно), lunar (ежемесячно), anual (ежегодно), periodic (периодически)."
+        },
+        {
+          "step_id": "LECTIA_16_09",
+          "type": "recognize",
+          "instruction_ru": "Послушайте и выберите верный смысл.",
+          "scene_emoji": "🗓️",
+          "scene_title_ru": "Узнайте смысл",
+          "romanian_text": "Managerul organizează ședințe lunar.",
+          "translation_ru": "Менеджер проводит совещания каждый месяц.",
+          "grammar_note_ru": "lunar — ежемесячно (от lună — месяц), zilnic — от zi, anual — от an.",
+          "options": [
+            {
+              "id": "opt_1",
+              "label_ru": "Менеджер редко проводит совещания.",
+              "emoji": "🐢",
+              "is_correct": false
+            },
+            {
+              "id": "opt_2",
+              "label_ru": "Менеджер проводит совещания каждый месяц.",
+              "emoji": "🗓️",
+              "is_correct": true
+            },
+            {
+              "id": "opt_3",
+              "label_ru": "Менеджер проводит совещания каждый день.",
+              "emoji": "📅",
+              "is_correct": false
+            },
+            {
+              "id": "opt_4",
+              "label_ru": "Менеджер проводит совещания раз в год.",
+              "emoji": "🎆",
+              "is_correct": false
+            }
+          ]
+        },
+        {
+          "step_id": "LECTIA_16_10",
+          "type": "repeat",
+          "instruction_ru": "Послушайте на обычной и медленной скорости, затем произнесите вслух.",
+          "scene_emoji": "🗣️",
+          "scene_title_ru": "Скажите вслух",
+          "romanian_text": "Alături de un prieten bun este bine.",
+          "translation_ru": "Рядом с хорошим другом — хорошо.",
+          "grammar_note_ru": "alături de — рядом с (о поддержке, близости)."
+        },
+        {
+          "step_id": "LECTIA_16_11",
+          "type": "story",
+          "instruction_ru": "Текст урока (TEXT-SINTEZĂ): прослушайте целиком, разберите по строкам и ответьте на вопросы.",
+          "scene_emoji": "🫂",
+          "scene_title_ru": "Текст: Ищу своего друга",
+          "romanian_text": "Consider că prietenia adevărată este o relație frumoasă.",
+          "translation_ru": "Я считаю, что настоящая дружба — прекрасные отношения.",
+          "story_id": "story_lectia_16"
+        },
+        {
+          "step_id": "LECTIA_16_12",
+          "type": "repeat",
+          "instruction_ru": "Пословица урока: послушайте и повторите, чтобы запомнить.",
+          "scene_emoji": "💬",
+          "scene_title_ru": "Пословица урока",
+          "romanian_text": "Prietenul adevărat la nevoie se cunoaște.",
+          "translation_ru": "Друг познаётся в беде.",
+          "grammar_note_ru": "la nevoie — в нужде, в беде; se cunoaște — познаётся."
+        }
+      ]
+    }
+  ],
+  "stories": [
+    {
+      "story_id": "story_lectia_03",
+      "title_ro": "Noi suntem împreună",
+      "title_ru": "Мы вместе",
+      "level": "A0",
+      "cover_emoji": "🏫",
+      "lines": [
+        {
+          "ro": "Suntem împreună la lecție.",
+          "ru": "Мы вместе на уроке.",
+          "emoji": "🧑‍🎓"
+        },
+        {
+          "ro": "Aceasta este o sală de curs.",
+          "ru": "Это учебный зал.",
+          "emoji": "🏫"
+        },
+        {
+          "ro": "Aici este un profesor și acolo este un cursant.",
+          "ru": "Здесь преподаватель, а там слушатель.",
+          "emoji": "🧑‍🏫"
+        },
+        {
+          "ro": "Cine este aceasta? Aceasta este Elena. Ea este la lecție.",
+          "ru": "Кто это? Это Елена. Она на уроке.",
+          "emoji": "👩"
+        },
+        {
+          "ro": "Ce este acesta? Acesta este un tablou.",
+          "ru": "Что это? Это картина.",
+          "emoji": "🖼️"
+        },
+        {
+          "ro": "Aceasta este o masă. Lângă masă este un scaun.",
+          "ru": "Это стол. Возле стола стул.",
+          "emoji": "🪑"
+        },
+        {
+          "ro": "Aceasta e o tablă, iar aceasta-i o carte.",
+          "ru": "Это доска, а это книга.",
+          "emoji": "🟩"
+        },
+        {
+          "ro": "Ce este lângă fereastră? O bancă.",
+          "ru": "Что возле окна? Парта.",
+          "emoji": "🪟"
+        },
+        {
+          "ro": "Pe bancă sunt un caiet, un creion, un dicționar, un manual și un stilou.",
+          "ru": "На парте тетрадь, карандаш, словарь, учебник и перьевая ручка.",
+          "emoji": "📚"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_03_q1",
+          "question_ru": "Где находятся люди из текста?",
+          "options": [
+            "Дома",
+            "В магазине",
+            "На улице",
+            "В учебном зале"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Aceasta este o sală de curs» — это учебный зал."
+        },
+        {
+          "id": "story_lectia_03_q2",
+          "question_ru": "Что стоит возле стола?",
+          "options": [
+            "Доска",
+            "Стул",
+            "Парта",
+            "Шкаф"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Lângă masă este un scaun»."
+        },
+        {
+          "id": "story_lectia_03_q3",
+          "question_ru": "Что стоит возле окна?",
+          "options": [
+            "Парта",
+            "Стул",
+            "Картина",
+            "Цветок"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Ce este lângă fereastră? O bancă»."
+        },
+        {
+          "id": "story_lectia_03_q4",
+          "question_ru": "Чего НЕТ на парте?",
+          "options": [
+            "Тетради",
+            "Словаря",
+            "Учебника",
+            "Цветка"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "На парте: caiet, creion, dicționar, manual, stilou — цветка нет."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_04",
+      "title_ro": "Acasă",
+      "title_ru": "Дома",
+      "level": "A0",
+      "cover_emoji": "🏠",
+      "lines": [
+        {
+          "ro": "Sunt acasă.",
+          "ru": "Я дома.",
+          "emoji": "🏠"
+        },
+        {
+          "ro": "În apartament sunt un antreu, o bucătărie, un dormitor, un salon și o baie.",
+          "ru": "В квартире прихожая, кухня, спальня, гостиная и ванная.",
+          "emoji": "🚪"
+        },
+        {
+          "ro": "În antreu este un cuier. Lângă cuier este o oglindă.",
+          "ru": "В прихожей вешалка. Возле вешалки зеркало.",
+          "emoji": "🪞"
+        },
+        {
+          "ro": "Pe noptieră este un telefon.",
+          "ru": "На тумбочке телефон.",
+          "emoji": "☎️"
+        },
+        {
+          "ro": "În bucătărie sunt o masă, niște scaune, un frigider, o chiuvetă și mobilă de bucătărie.",
+          "ru": "На кухне стол, стулья, холодильник, раковина и кухонная мебель.",
+          "emoji": "🍳"
+        },
+        {
+          "ro": "În dormitor sunt un dulap și niște noptiere.",
+          "ru": "В спальне шкаф и тумбочки.",
+          "emoji": "🛏️"
+        },
+        {
+          "ro": "Pe noptiere sunt niște reviste și niște ziare.",
+          "ru": "На тумбочках журналы и газеты.",
+          "emoji": "📰"
+        },
+        {
+          "ro": "Pe perete este un tablou.",
+          "ru": "На стене картина.",
+          "emoji": "🖼️"
+        },
+        {
+          "ro": "În salon sunt o canapea, niște fotolii, o masă și niște scaune.",
+          "ru": "В гостиной диван, кресла, стол и стулья.",
+          "emoji": "🛋️"
+        },
+        {
+          "ro": "În baie sunt o cadă, o chiuvetă și o oglindă.",
+          "ru": "В ванной ванна, раковина и зеркало.",
+          "emoji": "🛁"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_04_q1",
+          "question_ru": "Что находится возле вешалки?",
+          "options": [
+            "Зеркало",
+            "Шкаф",
+            "Телефон",
+            "Картина"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Lângă cuier este o oglindă»."
+        },
+        {
+          "id": "story_lectia_04_q2",
+          "question_ru": "Где лежат журналы и газеты?",
+          "options": [
+            "На тумбочках",
+            "На столе",
+            "На диване",
+            "В шкафу"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Pe noptiere sunt niște reviste și niște ziare»."
+        },
+        {
+          "id": "story_lectia_04_q3",
+          "question_ru": "Что есть в гостиной?",
+          "options": [
+            "Шкаф и тумбочки",
+            "Диван и кресла",
+            "Ванна и раковина",
+            "Холодильник"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«În salon sunt o canapea, niște fotolii…»."
+        },
+        {
+          "id": "story_lectia_04_q4",
+          "question_ru": "Сколько комнат перечислено в квартире (вместе с прихожей и ванной)?",
+          "options": [
+            "Три",
+            "Четыре",
+            "Шесть",
+            "Пять"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "antreu, bucătărie, dormitor, salon, baie — пять."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_05",
+      "title_ro": "Îmbrăcămintea",
+      "title_ru": "Одежда",
+      "level": "A0",
+      "cover_emoji": "👗",
+      "lines": [
+        {
+          "ro": "Iată un dulap. Ce este în dulap? În dulap este îmbrăcăminte.",
+          "ru": "Вот шкаф. Что в шкафу? В шкафу одежда.",
+          "emoji": "🚪"
+        },
+        {
+          "ro": "Cămașa, pantalonii, cravata sunt pentru bărbați.",
+          "ru": "Рубашка, брюки, галстук — для мужчин.",
+          "emoji": "👔"
+        },
+        {
+          "ro": "Bluza, rochia, fusta sunt pentru femei.",
+          "ru": "Блузка, платье, юбка — для женщин.",
+          "emoji": "👗"
+        },
+        {
+          "ro": "Căciula, paltonul, impermeabilul, puloverul și fularul sunt și pentru bărbați, și pentru femei.",
+          "ru": "Шапка, пальто, плащ, свитер и шарф — и для мужчин, и для женщин.",
+          "emoji": "🧣"
+        },
+        {
+          "ro": "Îmbrăcămintea din dulap este modernă și comodă.",
+          "ru": "Одежда в шкафу современная и удобная.",
+          "emoji": "✨"
+        },
+        {
+          "ro": "În antreu este un cuier. În cuier sunt un palton, un impermeabil și o căciulă.",
+          "ru": "В прихожей вешалка. На вешалке пальто, плащ и шапка.",
+          "emoji": "🧥"
+        },
+        {
+          "ro": "Pe un scaun este un pulover. Sub pulover este o cravată.",
+          "ru": "На стуле свитер. Под свитером галстук.",
+          "emoji": "🪑"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_05_q1",
+          "question_ru": "Что из одежды названо мужским?",
+          "options": [
+            "Блузка и юбка",
+            "Платье",
+            "Только шапка",
+            "Рубашка, брюки, галстук"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Cămașa, pantalonii, cravata sunt pentru bărbați»."
+        },
+        {
+          "id": "story_lectia_05_q2",
+          "question_ru": "Какая одежда в шкафу?",
+          "options": [
+            "Только зимняя",
+            "Дорогая",
+            "Современная и удобная",
+            "Старая"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«modernă și comodă»."
+        },
+        {
+          "id": "story_lectia_05_q3",
+          "question_ru": "Где лежит галстук?",
+          "options": [
+            "В шкафу",
+            "На столе",
+            "Под свитером",
+            "На вешалке"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Sub pulover este o cravată»: sub — под."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_06",
+      "title_ro": "Familia noastră",
+      "title_ru": "Наша семья",
+      "level": "A0",
+      "cover_emoji": "👨‍👩‍👧",
+      "lines": [
+        {
+          "ro": "Aceasta este familia noastră.",
+          "ru": "Это наша семья.",
+          "emoji": "👨‍👩‍👧‍👦"
+        },
+        {
+          "ro": "Eu am părinți, un frate, surori și bunici.",
+          "ru": "У меня есть родители, брат, сёстры, дедушка и бабушка.",
+          "emoji": "👪"
+        },
+        {
+          "ro": "Părinții mei sunt medici, fratele meu este student.",
+          "ru": "Мои родители — врачи, мой брат — студент.",
+          "emoji": "🩺"
+        },
+        {
+          "ro": "Surorile mele sunt la colegiu.",
+          "ru": "Мои сёстры учатся в колледже.",
+          "emoji": "🎓"
+        },
+        {
+          "ro": "Bunicii noștri sunt bătrâni, dar sănătoși.",
+          "ru": "Наши дедушка и бабушка пожилые, но здоровые.",
+          "emoji": "👴"
+        },
+        {
+          "ro": "Bunicul este scund. Tatăl meu este tânăr.",
+          "ru": "Дедушка невысокий. Мой отец молодой.",
+          "emoji": "🧔"
+        },
+        {
+          "ro": "Avem o familie mare.",
+          "ru": "У нас большая семья.",
+          "emoji": "❤️"
+        },
+        {
+          "ro": "Apartamentul nostru este bun. Avem trei camere și bucătărie.",
+          "ru": "Наша квартира хорошая. У нас три комнаты и кухня.",
+          "emoji": "🏢"
+        },
+        {
+          "ro": "Blocul nostru este lângă circ.",
+          "ru": "Наш дом возле цирка.",
+          "emoji": "🎪"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_06_q1",
+          "question_ru": "Кем работают родители рассказчика?",
+          "options": [
+            "Учителями",
+            "Инженерами",
+            "Юристами",
+            "Врачами"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Părinții mei sunt medici»."
+        },
+        {
+          "id": "story_lectia_06_q2",
+          "question_ru": "Какие дедушка и бабушка?",
+          "options": [
+            "Больные",
+            "Богатые",
+            "Пожилые, но здоровые",
+            "Молодые"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«bătrâni, dar sănătoși»."
+        },
+        {
+          "id": "story_lectia_06_q3",
+          "question_ru": "Сколько комнат в квартире?",
+          "options": [
+            "Четыре",
+            "Одна",
+            "Три",
+            "Две"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Avem trei camere și bucătărie»."
+        },
+        {
+          "id": "story_lectia_06_q4",
+          "question_ru": "Где находится их дом?",
+          "options": [
+            "Возле парка",
+            "В центре",
+            "Возле цирка",
+            "Возле театра"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Blocul nostru este lângă circ»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_07",
+      "title_ro": "Portret de bărbat, portret de femeie",
+      "title_ru": "Портрет мужчины, портрет женщины",
+      "level": "A1",
+      "cover_emoji": "🧑‍🎨",
+      "lines": [
+        {
+          "ro": "Acesta este colegul meu. Numele lui este Victor Dumbravă. El este inginer.",
+          "ru": "Это мой коллега. Его фамилия — Виктор Думбравэ. Он инженер.",
+          "emoji": "👷"
+        },
+        {
+          "ro": "El este înalt și slab. Are ochi negri și păr blond.",
+          "ru": "Он высокий и худой. У него чёрные глаза и светлые волосы.",
+          "emoji": "🧑"
+        },
+        {
+          "ro": "Aici este casa lui. Este o casă mare și frumoasă.",
+          "ru": "Вот его дом. Это большой и красивый дом.",
+          "emoji": "🏡"
+        },
+        {
+          "ro": "Lângă casă este un garaj. În garaj este o mașină nouă.",
+          "ru": "Возле дома гараж. В гараже новая машина.",
+          "emoji": "🚗"
+        },
+        {
+          "ro": "Iată și soția lui. Ea este înaltă și frumoasă.",
+          "ru": "А вот и его жена. Она высокая и красивая.",
+          "emoji": "👩"
+        },
+        {
+          "ro": "Ea este o femeie harnică. Ea este profesoară.",
+          "ru": "Она трудолюбивая женщина. Она учительница.",
+          "emoji": "👩‍🏫"
+        },
+        {
+          "ro": "Aceștia sunt copiii lor: Radu și Mihaela.",
+          "ru": "Это их дети: Раду и Михаэла.",
+          "emoji": "👧"
+        },
+        {
+          "ro": "Radu are zece ani, iar Mihaela opt ani. Ei sunt elevi cuminți.",
+          "ru": "Раду десять лет, а Михаэле восемь. Они послушные ученики.",
+          "emoji": "🎒"
+        },
+        {
+          "ro": "Acum părinții sunt la serviciu, iar copiii lor la școală.",
+          "ru": "Сейчас родители на работе, а их дети в школе.",
+          "emoji": "🏫"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_07_q1",
+          "question_ru": "Кем работает Виктор?",
+          "options": [
+            "Журналистом",
+            "Инженером",
+            "Врачом",
+            "Учителем"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«El este inginer»."
+        },
+        {
+          "id": "story_lectia_07_q2",
+          "question_ru": "Как выглядит Виктор?",
+          "options": [
+            "Высокий и худой, светловолосый",
+            "Низкий и полный",
+            "Темноволосый",
+            "С голубыми глазами"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«înalt și slab… păr blond»."
+        },
+        {
+          "id": "story_lectia_07_q3",
+          "question_ru": "Кем работает жена Виктора?",
+          "options": [
+            "Учительницей",
+            "Инженером",
+            "Библиотекарем",
+            "Врачом"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Ea este profesoară»."
+        },
+        {
+          "id": "story_lectia_07_q4",
+          "question_ru": "Сколько лет Михаэле?",
+          "options": [
+            "Девять",
+            "Восемь",
+            "Десять",
+            "Семь"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Mihaela opt ani»: opt — 8."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_08",
+      "title_ro": "La studii",
+      "title_ru": "На учёбе",
+      "level": "A1",
+      "cover_emoji": "🎓",
+      "lines": [
+        {
+          "ro": "Universitatea este o instituție de învățământ superior.",
+          "ru": "Университет — высшее учебное заведение.",
+          "emoji": "🏛️"
+        },
+        {
+          "ro": "Ea are multe facultăți și specialități: biologie, chimie, ziaristică.",
+          "ru": "В нём много факультетов и специальностей: биология, химия, журналистика.",
+          "emoji": "🧪"
+        },
+        {
+          "ro": "La universitate învață mulți studenți. Ei au cursuri după orar.",
+          "ru": "В университете учится много студентов. У них занятия по расписанию.",
+          "emoji": "📅"
+        },
+        {
+          "ro": "Astăzi studenții sunt într-o sală spațioasă. Ei stau la mese.",
+          "ru": "Сегодня студенты в просторном зале. Они сидят за столами.",
+          "emoji": "🏫"
+        },
+        {
+          "ro": "Profesorul întreabă cine întârzie.",
+          "ru": "Преподаватель спрашивает, кто опаздывает.",
+          "emoji": "❓"
+        },
+        {
+          "ro": "El explică lecția, iar studenții ascultă.",
+          "ru": "Он объясняет урок, а студенты слушают.",
+          "emoji": "👨‍🏫"
+        },
+        {
+          "ro": "După ore studenții sunt la bibliotecă. Ei repetă materia.",
+          "ru": "После занятий студенты в библиотеке. Они повторяют материал.",
+          "emoji": "📚"
+        },
+        {
+          "ro": "Sesiunea e aproape. Studenții au puțin timp.",
+          "ru": "Сессия близко. У студентов мало времени.",
+          "emoji": "⏳"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_08_q1",
+          "question_ru": "Где сегодня студенты?",
+          "options": [
+            "Дома",
+            "В столовой",
+            "В просторном зале",
+            "В парке"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«într-o sală spațioasă»."
+        },
+        {
+          "id": "story_lectia_08_q2",
+          "question_ru": "Что спрашивает преподаватель?",
+          "options": [
+            "Где учебник",
+            "Который час",
+            "Кто опаздывает",
+            "Кто знает урок"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Profesorul întreabă cine întârzie»."
+        },
+        {
+          "id": "story_lectia_08_q3",
+          "question_ru": "Что студенты делают после занятий?",
+          "options": [
+            "Повторяют материал в библиотеке",
+            "Идут в театр",
+            "Спят",
+            "Работают"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«După ore studenții sunt la bibliotecă. Ei repetă materia»."
+        },
+        {
+          "id": "story_lectia_08_q4",
+          "question_ru": "Почему у студентов мало времени?",
+          "options": [
+            "Много занятий",
+            "Скоро сессия",
+            "Много работы",
+            "Далеко живут"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Sesiunea e aproape»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_09",
+      "title_ro": "O zi la serviciu",
+      "title_ru": "Один день на работе",
+      "level": "A1",
+      "cover_emoji": "💼",
+      "lines": [
+        {
+          "ro": "Prenumele meu e Dan. Lucrez la o redacție. Sunt ziarist.",
+          "ru": "Меня зовут Дан. Я работаю в редакции. Я журналист.",
+          "emoji": "📰"
+        },
+        {
+          "ro": "La ora nouă suntem la oficiu.",
+          "ru": "В девять часов мы в офисе.",
+          "emoji": "🕘"
+        },
+        {
+          "ro": "Oficiul nostru este pe strada Alba-Iulia 8, la parter.",
+          "ru": "Наш офис на улице Алба-Юлия, 8, на первом этаже.",
+          "emoji": "🏢"
+        },
+        {
+          "ro": "Șeful stă în biroul său, secretara este în anticameră.",
+          "ru": "Начальник сидит в своём кабинете, секретарь — в приёмной.",
+          "emoji": "🚪"
+        },
+        {
+          "ro": "Azi organizăm un concurs pentru un post vacant.",
+          "ru": "Сегодня мы проводим конкурс на вакантную должность.",
+          "emoji": "📋"
+        },
+        {
+          "ro": "Avem trei candidați: un băiat și două fete.",
+          "ru": "У нас три кандидата: парень и две девушки.",
+          "emoji": "👥"
+        },
+        {
+          "ro": "Șeful examinează documentele. Secretara notează în agendă numele lor.",
+          "ru": "Начальник рассматривает документы. Секретарь записывает их фамилии в ежедневник.",
+          "emoji": "🗂️"
+        },
+        {
+          "ro": "Eu studiez ziarul de dimineață. Colegul meu Mihai schițează un plan.",
+          "ru": "Я изучаю утреннюю газету. Мой коллега Михай набрасывает план.",
+          "emoji": "✏️"
+        },
+        {
+          "ro": "Azi avem ședință la ora zece. Noi suntem punctuali.",
+          "ru": "Сегодня у нас совещание в десять. Мы пунктуальны.",
+          "emoji": "⏰"
+        },
+        {
+          "ro": "După ședință, șeful angajează un coleg nou, Ion Vasilescu.",
+          "ru": "После совещания начальник нанимает нового коллегу, Иона Василеску.",
+          "emoji": "🤝"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_09_q1",
+          "question_ru": "Кем работает Дан?",
+          "options": [
+            "Секретарём",
+            "Начальником",
+            "Переводчиком",
+            "Журналистом"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Sunt ziarist»."
+        },
+        {
+          "id": "story_lectia_09_q2",
+          "question_ru": "На каком этаже офис?",
+          "options": [
+            "В подвале",
+            "На первом",
+            "На втором",
+            "На третьем"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«la parter» — на первом этаже."
+        },
+        {
+          "id": "story_lectia_09_q3",
+          "question_ru": "Сколько кандидатов на должность?",
+          "options": [
+            "Четыре",
+            "Один",
+            "Три",
+            "Два"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Avem trei candidați»."
+        },
+        {
+          "id": "story_lectia_09_q4",
+          "question_ru": "Во сколько совещание?",
+          "options": [
+            "В десять",
+            "В девять",
+            "В восемь",
+            "В двенадцать"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«ședință la ora zece»."
+        },
+        {
+          "id": "story_lectia_09_q5",
+          "question_ru": "Что делает секретарь?",
+          "options": [
+            "Рисует план",
+            "Читает газету",
+            "Записывает фамилии кандидатов",
+            "Подписывает договор"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Secretara notează în agendă numele lor»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_10",
+      "title_ro": "După cumpărături",
+      "title_ru": "За покупками",
+      "level": "A1",
+      "cover_emoji": "🛒",
+      "lines": [
+        {
+          "ro": "Am nevoie de produse. Vreau produse de calitate și în ambalaj frumos.",
+          "ru": "Мне нужны продукты. Я хочу качественные продукты в красивой упаковке.",
+          "emoji": "🛍️"
+        },
+        {
+          "ro": "Aflu că la magazinul de lângă casa mea sunt produse ieftine. Intru.",
+          "ru": "Я узнаю, что в магазине возле моего дома дешёвые продукты. Захожу.",
+          "emoji": "🏪"
+        },
+        {
+          "ro": "E o varietate mare de mărfuri. Toate mărfurile sunt de calitate bună.",
+          "ru": "Большое разнообразие товаров. Все товары хорошего качества.",
+          "emoji": "📦"
+        },
+        {
+          "ro": "Sunt mulți cumpărători. Prețurile sunt convenabile.",
+          "ru": "Много покупателей. Цены выгодные.",
+          "emoji": "👥"
+        },
+        {
+          "ro": "— Cât costă zahărul? — Cinci lei. — E de calitate? — Da, e din România.",
+          "ru": "— Сколько стоит сахар? — Пять леев. — Он качественный? — Да, он из Румынии.",
+          "emoji": "🍬"
+        },
+        {
+          "ro": "— La ce preț e făina? — Trei lei. Este de la Iași.",
+          "ru": "— Почём мука? — Три лея. Она из Ясс.",
+          "emoji": "🌾"
+        },
+        {
+          "ro": "— Vreau și o cutie de bomboane. — Poftim. Cincisprezece lei.",
+          "ru": "— Я хочу ещё коробку конфет. — Пожалуйста. Пятнадцать леев.",
+          "emoji": "🎁"
+        },
+        {
+          "ro": "Vânzătorii sunt amabili. Eu iau cumpărătura.",
+          "ru": "Продавцы любезные. Я забираю покупку.",
+          "emoji": "😊"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_10_q1",
+          "question_ru": "Сколько стоит сахар?",
+          "options": [
+            "15 леев",
+            "10 леев",
+            "5 леев",
+            "3 лея"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Cât costă zahărul? — Cinci lei»."
+        },
+        {
+          "id": "story_lectia_10_q2",
+          "question_ru": "Откуда мука?",
+          "options": [
+            "Из Румынии в целом",
+            "Из Украины",
+            "Из Бухареста",
+            "Из Ясс"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Este de la Iași»."
+        },
+        {
+          "id": "story_lectia_10_q3",
+          "question_ru": "Какие цены в магазине?",
+          "options": [
+            "Не сказано",
+            "Выгодные",
+            "Высокие",
+            "Очень дорогие"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Prețurile sunt convenabile»."
+        },
+        {
+          "id": "story_lectia_10_q4",
+          "question_ru": "Сколько стоит коробка конфет?",
+          "options": [
+            "15 леев",
+            "5 леев",
+            "50 леев",
+            "13 леев"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Cincisprezece lei» — 15."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_11",
+      "title_ro": "La munte",
+      "title_ru": "В горах",
+      "level": "A1",
+      "cover_emoji": "⛰️",
+      "lines": [
+        {
+          "ro": "Familia Ionescu pleacă la munte.",
+          "ru": "Семья Ионеску едет в горы.",
+          "emoji": "🏔️"
+        },
+        {
+          "ro": "Mama aranjează hainele în valiză.",
+          "ru": "Мама укладывает одежду в чемодан.",
+          "emoji": "🧳"
+        },
+        {
+          "ro": "Tata dă un telefon la agenția de turism și rezervă bilete de călătorie.",
+          "ru": "Папа звонит в турагентство и бронирует билеты.",
+          "emoji": "📞"
+        },
+        {
+          "ro": "Mama rezervă locuri la hotel. Ei pleacă la o stațiune balneară.",
+          "ru": "Мама бронирует места в гостинице. Они едут на бальнеологический курорт.",
+          "emoji": "🏨"
+        },
+        {
+          "ro": "Dimineața soarele apare de după un vârf de munte.",
+          "ru": "Утром солнце появляется из-за горной вершины.",
+          "emoji": "🌄"
+        },
+        {
+          "ro": "Autocarul urcă în serpentină. Peisajul este fermecător.",
+          "ru": "Автобус поднимается по серпантину. Пейзаж очаровательный.",
+          "emoji": "🚌"
+        },
+        {
+          "ro": "Iată stațiunea. Dan ia cheia de la recepție.",
+          "ru": "Вот и курорт. Дан берёт ключ на ресепшне.",
+          "emoji": "🔑"
+        },
+        {
+          "ro": "După cazare familia ia masa. Apoi ei stau la aer curat.",
+          "ru": "После заселения семья обедает. Потом они гуляют на свежем воздухе.",
+          "emoji": "🌲"
+        },
+        {
+          "ro": "După o plimbare lungă ei cad de oboseală. La aer curat somnul este adânc.",
+          "ru": "После долгой прогулки они валятся с ног от усталости. На свежем воздухе сон глубокий.",
+          "emoji": "😴"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_11_q1",
+          "question_ru": "Кто бронирует билеты?",
+          "options": [
+            "Агент",
+            "Папа",
+            "Мама",
+            "Дан"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Tata… rezervă bilete de călătorie»."
+        },
+        {
+          "id": "story_lectia_11_q2",
+          "question_ru": "Куда едет семья?",
+          "options": [
+            "В столицу",
+            "К бабушке",
+            "На бальнеологический курорт в горах",
+            "На море"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«la o stațiune balneară»."
+        },
+        {
+          "id": "story_lectia_11_q3",
+          "question_ru": "Что Дан берёт на ресепшне?",
+          "options": [
+            "Ключ",
+            "Билеты",
+            "Чемодан",
+            "Карту"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Dan ia cheia de la recepție»."
+        },
+        {
+          "id": "story_lectia_11_q4",
+          "question_ru": "Какой сон на свежем воздухе?",
+          "options": [
+            "Глубокий",
+            "Короткий",
+            "Беспокойный",
+            "Плохой"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«somnul este adânc»: adânc — глубокий."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_12",
+      "title_ro": "Prietenii merg la teatru",
+      "title_ru": "Друзья идут в театр",
+      "level": "A1",
+      "cover_emoji": "🎭",
+      "lines": [
+        {
+          "ro": "Astăzi, după serviciu, Radu și Dana merg la teatru.",
+          "ru": "Сегодня после работы Раду и Дана идут в театр.",
+          "emoji": "🎭"
+        },
+        {
+          "ro": "În seara asta la Teatrul Național este un spectacol de Ion Luca Caragiale.",
+          "ru": "Сегодня вечером в Национальном театре спектакль по Иону Луке Караджале.",
+          "emoji": "🏛️"
+        },
+        {
+          "ro": "Ei iau troleibuzul numărul zece și merg opt stații.",
+          "ru": "Они садятся на троллейбус номер десять и едут восемь остановок.",
+          "emoji": "🚎"
+        },
+        {
+          "ro": "— Domnișoară, aveți bilete la spectacolul de astă seară? — Da, avem, dar numai la balcon.",
+          "ru": "— Девушка, у вас есть билеты на сегодняшний вечерний спектакль? — Да, есть, но только на балкон.",
+          "emoji": "🎟️"
+        },
+        {
+          "ro": "Prietenii iau două bilete și cer un program.",
+          "ru": "Друзья берут два билета и просят программку.",
+          "emoji": "📜"
+        },
+        {
+          "ro": "Ei trec pe la garderobă și intră în sala de spectacole.",
+          "ru": "Они заходят в гардероб и входят в зрительный зал.",
+          "emoji": "🧥"
+        },
+        {
+          "ro": "Peste zece minute începe spectacolul.",
+          "ru": "Через десять минут начинается спектакль.",
+          "emoji": "⏰"
+        },
+        {
+          "ro": "În antract prietenii merg la bufet, unde iau un ceai cu biscuiți.",
+          "ru": "В антракте друзья идут в буфет, где берут чай с печеньем.",
+          "emoji": "☕"
+        },
+        {
+          "ro": "Când cade cortina, spectatorii aplaudă.",
+          "ru": "Когда опускается занавес, зрители аплодируют.",
+          "emoji": "👏"
+        },
+        {
+          "ro": "După spectacol prietenii merg pe jos spre casă. Seara târziu ajung acasă.",
+          "ru": "После спектакля друзья идут домой пешком. Поздно вечером они добираются домой.",
+          "emoji": "🌙"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_12_q1",
+          "question_ru": "На каком транспорте едут друзья?",
+          "options": [
+            "Пешком",
+            "На троллейбусе №10",
+            "На автобусе",
+            "На машине"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Ei iau troleibuzul numărul zece»."
+        },
+        {
+          "id": "story_lectia_12_q2",
+          "question_ru": "Где их места?",
+          "options": [
+            "На балконе",
+            "В партере",
+            "В ложе",
+            "В первом ряду"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«numai la balcon»."
+        },
+        {
+          "id": "story_lectia_12_q3",
+          "question_ru": "Что делают друзья в антракте?",
+          "options": [
+            "Звонят домой",
+            "Пьют чай с печеньем в буфете",
+            "Уходят домой",
+            "Покупают программку"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«În antract… iau un ceai cu biscuiți»."
+        },
+        {
+          "id": "story_lectia_12_q4",
+          "question_ru": "Как друзья возвращаются домой?",
+          "options": [
+            "На машине",
+            "Пешком",
+            "На троллейбусе",
+            "На такси"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«merg pe jos spre casă»: pe jos — пешком."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_13",
+      "title_ro": "Astăzi avem oaspeți",
+      "title_ru": "Сегодня у нас гости",
+      "level": "A1",
+      "cover_emoji": "🍲",
+      "lines": [
+        {
+          "ro": "Astăzi familia Rotaru are oaspeți.",
+          "ru": "Сегодня у семьи Ротару гости.",
+          "emoji": "🏠"
+        },
+        {
+          "ro": "În vizită la ei vine Radu cu doi prieteni din Paris.",
+          "ru": "К ним в гости приходит Раду с двумя друзьями из Парижа.",
+          "emoji": "🗼"
+        },
+        {
+          "ro": "Mama pune masa. Ea are nevoie de ajutor.",
+          "ru": "Мама накрывает на стол. Ей нужна помощь.",
+          "emoji": "🍽️"
+        },
+        {
+          "ro": "De obicei, Dan aduce tacâmurile: farfurii, pahare, linguri, furculițe și cuțite.",
+          "ru": "Обычно Дан приносит приборы: тарелки, бокалы, ложки, вилки и ножи.",
+          "emoji": "🍴"
+        },
+        {
+          "ro": "Oaspeții coboară din mașină, urcă scările și iau loc la masă.",
+          "ru": "Гости выходят из машины, поднимаются по лестнице и садятся за стол.",
+          "emoji": "🚗"
+        },
+        {
+          "ro": "Împreună cu oaspeții sunt șapte persoane.",
+          "ru": "Вместе с гостями — семь человек.",
+          "emoji": "👥"
+        },
+        {
+          "ro": "La masă au sarmale, plăcinte și vin roșu. Totul este cald și gustos.",
+          "ru": "На столе голубцы, пироги и красное вино. Всё горячее и вкусное.",
+          "emoji": "🥟"
+        },
+        {
+          "ro": "Oaspeții mănâncă cu poftă.",
+          "ru": "Гости едят с аппетитом.",
+          "emoji": "😋"
+        },
+        {
+          "ro": "După masă ei ies la plimbare în parcul din centru.",
+          "ru": "После обеда они выходят на прогулку в парк в центре.",
+          "emoji": "🌳"
+        },
+        {
+          "ro": "În drum spre parc trec pe lângă monumentul lui Ștefan cel Mare.",
+          "ru": "По дороге в парк они проходят мимо памятника Штефану Великому.",
+          "emoji": "🗿"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_13_q1",
+          "question_ru": "Откуда друзья Раду?",
+          "options": [
+            "Из Бухареста",
+            "Из Рима",
+            "Из Ясс",
+            "Из Парижа"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«doi prieteni din Paris»."
+        },
+        {
+          "id": "story_lectia_13_q2",
+          "question_ru": "Что приносит Дан?",
+          "options": [
+            "Цветы",
+            "Столовые приборы",
+            "Еду",
+            "Вино"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Dan aduce tacâmurile»."
+        },
+        {
+          "id": "story_lectia_13_q3",
+          "question_ru": "Сколько человек за столом?",
+          "options": [
+            "Шесть",
+            "Восемь",
+            "Семь",
+            "Пять"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«sunt șapte persoane»."
+        },
+        {
+          "id": "story_lectia_13_q4",
+          "question_ru": "Куда все идут после обеда?",
+          "options": [
+            "В театр",
+            "Домой к Раду",
+            "В музей",
+            "В парк в центре"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«ies la plimbare în parcul din centru»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_14",
+      "title_ro": "Lecturi pentru suflet",
+      "title_ru": "Чтение для души",
+      "level": "A1",
+      "cover_emoji": "📚",
+      "lines": [
+        {
+          "ro": "Când obosesc, am nevoie de odihnă pentru suflet. Găsesc odihna în lectură.",
+          "ru": "Когда я устаю, мне нужен отдых для души. Я нахожу отдых в чтении.",
+          "emoji": "📖"
+        },
+        {
+          "ro": "Pentru suflet prefer o carte bună de poezie sau de proză.",
+          "ru": "Для души я предпочитаю хорошую книгу стихов или прозы.",
+          "emoji": "📚"
+        },
+        {
+          "ro": "Sunt zile când sufletul cere proză. Atunci citesc din Mihail Sadoveanu sau Liviu Rebreanu.",
+          "ru": "Бывают дни, когда душа просит прозы. Тогда я читаю Михаила Садовяну или Ливиу Ребряну.",
+          "emoji": "📘"
+        },
+        {
+          "ro": "Citesc și românește, și rusește: Tolstoi, Cehov.",
+          "ru": "Я читаю и по-румынски, и по-русски: Толстого, Чехова.",
+          "emoji": "🌍"
+        },
+        {
+          "ro": "Sunt zile când sufletul vrea poezie: atunci citesc din Mihai Eminescu.",
+          "ru": "Бывают дни, когда душа хочет поэзии: тогда я читаю Михая Эминеску.",
+          "emoji": "🌙"
+        },
+        {
+          "ro": "Din ziare aflu știrile și totdeauna sunt un om informat.",
+          "ru": "Из газет я узнаю новости и всегда в курсе событий.",
+          "emoji": "📰"
+        },
+        {
+          "ro": "Din reviste aflu multe lucruri noi din știință și tehnică.",
+          "ru": "Из журналов я узнаю много нового о науке и технике.",
+          "emoji": "🔬"
+        },
+        {
+          "ro": "Citesc mult și învăț multe cuvinte noi. Învăț totdeauna.",
+          "ru": "Я много читаю и учу много новых слов. Я учусь всегда.",
+          "emoji": "✨"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_14_q1",
+          "question_ru": "Где рассказчик находит отдых для души?",
+          "options": [
+            "В спорте",
+            "В путешествиях",
+            "В музыке",
+            "В чтении"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Găsesc odihna în lectură»."
+        },
+        {
+          "id": "story_lectia_14_q2",
+          "question_ru": "Кого рассказчик читает, когда душа хочет поэзии?",
+          "options": [
+            "Толстого",
+            "Эминеску",
+            "Чехова",
+            "Садовяну"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«atunci citesc din Mihai Eminescu»."
+        },
+        {
+          "id": "story_lectia_14_q3",
+          "question_ru": "Откуда он узнаёт новости?",
+          "options": [
+            "По телевизору",
+            "Из газет",
+            "Из журналов",
+            "Из книг"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Din ziare aflu știrile»."
+        },
+        {
+          "id": "story_lectia_14_q4",
+          "question_ru": "На каких языках он читает?",
+          "options": [
+            "Только на румынском",
+            "На английском",
+            "На французском",
+            "На румынском и русском"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«Citesc și românește, și rusește»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_15",
+      "title_ro": "O întâlnire de afaceri",
+      "title_ru": "Деловая встреча",
+      "level": "A1",
+      "cover_emoji": "🤝",
+      "lines": [
+        {
+          "ro": "Ana Grigorescu este un specialist bun. Acum ea este o femeie de afaceri.",
+          "ru": "Ана Григореску — хороший специалист. Сейчас она бизнес-леди.",
+          "emoji": "👩‍💼"
+        },
+        {
+          "ro": "Ea are o librărie. Ea cumpără cărți la un preț convenabil și le vinde.",
+          "ru": "У неё книжный магазин. Она покупает книги по выгодной цене и продаёт их.",
+          "emoji": "📚"
+        },
+        {
+          "ro": "Dan Vasilescu lucrează la o firmă care vinde cărți.",
+          "ru": "Дан Василеску работает в фирме, которая продаёт книги.",
+          "emoji": "🏢"
+        },
+        {
+          "ro": "Este ora nouă și patruzeci și cinci. Lângă Banca Națională stă un bărbat înalt.",
+          "ru": "Девять сорок пять. Возле Национального банка стоит высокий мужчина.",
+          "emoji": "🏦"
+        },
+        {
+          "ro": "Are în mână un ziar. Privește la ceas. Așteaptă pe cineva.",
+          "ru": "У него в руке газета. Он смотрит на часы. Он кого-то ждёт.",
+          "emoji": "⌚"
+        },
+        {
+          "ro": "El are o întâlnire cu o doamnă pe care n-o cunoaște.",
+          "ru": "У него встреча с дамой, которую он не знает.",
+          "emoji": "❓"
+        },
+        {
+          "ro": "Spre el vine o doamnă, dar el n-o observă.",
+          "ru": "К нему идёт дама, но он её не замечает.",
+          "emoji": "🚶‍♀️"
+        },
+        {
+          "ro": "— Cum o cheamă? — Ana Grigorescu. — Pe mine mă cheamă Ana și eu sunt Grigorescu!",
+          "ru": "— Как её зовут? — Ана Григореску. — Меня зовут Ана, и я Григореску!",
+          "emoji": "😄"
+        },
+        {
+          "ro": "E colega lui de școală. Acum ei au o afacere convenabilă.",
+          "ru": "Это его школьная подруга. Теперь у них выгодное совместное дело.",
+          "emoji": "🤝"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_15_q1",
+          "question_ru": "Чем занимается Ана?",
+          "options": [
+            "У неё книжный магазин",
+            "Она работает в банке",
+            "Она учительница",
+            "Она журналист"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Ea are o librărie»."
+        },
+        {
+          "id": "story_lectia_15_q2",
+          "question_ru": "Во сколько встреча?",
+          "options": [
+            "В 9:00",
+            "В 10:45",
+            "В 8:45",
+            "В 9:45"
+          ],
+          "correct_index": 3,
+          "explanation_ru": "«ora nouă și patruzeci și cinci»."
+        },
+        {
+          "id": "story_lectia_15_q3",
+          "question_ru": "Где ждёт Дан?",
+          "options": [
+            "Возле Национального банка",
+            "В кафе",
+            "В книжном магазине",
+            "На вокзале"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«Lângă Banca Națională»."
+        },
+        {
+          "id": "story_lectia_15_q4",
+          "question_ru": "Кем оказалась дама?",
+          "options": [
+            "Его школьной подругой",
+            "Его сестрой",
+            "Его начальницей",
+            "Незнакомкой"
+          ],
+          "correct_index": 0,
+          "explanation_ru": "«E colega lui de școală»."
+        }
+      ]
+    },
+    {
+      "story_id": "story_lectia_16",
+      "title_ro": "Îl caut pe prietenul meu",
+      "title_ru": "Ищу своего друга",
+      "level": "A1",
+      "cover_emoji": "🫂",
+      "lines": [
+        {
+          "ro": "Consider că prietenia adevărată este o relație frumoasă.",
+          "ru": "Я считаю, что настоящая дружба — прекрасные отношения.",
+          "emoji": "💛"
+        },
+        {
+          "ro": "Apreciez mult sentimentul acesta.",
+          "ru": "Я очень ценю это чувство.",
+          "emoji": "🤍"
+        },
+        {
+          "ro": "Colegul meu de serviciu este un asemenea prieten. Este redactor la un ziar.",
+          "ru": "Мой коллега по работе — именно такой друг. Он редактор в газете.",
+          "emoji": "📰"
+        },
+        {
+          "ro": "Deseori am nevoie de ajutorul lui. El este un om bun la suflet.",
+          "ru": "Мне часто нужна его помощь. Он человек с добрым сердцем.",
+          "emoji": "🤝"
+        },
+        {
+          "ro": "În seara aceasta mergem cu soția la spectacolul «Îl caut pe prietenul meu».",
+          "ru": "Сегодня вечером мы с женой идём на спектакль «Ищу своего друга».",
+          "emoji": "🎭"
+        },
+        {
+          "ro": "Este un spectacol despre doi prieteni vechi.",
+          "ru": "Это спектакль о двух старых друзьях.",
+          "emoji": "👬"
+        },
+        {
+          "ro": "Stima lor este reciprocă. Fiecare îl ajută pe prietenul său.",
+          "ru": "Их уважение взаимно. Каждый помогает своему другу.",
+          "emoji": "🫶"
+        },
+        {
+          "ro": "Actorii sunt talentați, spectatorii apreciază mult spectacolul.",
+          "ru": "Актёры талантливые, зрители высоко ценят спектакль.",
+          "emoji": "🌟"
+        },
+        {
+          "ro": "Ei îi aplaudă pe actori și pe regizor.",
+          "ru": "Они аплодируют актёрам и режиссёру.",
+          "emoji": "👏"
+        }
+      ],
+      "questions": [
+        {
+          "id": "story_lectia_16_q1",
+          "question_ru": "Кем работает друг рассказчика?",
+          "options": [
+            "Менеджером",
+            "Редактором газеты",
+            "Актёром",
+            "Режиссёром"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«Este redactor la un ziar»."
+        },
+        {
+          "id": "story_lectia_16_q2",
+          "question_ru": "Куда рассказчик идёт сегодня вечером?",
+          "options": [
+            "В кино",
+            "На спектакль с женой",
+            "К другу в гости",
+            "В редакцию"
+          ],
+          "correct_index": 1,
+          "explanation_ru": "«mergem cu soția la spectacolul…»."
+        },
+        {
+          "id": "story_lectia_16_q3",
+          "question_ru": "О чём спектакль?",
+          "options": [
+            "О работе в газете",
+            "О путешествии",
+            "О двух старых друзьях",
+            "О семье"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«despre doi prieteni vechi»."
+        },
+        {
+          "id": "story_lectia_16_q4",
+          "question_ru": "Каково уважение героев друг к другу?",
+          "options": [
+            "Слабое",
+            "Одностороннее",
+            "Взаимное",
+            "Фальшивое"
+          ],
+          "correct_index": 2,
+          "explanation_ru": "«Stima lor este reciprocă»."
+        }
+      ]
+    }
+  ],
+  "phrase_chains": []
+}

@@ -13,6 +13,8 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.*
 
+private const val TEXTBOOK_PACK_ASSET = "textbook_course.json"
+
 class RomanianRepository(private val context: Context) {
     private val db = AppDatabase.getInstance(context)
     private val dao = db.progressDao()
@@ -762,6 +764,7 @@ class RomanianRepository(private val context: Context) {
 
     private suspend fun loadNaturalCourseAndMetrics() = withContext(Dispatchers.IO) {
         val basePack = loadBuiltInNaturalPack()
+        val textbookPack = loadBuiltInNaturalPack(TEXTBOOK_PACK_ASSET)
         val imported = dao.getImportedPacks()
         _importedPacks.value = imported
 
@@ -770,6 +773,13 @@ class RomanianRepository(private val context: Context) {
         val chainsMap = linkedMapOf<String, PhraseChain>()
 
         basePack?.let { pack ->
+            pack.lessons.forEach { lessonsMap[it.lessonId] = it }
+            pack.stories.forEach { storiesMap[it.storyId] = it }
+            pack.phraseChains.forEach { chainsMap[it.chainId] = it }
+        }
+
+        // Built-in textbook lessons («Limba – mijloc de integrare socială», Lecția 3–16)
+        textbookPack?.let { pack ->
             pack.lessons.forEach { lessonsMap[it.lessonId] = it }
             pack.stories.forEach { storiesMap[it.storyId] = it }
             pack.phraseChains.forEach { chainsMap[it.chainId] = it }
@@ -883,9 +893,9 @@ class RomanianRepository(private val context: Context) {
         refreshNaturalMetricsFromDb()
     }
 
-    private fun loadBuiltInNaturalPack(): NaturalCoursePack? {
+    private fun loadBuiltInNaturalPack(assetName: String = "natural_course.json"): NaturalCoursePack? {
         return try {
-            val jsonStr = context.assets.open("natural_course.json").bufferedReader().use { it.readText() }
+            val jsonStr = context.assets.open(assetName).bufferedReader().use { it.readText() }
             when (val res = NaturalCourseParser.parseAndValidate(jsonStr)) {
                 is PackValidationResult.Valid -> res.pack
                 is PackValidationResult.Invalid -> null
