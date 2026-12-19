@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.PetSpecies
 import com.aistudio.romaniandaily.data.model.PetState
+import com.aistudio.romaniandaily.data.model.Phrase
 import com.aistudio.romaniandaily.data.model.Word
 import com.aistudio.romaniandaily.ui.components.AppCard
 import com.aistudio.romaniandaily.ui.components.DailySteps
@@ -60,6 +61,7 @@ import com.aistudio.romaniandaily.ui.theme.*
 fun HomeScreen(
     currentDay: Int,
     dailyWords: List<Word>,
+    dailyPhrases: List<Phrase> = emptyList(),
     allWordsCount: Int,
     learnedCount: Int,
     dueSrsCount: Int,
@@ -86,6 +88,7 @@ fun HomeScreen(
         HeroCard(
             currentDay = currentDay,
             totalDays = allDays.size,
+            dailyPhrasesCount = dailyPhrases.size,
             allWordsCount = allWordsCount,
             learnedCount = learnedCount,
             onStartDay = onStartDay
@@ -165,6 +168,36 @@ fun HomeScreen(
             }
         }
 
+        // Фразы дня
+        if (dailyPhrases.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    SectionLabel("Фразы дня (${dailyPhrases.size})")
+                    Text(
+                        text = "Все фразы",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable { onNavigate("phrases") }
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(end = 4.dp)
+                ) {
+                    items(dailyPhrases, key = { it.id }) { phrase ->
+                        PhraseChip(phrase = phrase, onClick = { onSpeak(phrase.ro) })
+                    }
+                }
+            }
+        }
+
         // Разделы
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionLabel("Разделы")
@@ -207,6 +240,7 @@ fun HomeScreen(
 private fun HeroCard(
     currentDay: Int,
     totalDays: Int,
+    dailyPhrasesCount: Int,
     allWordsCount: Int,
     learnedCount: Int,
     onStartDay: () -> Unit
@@ -256,7 +290,11 @@ private fun HeroCard(
                         color = onHero
                     )
                     Text(
-                        text = "из $totalDays · 10 слов · ${DailySteps.size} этапов",
+                        text = buildString {
+                            append("из $totalDays · 10 слов")
+                            if (dailyPhrasesCount > 0) append(" · $dailyPhrasesCount фр.")
+                            append(" · ${DailySteps.size} этапов")
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = onHero.copy(alpha = 0.75f)
                     )
@@ -468,6 +506,33 @@ private fun WordChip(word: Word, onClick: () -> Unit = {}) {
             )
             Text(
                 text = word.translation,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+@Composable
+private fun PhraseChip(phrase: Phrase, onClick: () -> Unit = {}) {
+    AppCard(shape = RoundedCornerShape(16.dp), onClick = onClick) {
+        Column(
+            modifier = Modifier
+                .widthIn(min = 140.dp, max = 230.dp)
+                .padding(horizontal = 14.dp, vertical = 10.dp)
+        ) {
+            Text(
+                text = phrase.ro,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = phrase.ru,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,

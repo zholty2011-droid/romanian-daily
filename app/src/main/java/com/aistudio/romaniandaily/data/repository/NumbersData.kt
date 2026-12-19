@@ -58,4 +58,16 @@ object NumbersData {
         NumberItem("500 lei", "cinci sute de lei", "500 леев", "чинчь суте де лей", "prices"),
         NumberItem("1 000 lei", "o mie de lei", "1 000 леев", "о мие де лей", "prices")
     )
+
+    fun getItemsForDay(day: Int): List<NumberItem> {
+        val d = (day - 1).coerceAtLeast(0)
+        fun pickTwo(list: List<NumberItem>): List<NumberItem> {
+            if (list.isEmpty()) return emptyList()
+            if (list.size == 1) return list
+            val first = list[(d * 2) % list.size]
+            val second = list[(d * 2 + 1) % list.size]
+            return if (first.digits == second.digits) listOf(first) else listOf(first, second)
+        }
+        return pickTwo(numbersList) + pickTwo(timeList) + pickTwo(pricesList)
+    }
 }

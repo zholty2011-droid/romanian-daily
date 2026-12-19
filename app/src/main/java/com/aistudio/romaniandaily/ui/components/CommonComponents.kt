@@ -261,7 +261,8 @@ fun AppBottomNavigation(
 // ---------------------------------------------------------------------------
 
 val DailySteps = listOf(
-    "Слова", "Письмо", "Грамматика", "Глагол", "Аудирование", "Конструктор", "Диалог", "Предложения"
+    "Слова", "Письмо", "Грамматика", "Глагол", "Числа",
+    "Аудирование", "Конструктор", "Диалог", "Фразы", "Natural", "Предложения"
 )
 
 @Composable
@@ -596,8 +597,6 @@ fun LetterPad(
     onBackspace: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val diacritics = listOf("ă", "â", "î", "ș", "ț")
-
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -631,23 +630,6 @@ fun LetterPad(
 
         if (bankLetters.isNotEmpty()) {
             OptFlowRow(letters = bankLetters, onSelect = onLetterClick)
-        }
-
-        // Диакритика
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            diacritics.forEach { ch ->
-                PadKey(
-                    text = ch,
-                    background = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.size(46.dp),
-                    onClick = { onLetterClick(ch) }
-                )
-            }
         }
 
         // Пробел и удаление
@@ -831,6 +813,7 @@ fun WordFormsPanel(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (forms.kind == "verb") return
     // Прилагательные: полная таблица — 3 рода × 2 числа, с артиклем и без
     if (forms.kind == "adj") {
         val full = AdjectiveFullForms.get(forms.singular)
@@ -1090,6 +1073,7 @@ fun WordFormsInlineBar(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (forms.kind == "verb") return
     val scheme = MaterialTheme.colorScheme
     val items = buildList {
         add(forms.sgLabel to forms.singular)
@@ -1196,6 +1180,7 @@ fun DeclinedSentencesSection(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    if (forms?.kind == "verb") return
     val declinedExamples = androidx.compose.runtime.remember(word, forms) {
         RomanianWordForms.getDeclinedSentenceExamples(word, forms)
     }
@@ -1258,7 +1243,7 @@ fun SentenceWordFormsSection(
     sentence: String,
     onSpeak: (String) -> Unit,
     excludeWordForms: WordForms? = null,
-    includeVerbs: Boolean = true,
+    includeVerbs: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val extracted = androidx.compose.runtime.remember(sentence, excludeWordForms, includeVerbs) {

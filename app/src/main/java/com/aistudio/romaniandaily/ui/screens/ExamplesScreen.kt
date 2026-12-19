@@ -183,7 +183,8 @@ fun ExamplesScreen(
                     }
 
                     val isRomanian = !item.word.id.startsWith("en-") && !item.word.id.startsWith("de-")
-                    val wordForms = item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null
+                    val wordForms = (item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null)
+                        ?.takeIf { it.kind != "verb" }
                     if (showWordForms && wordForms != null) {
                         Spacer(modifier = Modifier.height(12.dp))
                         WordFormsPanel(
@@ -196,7 +197,8 @@ fun ExamplesScreen(
                         SentenceWordFormsSection(
                             sentence = ex.ro,
                             onSpeak = onSpeak,
-                            excludeWordForms = wordForms
+                            excludeWordForms = wordForms,
+                            includeVerbs = false
                         )
                         Spacer(modifier = Modifier.height(12.dp))
                         DeclinedSentencesSection(

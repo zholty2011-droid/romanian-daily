@@ -32,6 +32,7 @@ fun DialogsScreen(
     onBack: () -> Unit,
     initialScenarioId: String? = null,
     onFinish: (() -> Unit)? = null,
+    onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Далее: Предложения",
     modifier: Modifier = Modifier
 ) {
@@ -43,9 +44,12 @@ fun DialogsScreen(
             .fillMaxSize()
             .padding(18.dp)
     ) {
-        TopBackButton(onBack = {
-            if (scenario != null && initialScenarioId == null) selectedScenarioId = null else onBack()
-        })
+        TopBackButton(
+            onBack = {
+                if (scenario != null && initialScenarioId == null) selectedScenarioId = null else onBack()
+            },
+            onSkip = onSkipStep
+        )
 
         Spacer(modifier = Modifier.height(6.dp))
 
@@ -88,7 +92,8 @@ fun DialogsScreen(
                     onClick = onFinish,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
+                        .height(52.dp)
+                        .testTag("btn_dialog_finish"),
                     shape = CircleShape
                 ) {
                     Text(finishButtonText, fontSize = 16.sp, fontWeight = FontWeight.Bold)

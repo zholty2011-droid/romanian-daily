@@ -47,16 +47,32 @@ fun ListeningScreen(
     finishButtonText: String = "Вернуться в меню",
     maxQuestions: Int = 18,
     prioritizeFirst: Boolean = false,
+    distractorPool: List<Word> = emptyList(),
     modifier: Modifier = Modifier
 ) {
-    val items = remember(wordsPool, maxQuestions, prioritizeFirst) {
-        val questions = if (prioritizeFirst) {
-            wordsPool.take(maxQuestions).shuffled()
+    val items = remember(wordsPool, maxQuestions, prioritizeFirst, distractorPool) {
+        val base = wordsPool.distinctBy { it.id }
+        val questions = if (base.isEmpty()) {
+            emptyList()
+        } else if (base.size >= maxQuestions) {
+            if (prioritizeFirst) base.take(maxQuestions).shuffled()
+            else base.shuffled().take(maxQuestions)
         } else {
-            wordsPool.shuffled().take(maxQuestions)
+            val repeated = mutableListOf<Word>()
+            while (repeated.size < maxQuestions) {
+                val batch = base.shuffled()
+                for (w in batch) {
+                    if (repeated.size >= maxQuestions) break
+                    if (repeated.lastOrNull()?.id != w.id || base.size == 1) {
+                        repeated.add(w)
+                    }
+                }
+            }
+            repeated
         }
+        val optionSource = if (base.size >= 4) base else (base + distractorPool).distinctBy { it.id }
         questions.map { target ->
-            val wrong = wordsPool.filter { it.id != target.id }.shuffled().take(3)
+            val wrong = optionSource.filter { it.id != target.id }.shuffled().take(3)
             val allOptions = (wrong + target).shuffled()
             ListeningQuizItem(word = target, options = allOptions)
         }
@@ -218,7 +234,8 @@ fun ListeningScreen(
                             )
                         }
                         val isRomanian = !item.word.id.startsWith("en-") && !item.word.id.startsWith("de-")
-                        val wordForms = item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null
+                        val wordForms = (item.word.forms ?: if (isRomanian) RomanianWordForms.getForms(item.word.word) else null)
+                            ?.takeIf { it.kind != "verb" }
                         if (wordForms != null) {
                             Spacer(modifier = Modifier.height(10.dp))
                             WordFormsInlineBar(

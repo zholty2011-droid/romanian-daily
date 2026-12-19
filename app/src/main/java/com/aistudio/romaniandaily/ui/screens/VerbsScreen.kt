@@ -37,7 +37,9 @@ import com.aistudio.romaniandaily.data.model.VerbTense
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.components.VerbWriteDrill
+import com.aistudio.romaniandaily.ui.components.VerbWriteDrillActionDock
 import com.aistudio.romaniandaily.ui.components.VerbWriteTask
+import com.aistudio.romaniandaily.ui.components.rememberVerbWriteDrillState
 import com.aistudio.romaniandaily.ui.theme.*
 import kotlin.random.Random
 
@@ -728,6 +730,15 @@ fun VerbsScreen(
         } else {
             // Письмо: набрать форму глагола по памяти
             val writeScroll = rememberScrollState()
+            val writePronouns = remember(currentLanguage) { VerbsData.getPronouns(currentLanguage) }
+            val writeDrillState = rememberVerbWriteDrillState(
+                tasks = writeTasks,
+                pronouns = writePronouns,
+                onSpeak = onSpeak
+            )
+            LaunchedEffect(writeDrillState.index) {
+                writeScroll.scrollTo(0)
+            }
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -750,14 +761,19 @@ fun VerbsScreen(
                     label = { Text("Только невыученные (${allVerbsCount - learnedCount})", fontSize = 11.sp) }
                 )
                 VerbWriteDrill(
-                    tasks = writeTasks,
-                    pronouns = VerbsData.getPronouns(currentLanguage),
+                    state = writeDrillState,
                     onSpeak = onSpeak,
                     onRestart = { writeSeed++ },
-                    showVerbName = true
+                    showVerbName = true,
+                    showInlineActionDock = false
                 )
                 Spacer(modifier = Modifier.height(12.dp))
             }
+            Spacer(modifier = Modifier.height(8.dp))
+            VerbWriteDrillActionDock(
+                state = writeDrillState,
+                onRestart = { writeSeed++ }
+            )
         }
     }
 }

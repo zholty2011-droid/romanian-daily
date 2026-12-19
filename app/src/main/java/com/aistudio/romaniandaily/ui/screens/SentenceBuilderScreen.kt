@@ -33,7 +33,8 @@ data class SentencePuzzle(
     val sentenceRo: String,
     val translationRu: String,
     val transcription: String = "",
-    val words: List<String>
+    val words: List<String>,
+    val sourceWordLabel: String = ""
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -48,28 +49,42 @@ fun SentenceBuilderScreen(
     stepTitle: String? = null,
     finishButtonText: String = "Вернуться в меню",
     maxPuzzles: Int = 10,
+    extraKnownTokens: Set<String> = emptySet(),
     modifier: Modifier = Modifier
 ) {
-    // Generate puzzles from word examples
-    val puzzles = remember(wordsPool, maxPuzzles) {
-        val list = mutableListOf<SentencePuzzle>()
+    // Generate puzzles strictly from wordsPool examples, preferring phrases built from the day's words
+    val puzzles = remember(wordsPool, maxPuzzles, extraKnownTokens) {
+        val knownTokens = buildSet {
+            addAll(extraKnownTokens.map { it.lowercase() })
+            wordsPool.forEach { w ->
+                w.word.lowercase()
+                    .replace(Regex("[.,!?:;\"'«»]"), " ")
+                    .split(Regex("\\s+"))
+                    .filter { it.isNotBlank() }
+                    .forEach { add(it) }
+            }
+        }
+        val scored = mutableListOf<Pair<Int, SentencePuzzle>>()
+        val seenSentences = HashSet<String>()
         wordsPool.forEach { word ->
             word.examples.forEach { ex ->
                 val cleanRo = ex.ro.trim().replace(Regex("[.,!?:;\"'«»]"), "")
                 val tokens = cleanRo.split("\\s+".toRegex()).filter { it.isNotBlank() }.map { it.lowercase() }
-                if (tokens.size in 3..8) {
-                    list.add(
-                        SentencePuzzle(
+                if (tokens.size in 2..6 && seenSentences.add(cleanRo.lowercase())) {
+                    val unknownCount = tokens.count { it !in knownTokens }
+                    scored.add(
+                        (unknownCount * 10 + tokens.size) to SentencePuzzle(
                             sentenceRo = ex.ro.trim(),
                             translationRu = ex.ru.trim(),
                             transcription = ex.transcription,
-                            words = tokens
+                            words = tokens,
+                            sourceWordLabel = "${word.word} — ${word.translation}"
                         )
                     )
                 }
             }
         }
-        if (list.isEmpty()) {
+        if (scored.isEmpty()) {
             listOf(
                 SentencePuzzle("Bună ziua, cum sunteți?", "Добрый день, как вы поживаете?", "Бунэ зиуа, кум сунтець?", listOf("bună", "ziua", "cum", "sunteți")),
                 SentencePuzzle("O cafea vă rog frumos", "Кофе, пожалуйста", "О кафеа вэ рог фрумос", listOf("o", "cafea", "vă", "rog", "frumos")),
@@ -77,7 +92,11 @@ fun SentenceBuilderScreen(
                 SentencePuzzle("Eu învăț limba română zilnic", "Я учу румынский язык ежедневно", "Еу ынвэц лимба ромынэ зилник", listOf("eu", "învăț", "limba", "română", "zilnic"))
             )
         } else {
-            list.shuffled().take(maxPuzzles)
+            scored.sortedBy { it.first }
+                .take((maxPuzzles * 2).coerceAtLeast(maxPuzzles))
+                .map { it.second }
+                .shuffled()
+                .take(maxPuzzles)
         }
     }
 
@@ -240,6 +259,15 @@ fun SentenceBuilderScreen(
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, fontWeight = FontWeight.Bold),
                         color = MaterialTheme.colorScheme.onSurface
                     )
+                    if (puzzle.sourceWordLabel.isNotEmpty()) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "Слово дня: ${puzzle.sourceWordLabel}",
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     if (isChecked) {
                         Spacer(modifier = Modifier.height(8.dp))
                         Row(

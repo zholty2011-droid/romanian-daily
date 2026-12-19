@@ -42,35 +42,60 @@ fun NaturalLessonScreen(
     onRecordAttempt: (skill: SkillType, itemId: String, isCorrect: Boolean, contextTag: String) -> Unit,
     onSaveProgress: (lessonId: String, completedSteps: Int, totalSteps: Int, isCompleted: Boolean, scorePct: Int) -> Unit,
     onBack: () -> Unit,
+    stepTitlePrefix: String? = null,
+    onFinishStep: (() -> Unit)? = null,
+    onSkipStep: (() -> Unit)? = null,
+    finishButtonText: String = "Вернуться к урокам",
     modifier: Modifier = Modifier
 ) {
     val steps = lesson.steps
     if (steps.isEmpty()) {
-        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text("В этом уроке пока нет шагов.")
+        Column(
+            modifier = modifier
+                .fillMaxSize()
+                .padding(18.dp),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            TopBackButton(onBack = onBack, onSkip = onSkipStep)
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("В этом уроке пока нет шагов.")
+                Button(
+                    onClick = { onFinishStep?.invoke() ?: onBack() },
+                    shape = CircleShape,
+                    modifier = Modifier.height(48.dp)
+                ) {
+                    Text(if (onFinishStep != null) finishButtonText else "Назад")
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
         }
         return
     }
 
-    var currentIndex by remember(lesson.lessonId) { mutableIntStateOf(0) }
-    var isLessonFinished by remember(lesson.lessonId) { mutableStateOf(false) }
-    var finishedEarly by remember(lesson.lessonId) { mutableStateOf(false) }
-    var autoPlayAudio by remember(lesson.lessonId) { mutableStateOf(true) }
-    var showTranslation by remember(lesson.lessonId, currentIndex) { mutableStateOf(false) }
-    var showGrammarNote by remember(lesson.lessonId, currentIndex) { mutableStateOf(false) }
-    var showFullStoryLines by remember(lesson.lessonId, currentIndex) { mutableStateOf(false) }
+    val lessonKey = "${lesson.lessonId}_${steps.firstOrNull()?.stepId ?: ""}_${steps.size}"
+    var currentIndex by remember(lessonKey) { mutableIntStateOf(0) }
+    var isLessonFinished by remember(lessonKey) { mutableStateOf(false) }
+    var finishedEarly by remember(lessonKey) { mutableStateOf(false) }
+    var autoPlayAudio by remember(lessonKey) { mutableStateOf(true) }
+    var showTranslation by remember(lessonKey, currentIndex) { mutableStateOf(false) }
+    var showGrammarNote by remember(lessonKey, currentIndex) { mutableStateOf(false) }
+    var showFullStoryLines by remember(lessonKey, currentIndex) { mutableStateOf(false) }
 
-    var selectedOptionId by remember(lesson.lessonId, currentIndex) { mutableStateOf<String?>(null) }
-    var optionWasCorrect by remember(lesson.lessonId, currentIndex) { mutableStateOf<Boolean?>(null) }
-    var oralPracticed by remember(lesson.lessonId, currentIndex) { mutableStateOf(false) }
-    var selectedStoryAnswers by remember(lesson.lessonId, currentIndex) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
+    var selectedOptionId by remember(lessonKey, currentIndex) { mutableStateOf<String?>(null) }
+    var optionWasCorrect by remember(lessonKey, currentIndex) { mutableStateOf<Boolean?>(null) }
+    var oralPracticed by remember(lessonKey, currentIndex) { mutableStateOf(false) }
+    var selectedStoryAnswers by remember(lessonKey, currentIndex) { mutableStateOf<Map<Int, Int>>(emptyMap()) }
 
-    var interactiveTotal by remember(lesson.lessonId) { mutableIntStateOf(0) }
-    var interactiveCorrect by remember(lesson.lessonId) { mutableIntStateOf(0) }
+    var interactiveTotal by remember(lessonKey) { mutableIntStateOf(0) }
+    var interactiveCorrect by remember(lessonKey) { mutableIntStateOf(0) }
 
     val scrollState = rememberScrollState()
 
-    LaunchedEffect(lesson.lessonId, currentIndex, autoPlayAudio, isLessonFinished) {
+    LaunchedEffect(lessonKey, currentIndex, autoPlayAudio, isLessonFinished) {
         if (autoPlayAudio && !isLessonFinished && currentIndex in steps.indices) {
             onSpeakNormal(steps[currentIndex].romanianText)
         }
@@ -108,17 +133,21 @@ fun NaturalLessonScreen(
             Text(text = if (finishedEarly) "🌿" else "🎉", fontSize = 48.sp)
             Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = if (finishedEarly) "Занятие завершено раньше" else "Урок ${lesson.lessonId} пройден!",
+                text = when {
+                    onFinishStep != null -> "Этап Natural пройден!"
+                    finishedEarly -> "Занятие завершено раньше"
+                    else -> "Урок ${lesson.lessonId} пройден!"
+                },
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = if (finishedEarly) {
-                    "Прогресс сохранён без штрафов. Вы можете продолжить в удобное время."
-                } else {
-                    "Отличная работа! Материал добавлен в расписание интервального повторения."
+                text = when {
+                    onFinishStep != null -> "Вы изучили блок ${lesson.lessonId}: «${lesson.title}» (${steps.size} шагов)."
+                    finishedEarly -> "Прогресс сохранён без штрафов. Вы можете продолжить в удобное время."
+                    else -> "Отличная работа! Материал добавлен в расписание интервального повторения."
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -126,7 +155,7 @@ fun NaturalLessonScreen(
             )
             Spacer(modifier = Modifier.height(24.dp))
             Button(
-                onClick = onBack,
+                onClick = { onFinishStep?.invoke() ?: onBack() },
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = QuizletBlue),
                 modifier = Modifier
@@ -134,7 +163,7 @@ fun NaturalLessonScreen(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("btn_lesson_done_back")
             ) {
-                Text("Вернуться к урокам", fontWeight = FontWeight.Bold)
+                Text(finishButtonText, fontWeight = FontWeight.Bold)
             }
         }
         return
@@ -153,9 +182,9 @@ fun NaturalLessonScreen(
     ) {
         TopBackButton(
             onBack = onBack,
-            title = "${lesson.lessonId} • Шаг ${currentIndex + 1}/${steps.size}",
-            onSkip = { completeAndExit(early = true) },
-            skipText = "Завершить раньше"
+            title = "${stepTitlePrefix ?: lesson.lessonId} • Шаг ${currentIndex + 1}/${steps.size}",
+            onSkip = onSkipStep ?: { completeAndExit(early = true) },
+            skipText = if (onSkipStep != null) "Пропустить" else "Завершить раньше"
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -277,7 +306,7 @@ fun NaturalLessonScreen(
                 )
 
                 val stepNounForms = remember(step.romanianText) {
-                    RomanianWordForms.getForms(step.romanianText)
+                    RomanianWordForms.getForms(step.romanianText)?.takeIf { it.kind != "verb" }
                 }
                 if (stepNounForms != null) {
                     WordFormsPanel(
@@ -287,7 +316,8 @@ fun NaturalLessonScreen(
                 } else {
                     SentenceWordFormsSection(
                         sentence = step.romanianText,
-                        onSpeak = onSpeakNormal
+                        onSpeak = onSpeakNormal,
+                        includeVerbs = false
                     )
                 }
 

@@ -100,7 +100,7 @@ fun WriteScreen(
             )
             Spacer(modifier = Modifier.height(12.dp))
             Text(
-                text = "Вы отработали ${tasks.size} слов, глаголов и их склонений.",
+                text = "Вы отработали ${tasks.size} слов и форм существительных и прилагательных.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -149,7 +149,7 @@ fun WriteScreen(
     val bankLetters = remember(currentIndex, target, isWriteRussian) {
         val chars = target.filter { it.isLetter() }.map { it.toString() }.toMutableList()
         val extra = if (isWriteRussian) listOf("а", "о", "е", "и", "т", "н", "с", "р")
-        else listOf("a", "e", "i", "o", "u", "r", "s", "t", "ă", "î")
+        else listOf("a", "e", "i", "o", "u", "r", "s", "t", "ă", "â", "î", "ș", "ț")
         chars.addAll(extra.shuffled().take(4))
         chars.shuffled()
     }
@@ -279,7 +279,8 @@ fun WriteScreen(
 
                     val isRomanian = currentLanguage == AppLanguage.ROMANIAN &&
                         !word.id.startsWith("en-") && !word.id.startsWith("de-")
-                    val wordForms = task.forms ?: if (isRomanian) RomanianWordForms.getForms(word.word) else null
+                    val wordForms = (task.forms ?: if (isRomanian) RomanianWordForms.getForms(word.word) else null)
+                        ?.takeIf { it.kind != "verb" }
                     if (isRomanian && wordForms != null) {
                         if (!isWriteRussian && !isChecked && !showDeclensionHelp) {
                             Spacer(modifier = Modifier.height(8.dp))
@@ -460,7 +461,8 @@ private fun buildWriteTasks(
         return topicPool.take(targetCount).shuffled().mapIndexed { idx, w ->
             val target = if (isWriteRussian) w.translation.trim().lowercase() else w.word.trim().lowercase()
             val prompt = if (isWriteRussian) w.word else w.translation
-            val wf = w.forms ?: if (currentLanguage == AppLanguage.ROMANIAN) RomanianWordForms.getForms(w.word) else null
+            val wf = (w.forms ?: if (currentLanguage == AppLanguage.ROMANIAN) RomanianWordForms.getForms(w.word) else null)
+                ?.takeIf { it.kind != "verb" }
             WriteTask(
                 id = "${w.id}_$idx",
                 sourceWord = w,
@@ -515,7 +517,7 @@ private fun buildWriteTasks(
                 target = inf,
                 acceptedAnswers = listOf(inf),
                 speakText = inf,
-                forms = wf
+                forms = null
             )
         )
 
@@ -731,7 +733,7 @@ private fun addWordFormVerbBundle(
             target = base,
             acceptedAnswers = listOf(base),
             speakText = w.word,
-            forms = wf
+            forms = null
         )
     )
 

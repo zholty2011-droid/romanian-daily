@@ -50,39 +50,149 @@ fun verbTasksForTense(verb: VerbConjugation, tense: VerbTense): List<VerbWriteTa
         .filter { it.form.isNotBlank() }
         .shuffled()
 
-/**
- * Письменная тренировка спряжения: показывается лицо и время, ответ набирается
- * буквами (как на этапе «Письмо») или с клавиатуры, затем «Проверить».
- */
+@Stable
+class VerbWriteDrillState(
+    val tasks: List<VerbWriteTask>,
+    val pronouns: List<String>,
+    private val onSpeakProvider: () -> (String) -> Unit,
+    private val onFinishedProvider: () -> (correct: Int, total: Int) -> Unit
+) {
+    var index by mutableIntStateOf(0)
+    var userText by mutableStateOf("")
+    var checked by mutableStateOf(false)
+    var success by mutableStateOf(false)
+    var hint by mutableIntStateOf(0)
+    var correctCount by mutableIntStateOf(0)
+    val mistakes = mutableStateListOf<String>()
+
+    val isFinished: Boolean get() = index >= tasks.size
+    val currentTask: VerbWriteTask? get() = tasks.getOrNull(index)
+    val canCheck: Boolean get() = !isFinished && !checked && userText.isNotBlank()
+    val isLastTask: Boolean get() = index == tasks.lastIndex
+
+    fun check() {
+        val task = currentTask ?: return
+        val pronoun = pronouns.getOrElse(task.person) { "" }
+        val target = task.form.split("/").first().trim()
+        val accepted = task.accepted(pronoun)
+        success = normalizeVerbAnswer(userText) in accepted
+        checked = true
+        if (success) {
+            correctCount++
+            onSpeakProvider().invoke("$pronoun $target")
+        } else {
+            mistakes.add("$pronoun ${task.form}")
+        }
+    }
+
+    fun next() {
+        index++
+        userText = ""
+        checked = false
+        success = false
+        hint = 0
+        if (index >= tasks.size) {
+            onFinishedProvider().invoke(correctCount, tasks.size)
+        }
+    }
+}
+
 @Composable
-fun VerbWriteDrill(
+fun rememberVerbWriteDrillState(
     tasks: List<VerbWriteTask>,
     pronouns: List<String>,
     onSpeak: (String) -> Unit,
-    onFinished: (correct: Int, total: Int) -> Unit = { _, _ -> },
+    onFinished: (correct: Int, total: Int) -> Unit = { _, _ -> }
+): VerbWriteDrillState {
+    val latestSpeak by rememberUpdatedState(onSpeak)
+    val latestFinished by rememberUpdatedState(onFinished)
+    return remember(tasks, pronouns) {
+        VerbWriteDrillState(
+            tasks = tasks,
+            pronouns = pronouns,
+            onSpeakProvider = { latestSpeak },
+            onFinishedProvider = { latestFinished }
+        )
+    }
+}
+
+/**
+ * Закреплённая нижняя панель с кнопками «Проверить» / «Далее».
+ */
+@Composable
+fun VerbWriteDrillActionDock(
+    state: VerbWriteDrillState,
     onRestart: (() -> Unit)? = null,
-    showVerbName: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    if (tasks.isEmpty()) return
+    if (state.tasks.isEmpty()) return
 
-    var index by remember(tasks) { mutableIntStateOf(0) }
-    var userText by remember(tasks) { mutableStateOf("") }
-    var checked by remember(tasks) { mutableStateOf(false) }
-    var success by remember(tasks) { mutableStateOf(false) }
-    var hint by remember(tasks) { mutableIntStateOf(0) }
-    var correctCount by remember(tasks) { mutableIntStateOf(0) }
-    val mistakes = remember(tasks) { mutableStateListOf<String>() }
+    if (state.isFinished) {
+        if (onRestart != null) {
+            OutlinedButton(
+                onClick = onRestart,
+                modifier = modifier.fillMaxWidth().height(50.dp).testTag("verb_write_restart"),
+                shape = CircleShape
+            ) {
+                Text("Ещё раз", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            }
+        }
+        return
+    }
+
+    if (!state.checked) {
+        Button(
+            onClick = { state.check() },
+            enabled = state.canCheck,
+            modifier = modifier.fillMaxWidth().height(50.dp).testTag("verb_write_check"),
+            shape = CircleShape
+        ) {
+            Text("Проверить", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        }
+    } else {
+        Button(
+            onClick = { state.next() },
+            modifier = modifier.fillMaxWidth().height(50.dp).testTag("verb_write_next"),
+            shape = CircleShape,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.onBackground,
+                contentColor = MaterialTheme.colorScheme.background
+            )
+        ) {
+            Text(
+                text = if (state.isLastTask) "Завершить" else "Далее",
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp
+            )
+        }
+    }
+}
+
+/**
+ * Письменная тренировка спряжения: показывается лицо и время, ответ набирается
+ * буквами или с клавиатуры, а кнопки «Проверить» / «Далее» можно закрепить внизу экрана.
+ */
+@Composable
+fun VerbWriteDrill(
+    state: VerbWriteDrillState,
+    onSpeak: (String) -> Unit,
+    onRestart: (() -> Unit)? = null,
+    showVerbName: Boolean = false,
+    showInlineActionDock: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    val tasks = state.tasks
+    if (tasks.isEmpty()) return
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        if (index >= tasks.size) {
+        if (state.isFinished) {
             // Итог
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = if (mistakes.isEmpty()) AppPalette.successContainer else MaterialTheme.colorScheme.surfaceVariant,
+                color = if (state.mistakes.isEmpty()) AppPalette.successContainer else MaterialTheme.colorScheme.surfaceVariant,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -90,39 +200,34 @@ fun VerbWriteDrill(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "Написано верно: $correctCount из ${tasks.size}",
+                        text = "Написано верно: ${state.correctCount} из ${tasks.size}",
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
-                        color = if (mistakes.isEmpty()) AppPalette.success else MaterialTheme.colorScheme.onSurface
+                        color = if (state.mistakes.isEmpty()) AppPalette.success else MaterialTheme.colorScheme.onSurface
                     )
-                    if (mistakes.isNotEmpty()) {
+                    if (state.mistakes.isNotEmpty()) {
                         Text(
-                            text = "Повторить: " + mistakes.joinToString(", "),
+                            text = "Повторить: " + state.mistakes.joinToString(", "),
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
             }
-            if (onRestart != null) {
-                OutlinedButton(
-                    onClick = onRestart,
-                    modifier = Modifier.fillMaxWidth().height(46.dp),
-                    shape = CircleShape
-                ) { Text("Ещё раз", fontWeight = FontWeight.Bold) }
+            if (showInlineActionDock && onRestart != null) {
+                VerbWriteDrillActionDock(state = state, onRestart = onRestart)
             }
             return@Column
         }
 
-        val task = tasks[index]
-        val pronoun = pronouns.getOrElse(task.person) { "" }
+        val task = state.currentTask ?: return@Column
+        val pronoun = state.pronouns.getOrElse(task.person) { "" }
         val pronounRu = VerbsData.pronounsRu.getOrElse(task.person) { "" }
         val target = task.form.split("/").first().trim()
-        val accepted = remember(task, pronoun) { task.accepted(pronoun) }
 
         val bankLetters = remember(task) {
             val chars = target.filter { it.isLetter() }.map { it.toString() }.toMutableList()
-            chars.addAll(listOf("a", "e", "i", "o", "u", "r", "s", "t", "ă", "î").shuffled().take(4))
+            chars.addAll(listOf("a", "e", "i", "o", "u", "r", "s", "t", "ă", "â", "î", "ș", "ț").shuffled().take(4))
             chars.shuffled()
         }
 
@@ -139,7 +244,7 @@ fun VerbWriteDrill(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "${index + 1}/${tasks.size} • ${task.tense.titleRo} (${task.tense.titleRu.lowercase()})",
+                    text = "${state.index + 1}/${tasks.size} • ${task.tense.titleRo} (${task.tense.titleRu.lowercase()})",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
@@ -163,9 +268,9 @@ fun VerbWriteDrill(
                     fontSize = 12.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                if (hint > 0 && !checked) {
+                if (state.hint > 0 && !state.checked) {
                     Text(
-                        text = "Подсказка: " + target.take(hint.coerceAtMost(target.length)) + "…",
+                        text = "Подсказка: " + target.take(state.hint.coerceAtMost(target.length)) + "…",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.secondary
@@ -175,23 +280,31 @@ fun VerbWriteDrill(
         }
 
         LetterPad(
-            currentText = userText,
+            currentText = state.userText,
             bankLetters = bankLetters,
-            onLetterClick = { ch -> if (!checked) userText += ch },
-            onSpaceClick = { if (!checked && userText.isNotEmpty() && !userText.endsWith(" ")) userText += " " },
-            onBackspace = { if (!checked && userText.isNotEmpty()) userText = userText.dropLast(1) }
+            onLetterClick = { ch -> if (!state.checked) state.userText += ch },
+            onSpaceClick = {
+                if (!state.checked && state.userText.isNotEmpty() && !state.userText.endsWith(" ")) {
+                    state.userText += " "
+                }
+            },
+            onBackspace = {
+                if (!state.checked && state.userText.isNotEmpty()) {
+                    state.userText = state.userText.dropLast(1)
+                }
+            }
         )
 
         OutlinedTextField(
-            value = userText,
-            onValueChange = { if (!checked) userText = it },
+            value = state.userText,
+            onValueChange = { if (!state.checked) state.userText = it },
             placeholder = { Text("Или введите с клавиатуры...") },
             modifier = Modifier.fillMaxWidth().testTag("verb_write_input"),
             singleLine = true,
-            enabled = !checked
+            enabled = !state.checked
         )
 
-        if (!checked && hint < 3) {
+        if (!state.checked && state.hint < 3) {
             Text(
                 text = "Ещё подсказка",
                 color = MaterialTheme.colorScheme.secondary,
@@ -199,15 +312,15 @@ fun VerbWriteDrill(
                 fontSize = 14.sp,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .clickable { hint++ }
+                    .clickable { state.hint++ }
                     .padding(8.dp)
             )
         }
 
-        if (checked) {
+        if (state.checked) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = if (success) AppPalette.successContainer else AppPalette.dangerContainer,
+                color = if (state.success) AppPalette.successContainer else AppPalette.dangerContainer,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -215,10 +328,10 @@ fun VerbWriteDrill(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = if (success) "Правильно! $pronoun ${task.form}"
+                        text = if (state.success) "Правильно! $pronoun ${task.form}"
                         else "Неверно. Правильно: $pronoun ${task.form}",
                         fontWeight = FontWeight.Bold,
-                        color = if (success) AppPalette.success else AppPalette.danger,
+                        color = if (state.success) AppPalette.success else AppPalette.danger,
                         fontSize = 15.sp,
                         modifier = Modifier.weight(1f)
                     )
@@ -227,45 +340,8 @@ fun VerbWriteDrill(
             }
         }
 
-        if (!checked) {
-            Button(
-                onClick = {
-                    success = normalizeVerbAnswer(userText) in accepted
-                    checked = true
-                    if (success) {
-                        correctCount++
-                        onSpeak("$pronoun $target")
-                    } else {
-                        mistakes.add("$pronoun ${task.form}")
-                    }
-                },
-                enabled = userText.isNotBlank(),
-                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("verb_write_check"),
-                shape = CircleShape
-            ) { Text("Проверить", fontWeight = FontWeight.Bold, fontSize = 16.sp) }
-        } else {
-            Button(
-                onClick = {
-                    index++
-                    userText = ""
-                    checked = false
-                    success = false
-                    hint = 0
-                    if (index >= tasks.size) onFinished(correctCount, tasks.size)
-                },
-                modifier = Modifier.fillMaxWidth().height(50.dp).testTag("verb_write_next"),
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.onBackground,
-                    contentColor = MaterialTheme.colorScheme.background
-                )
-            ) {
-                Text(
-                    text = if (index == tasks.size - 1) "Завершить" else "Далее",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
-                )
-            }
+        if (showInlineActionDock) {
+            VerbWriteDrillActionDock(state = state, onRestart = onRestart)
         }
     }
 }

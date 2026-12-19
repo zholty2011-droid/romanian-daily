@@ -28,6 +28,8 @@ import com.aistudio.romaniandaily.data.model.VerbTense
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.components.VerbWriteDrill
+import com.aistudio.romaniandaily.ui.components.VerbWriteDrillActionDock
+import com.aistudio.romaniandaily.ui.components.rememberVerbWriteDrillState
 import com.aistudio.romaniandaily.ui.components.verbTasksForTense
 import com.aistudio.romaniandaily.ui.theme.*
 
@@ -62,8 +64,19 @@ fun DailyVerbStepScreen(
     var drillActive by remember(verb, selectedTense) { mutableStateOf(false) }
     var drillDone by remember(verb, selectedTense, drillRound) { mutableStateOf(false) }
     val drillTasks = remember(verb, selectedTense, drillRound) { verbTasksForTense(verb, selectedTense) }
+    val drillState = rememberVerbWriteDrillState(
+        tasks = drillTasks,
+        pronouns = pronouns,
+        onSpeak = onSpeak,
+        onFinished = { _, _ -> drillDone = true }
+    )
 
     val scrollState = rememberScrollState()
+    LaunchedEffect(drillActive, drillState.index) {
+        if (drillActive) {
+            scrollState.scrollTo(0)
+        }
+    }
 
     Column(
         modifier = modifier
@@ -71,7 +84,14 @@ fun DailyVerbStepScreen(
             .padding(16.dp)
     ) {
         TopBackButton(
-            onBack = onBack,
+            onBack = {
+                if (drillActive && !drillDone) {
+                    drillActive = false
+                } else {
+                    onBack()
+                }
+            },
+            title = if (drillActive && !drillDone) "Письмо • ${selectedTense.titleRo}" else "",
             onSkip = onSkipStep
         )
 
@@ -84,51 +104,52 @@ fun DailyVerbStepScreen(
                 .verticalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            // Header
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        text = stepLabel,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        letterSpacing = 0.5.sp
-                    )
-                    Text(
-                        text = "Глагол дня: ${verb.infinitive}",
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                }
-
-                Surface(
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer
+            if (!drillActive || drillDone) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "⚡ Глагол дня",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                    )
-                }
-            }
+                    Column {
+                        Text(
+                            text = stepLabel,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            letterSpacing = 0.5.sp
+                        )
+                        Text(
+                            text = "Глагол дня: ${verb.infinitive}",
+                            fontSize = 20.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
 
-            // Hero Card for the Verb
-            Surface(
-                shape = RoundedCornerShape(18.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
-                shadowElevation = 1.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(modifier = Modifier.padding(14.dp)) {
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Text(
+                            text = "⚡ Глагол дня",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+
+                // Hero Card for the Verb
+                Surface(
+                    shape = RoundedCornerShape(18.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+                    shadowElevation = 1.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -200,13 +221,7 @@ fun DailyVerbStepScreen(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     // 2-Column Conjugation Grid (Left: 0,1,2 Singular, Right: 3,4,5 Plural)
-                    if (drillActive && !drillDone) {
-                        Text(
-                            text = "Таблица скрыта на время письма",
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    } else Row(
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
@@ -289,6 +304,7 @@ fun DailyVerbStepScreen(
                     }
                 }
             }
+            }
 
             // Письменная тренировка спряжения
             Surface(
@@ -301,12 +317,14 @@ fun DailyVerbStepScreen(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        text = "✍️ Напиши формы: ${selectedTense.titleRo} (${selectedTense.titleRu.lowercase()})",
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    if (!drillActive || drillDone) {
+                        Text(
+                            text = "✍️ Напиши формы: ${selectedTense.titleRo} (${selectedTense.titleRu.lowercase()})",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                     if (!drillActive) {
                         Text(
                             text = "Таблица спрячется — впиши все 6 форм по памяти. Время можно сменить вкладками выше.",
@@ -320,11 +338,11 @@ fun DailyVerbStepScreen(
                         ) { Text("Начать письмо", fontWeight = FontWeight.Bold) }
                     } else {
                         VerbWriteDrill(
-                            tasks = drillTasks,
-                            pronouns = pronouns,
+                            state = drillState,
                             onSpeak = onSpeak,
-                            onFinished = { _, _ -> drillDone = true },
-                            onRestart = { drillRound++ }
+                            onRestart = { drillRound++ },
+                            showVerbName = true,
+                            showInlineActionDock = false
                         )
                     }
                 }
@@ -333,16 +351,20 @@ fun DailyVerbStepScreen(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Continue Button
-        Button(
-            onClick = onFinishStep,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp)
-                .testTag("btn_daily_verb_finish"),
-            shape = CircleShape
-        ) {
-            Text(finishButtonText, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        if (drillActive && !drillDone) {
+            VerbWriteDrillActionDock(state = drillState)
+        } else {
+            // Continue Button
+            Button(
+                onClick = onFinishStep,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
+                    .testTag("btn_daily_verb_finish"),
+                shape = CircleShape
+            ) {
+                Text(finishButtonText, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            }
         }
     }
 }
