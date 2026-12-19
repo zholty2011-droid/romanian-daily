@@ -57,9 +57,9 @@ enum class LearningItemState(val key: String, val titleRu: String) {
 
 enum class NaturalStepType(val key: String, val badgeRu: String) {
     LISTEN_SCENE("listen_scene", "Слушать и понимать"),
-    TPR_ACTION("tpr_action", "Действие (TPR)"),
-    RECOGNIZE_CONTEXT("recognize", "Узнать в контексте"),
-    PHRASE_EXPANSION("phrase_expansion", "Рост фразы"),
+    TPR_ACTION("tpr_action", "Выбери действие"),
+    RECOGNIZE_CONTEXT("recognize", "Что это значит?"),
+    PHRASE_EXPANSION("phrase_expansion", "Фраза растёт"),
     STORY("story", "Мини-история"),
     SPEAK_REPEAT("repeat", "Повторение вслух");
 

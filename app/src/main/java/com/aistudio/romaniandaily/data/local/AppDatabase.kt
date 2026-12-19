@@ -100,7 +100,10 @@ abstract class AppDatabase : RoomDatabase() {
                     "romanian_daily.db"
                 )
                     .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
-                    .fallbackToDestructiveMigration()
+                    // Без fallbackToDestructiveMigration(): при новой версии схемы нужна явная
+                    // Migration, иначе Room упадёт при старте, а не сотрёт прогресс ученика молча.
+                    // Стирание разрешено только при откате на старую версию (бывает лишь при разработке).
+                    .fallbackToDestructiveMigrationOnDowngrade()
                     .build()
                 INSTANCE = instance
                 instance

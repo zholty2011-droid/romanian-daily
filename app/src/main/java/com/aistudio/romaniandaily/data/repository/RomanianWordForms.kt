@@ -1,6 +1,7 @@
 package com.aistudio.romaniandaily.data.repository
 
 import com.aistudio.romaniandaily.data.model.Example
+import com.aistudio.romaniandaily.data.model.NounFullForms
 import com.aistudio.romaniandaily.data.model.WordForms
 
 object RomanianWordForms {
@@ -456,7 +457,7 @@ object RomanianWordForms {
         "capitală" to f("capitală", "capitale", "capitala", "capitalele")
     )
 
-    private val otherWordFormsMap: Map<String, WordForms> = mapOf(
+    private val baseOtherWordFormsMap: Map<String, WordForms> = mapOf(
         // Adjectives (decline by gender, number, and definite article)
         "bun" to adj("bun", "bună", "buni", "bune", "bunul", "buna"),
         "ieftin" to adj("ieftin", "ieftină", "ieftini", "ieftine", "ieftinul", "ieftina"),
@@ -586,22 +587,55 @@ object RomanianWordForms {
         "zece" to pron("zece (10)", "zeci (десятки)", "al zecelea / a zecea", "числ.")
     )
 
+    // Любое прилагательное из AdjectiveFullForms узнаётся и склоняется,
+    // даже если его нет в списке выше: достаточно добавить его в один файл.
+    private val otherWordFormsMap: Map<String, WordForms> = baseOtherWordFormsMap +
+        AdjectiveFullForms.map
+            .filterKeys { it !in baseOtherWordFormsMap }
+            .mapValues { (_, a) -> adj(a.m.sg, a.f.sg, a.m.pl, a.f.pl, a.m.sgDef, a.f.sgDef) }
+
+    /**
+     * Косвенная форма женского рода в ед. ч. — та, что идёт после «unei»
+     * (unei case, unei stații, unei cărni). Обычно совпадает с мн. ч.,
+     * но не у слов с мн. ч. на -uri и не у неисчисляемых.
+     */
+    private val femObliqueOverrides = mapOf(
+        "carne" to "cărni",
+        "mâncare" to "mâncări",
+        "vreme" to "vremi",
+        "sare" to "sări",
+        "muzică" to "muzici",
+        "sănătate" to "sănătăți",
+        "securitate" to "securități"
+    )
+
+    private fun femObliqueSg(baseSg: String, plural: String?): String? {
+        femObliqueOverrides[baseSg]?.let { return it }
+        if (plural != null && !plural.endsWith("uri")) return plural
+        return when {
+            baseSg.endsWith("ie") -> baseSg.dropLast(1) + "i"
+            baseSg.endsWith("ă") -> baseSg.dropLast(1) + "e"
+            baseSg.endsWith("e") -> baseSg
+            else -> null
+        }
+    }
+
     fun getCaseDeclensions(forms: WordForms): Pair<String, String>? {
         if (forms.kind != "noun") return null
         val baseSg = forms.singular.removePrefix("un ").removePrefix("o ").trim()
         if (baseSg.isEmpty()) return null
+        // У сочетаний («apă plată») падеж меняет оба слова — правилами не выводится.
+        if (baseSg.contains(' ')) return null
         val isFem = forms.genderRu == "женский род"
         val hasPl = forms.plural.isNotEmpty() && !forms.plural.startsWith("—")
         val hasDefPl = forms.definitePl.isNotEmpty() && !forms.definitePl.startsWith("—")
 
         val genDatSg = if (isFem) {
+            val oblique = femObliqueSg(baseSg, forms.plural.trim().takeIf { hasPl })
             when {
-                hasPl && baseSg.endsWith("ie") && forms.plural.endsWith("ii") ->
-                    forms.plural.dropLast(1) + "ei"
-                hasPl -> forms.plural + "i"
-                baseSg.endsWith("ă") -> baseSg.dropLast(1) + "ei"
-                baseSg.endsWith("e") -> baseSg + "i"
-                else -> ""
+                oblique == null -> ""
+                oblique.endsWith("ii") -> oblique.dropLast(1) + "ei"
+                else -> oblique + "i"
             }
         } else {
             val defSg = forms.definiteSg.trim()
@@ -626,6 +660,43 @@ object RomanianWordForms {
 
         if (genDatSg.isEmpty() && genDatPl.isEmpty()) return null
         return genDatSg to genDatPl
+    }
+
+    /**
+     * Таблица существительного для этапа «Слова»: род, без артикля,
+     * неопределённый артикль (un / o → niște), определённый артикль
+     * и родительный/дательный падеж (unui / unei / unor и -ului / -ei / -lor).
+     */
+    fun getNounTable(forms: WordForms): NounFullForms? {
+        if (forms.kind != "noun") return null
+        val singular = forms.singular.trim()
+        val countable = singular.startsWith("un ") || singular.startsWith("o ")
+        val bareSg = singular.removePrefix("un ").removePrefix("o ").trim()
+        if (bareSg.isEmpty()) return null
+        fun real(s: String) = s.trim().takeIf { it.isNotEmpty() && !it.startsWith("—") }
+        val pl = real(forms.plural)
+        val isFem = forms.genderRu == "женский род"
+        val multiWord = bareSg.contains(' ')
+        val caseForms = getCaseDeclensions(forms)
+
+        val genIndefSg = when {
+            !countable || multiWord -> ""
+            isFem -> femObliqueSg(bareSg, pl?.takeIf { !it.contains(' ') })?.let { "unei $it" }.orEmpty()
+            else -> "unui $bareSg"
+        }
+        return NounFullForms(
+            genderRu = forms.genderRu,
+            bareSg = bareSg,
+            barePl = pl.orEmpty(),
+            indefSg = if (countable) singular else "",
+            indefPl = pl?.let { "niște $it" }.orEmpty(),
+            defSg = real(forms.definiteSg).orEmpty(),
+            defPl = real(forms.definitePl).orEmpty(),
+            genIndefSg = genIndefSg,
+            genIndefPl = if (pl != null && !multiWord) "unor $pl" else "",
+            genDefSg = caseForms?.first.orEmpty(),
+            genDefPl = caseForms?.second.orEmpty()
+        )
     }
 
     fun getDeclinedSentenceExamples(

@@ -49,7 +49,39 @@ object AdjectiveFullForms {
         "urât" to a("urât", "urâtă", "urâți", "urâte", "urâtul", "urâta", "urâții", "urâtele"),
         "tânăr" to a("tânăr", "tânără", "tineri", "tinere", "tânărul", "tânăra", "tinerii", "tinerele"),
         "bătrân" to a("bătrân", "bătrână", "bătrâni", "bătrâne", "bătrânul", "bătrâna", "bătrânii", "bătrânele"),
-        "supărat" to a("supărat", "supărată", "supărați", "supărate", "supăratul", "supărata", "supărații", "supăratele")
+        "supărat" to a("supărat", "supărată", "supărați", "supărate", "supăratul", "supărata", "supărații", "supăratele"),
+
+        // Частые прилагательные из примеров и диалогов
+        "liber" to a("liber", "liberă", "liberi", "libere", "liberul", "libera", "liberii", "liberele"),
+        "ocupat" to a("ocupat", "ocupată", "ocupați", "ocupate", "ocupatul", "ocupata", "ocupații", "ocupatele"),
+        "deschis" to a("deschis", "deschisă", "deschiși", "deschise", "deschisul", "deschisa", "deschișii", "deschisele"),
+        "închis" to a("închis", "închisă", "închiși", "închise", "închisul", "închisa", "închișii", "închisele"),
+        "greu" to a("greu", "grea", "grei", "grele", "greul", "greaua", "greii", "grelele"),
+        "ușor" to a("ușor", "ușoară", "ușori", "ușoare", "ușorul", "ușoara", "ușorii", "ușoarele"),
+        "important" to a("important", "importantă", "importanți", "importante", "importantul", "importanta", "importanții", "importantele"),
+        "interesant" to a("interesant", "interesantă", "interesanți", "interesante", "interesantul", "interesanta", "interesanții", "interesantele"),
+        "bolnav" to a("bolnav", "bolnavă", "bolnavi", "bolnave", "bolnavul", "bolnava", "bolnavii", "bolnavele"),
+        "sigur" to a("sigur", "sigură", "siguri", "sigure", "sigurul", "sigura", "sigurii", "sigurele"),
+        "simplu" to a("simplu", "simplă", "simpli", "simple", "simplul", "simpla", "simplii", "simplele"),
+        "corect" to a("corect", "corectă", "corecți", "corecte", "corectul", "corecta", "corecții", "corectele"),
+        "greșit" to a("greșit", "greșită", "greșiți", "greșite", "greșitul", "greșita", "greșiții", "greșitele"),
+        "rapid" to a("rapid", "rapidă", "rapizi", "rapide", "rapidul", "rapida", "rapizii", "rapidele"),
+        "rece" to a("rece", "rece", "reci", "reci", "recele", "recea", "recii", "recile"),
+        "fierbinte" to a("fierbinte", "fierbinte", "fierbinți", "fierbinți", "fierbintele", "fierbintea", "fierbinții", "fierbințile"),
+        "lung" to a("lung", "lungă", "lungi", "lungi", "lungul", "lunga", "lungii", "lungile"),
+        "scurt" to a("scurt", "scurtă", "scurți", "scurte", "scurtul", "scurta", "scurții", "scurtele"),
+        "înalt" to a("înalt", "înaltă", "înalți", "înalte", "înaltul", "înalta", "înalții", "înaltele"),
+        "plin" to a("plin", "plină", "plini", "pline", "plinul", "plina", "plinii", "plinele"),
+        "gol" to a("gol", "goală", "goi", "goale", "golul", "goala", "goii", "goalele"),
+        "gras" to a("gras", "grasă", "grași", "grase", "grasul", "grasa", "grașii", "grasele"),
+        "slab" to a("slab", "slabă", "slabi", "slabe", "slabul", "slaba", "slabii", "slabele"),
+        "drag" to a("drag", "dragă", "dragi", "dragi", "dragul", "draga", "dragii", "dragile"),
+        "alb" to a("alb", "albă", "albi", "albe", "albul", "alba", "albii", "albele"),
+        "negru" to a("negru", "neagră", "negri", "negre", "negrul", "neagra", "negrii", "negrele"),
+        "roșu" to a("roșu", "roșie", "roșii", "roșii", "roșul", "roșia", "roșiii", "roșiile"),
+        "verde" to a("verde", "verde", "verzi", "verzi", "verdele", "verdea", "verzii", "verzile"),
+        "albastru" to a("albastru", "albastră", "albaștri", "albastre", "albastrul", "albastra", "albaștrii", "albastrele"),
+        "galben" to a("galben", "galbenă", "galbeni", "galbene", "galbenul", "galbena", "galbenii", "galbenele")
     )
 
     /** Ищет по слову («bun») или по строке форм из WordForms («bun / bună»). */

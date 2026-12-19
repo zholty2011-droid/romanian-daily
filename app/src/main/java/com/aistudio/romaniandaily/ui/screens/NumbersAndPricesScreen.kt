@@ -42,13 +42,14 @@ fun NumbersAndPricesScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var selectedCategory by remember { mutableStateOf("numbers") } // "numbers", "time", "prices"
+    var selectedCategory by remember { mutableStateOf("numbers") } // "numbers", "time", "prices", "days"
     var isQuizMode by remember { mutableStateOf(false) }
 
     val currentItems = remember(selectedCategory) {
         when (selectedCategory) {
             "numbers" -> NumbersData.numbersList
             "time" -> NumbersData.timeList
+            "days" -> NumbersData.daysList
             else -> NumbersData.pricesList
         }
     }
@@ -138,7 +139,8 @@ fun NumbersAndPricesScreen(
             listOf(
                 Triple("numbers", "1️⃣ Числа", "0 – 1 000 000"),
                 Triple("time", "⏰ Время", "Cât e ceasul?"),
-                Triple("prices", "🏷️ Цены", "Cât costă?")
+                Triple("prices", "🏷️ Цены", "Cât costă?"),
+                Triple("days", "📅 Дни", "Ce zi e azi?")
             ).forEach { (cat, title, sub) ->
                 val isSelected = selectedCategory == cat
                 Surface(

@@ -125,7 +125,11 @@ data class DailyLessonStage(
     val icon: String
 )
 
-const val TOTAL_DAILY_STEPS = 13
+/** Этапов в ежедневном уроке. */
+const val TOTAL_DAILY_STEPS = 11
+
+/** Сколько этапов можно пропустить, чтобы день всё равно засчитался. */
+const val MAX_SKIPPED_DAILY_STEPS = 5
 
 val DAILY_LESSON_STAGES = listOf(
     DailyLessonStage(1, "Слова", "Новые слова", "📖"),
@@ -149,6 +153,25 @@ data class GenderForms(
     val sgDef: String,
     val pl: String,
     val plDef: String
+)
+
+/**
+ * Полные формы существительного: род, формы без артикля,
+ * с неопределённым (un / o, niște) и определённым артиклем,
+ * а также родительный/дательный падеж. Пустая строка — формы нет.
+ */
+data class NounFullForms(
+    val genderRu: String,
+    val bareSg: String,
+    val barePl: String,
+    val indefSg: String,
+    val indefPl: String,
+    val defSg: String,
+    val defPl: String,
+    val genIndefSg: String,
+    val genIndefPl: String,
+    val genDefSg: String,
+    val genDefPl: String
 )
 
 /** Полные формы прилагательного: мужской, женский и средний род. */

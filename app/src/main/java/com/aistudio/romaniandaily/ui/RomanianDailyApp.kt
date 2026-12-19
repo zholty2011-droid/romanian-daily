@@ -35,6 +35,10 @@ import com.aistudio.romaniandaily.data.model.*
 import com.aistudio.romaniandaily.data.repository.CitizenshipData
 import com.aistudio.romaniandaily.data.repository.RomanianRepository
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
+import com.aistudio.romaniandaily.data.repository.StudiedVocabulary
+import com.aistudio.romaniandaily.data.repository.DailyPlan
+import com.aistudio.romaniandaily.data.repository.NaturalThemes
+import com.aistudio.romaniandaily.ui.components.TtsVoiceBanner
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.AppBottomNavigation
 import com.aistudio.romaniandaily.ui.components.AppHeader
@@ -61,7 +65,8 @@ fun RomanianDailyApp(
 ) {
     val coroutineScope = rememberCoroutineScope()
 
-    var currentScreen by remember { mutableStateOf("home") }
+    // rememberSaveable — чтобы поворот экрана не выкидывал на главную посреди урока
+    var currentScreen by rememberSaveable { mutableStateOf("home") }
 
     // Repository states
     val currentLanguage by repository.currentLanguage.collectAsState()
@@ -106,58 +111,19 @@ fun RomanianDailyApp(
         repository.dueSrsWords().size
     }
 
-    val allDays = remember(words) {
-        words.map { it.day }.distinct().sorted().ifEmpty { listOf(1) }
-    }
+    val allDays = remember(words) { DailyPlan.courseDays(words) }
 
-    val dailyWords = remember(words, currentDay) {
-        words.filter { it.day == currentDay }.ifEmpty { words.take(10) }
-    }
+    val dailyWords = remember(words, currentDay) { DailyPlan.wordsForDay(words, currentDay) }
 
     val dailyPhrases = remember(phrases, currentDay, allDays) {
-        if (phrases.isEmpty()) {
-            emptyList()
-        } else {
-            val totalDays = allDays.size.coerceAtLeast(1)
-            val dayPos = allDays.indexOf(currentDay).let {
-                if (it >= 0) it else ((currentDay - 1).coerceAtLeast(0) % totalDays)
-            }
-            val startIdx = (dayPos * phrases.size) / totalDays
-            val endIdx = ((dayPos + 1) * phrases.size) / totalDays
-            if (endIdx > startIdx) {
-                phrases.subList(startIdx, endIdx)
-            } else {
-                listOf(phrases[dayPos % phrases.size])
-            }
-        }
+        DailyPlan.sliceForDay(phrases, allDays, currentDay)
     }
 
-    val dailyNaturalLesson = remember(naturalLessons, currentDay, allDays) {
-        if (naturalLessons.isEmpty()) {
-            null
-        } else {
-            val totalDays = allDays.size.coerceAtLeast(1)
-            val dayPos = allDays.indexOf(currentDay).let {
-                if (it >= 0) it else ((currentDay - 1).coerceAtLeast(0) % totalDays)
-            }
-            val flatSteps = naturalLessons.flatMap { lesson ->
-                lesson.steps.map { step -> lesson to step }
-            }
-            if (flatSteps.isEmpty()) {
-                null
-            } else {
-                val startIdx = (dayPos * flatSteps.size) / totalDays
-                val endIdx = ((dayPos + 1) * flatSteps.size) / totalDays
-                val slice = if (endIdx > startIdx) {
-                    flatSteps.subList(startIdx, endIdx)
-                } else {
-                    listOf(flatSteps[dayPos % flatSteps.size])
-                }
-                val primaryLesson = slice.first().first
-                primaryLesson.copy(steps = slice.map { it.second })
-            }
-        }
+    // Этап 10: каждая тема курса идёт 3 дня (знакомство → примеры из жизни → закрепление)
+    val dailyNaturalTheme = remember(naturalLessons, currentDay, allDays) {
+        NaturalThemes.forDay(naturalLessons, DailyPlan.dayPosition(allDays, currentDay))
     }
+    val dailyNaturalLesson = dailyNaturalTheme?.lesson
 
     // Dynamic practice state
     var quizItems by remember { mutableStateOf<List<QuizItem>>(emptyList()) }
@@ -181,8 +147,60 @@ fun RomanianDailyApp(
     // Comprehensive Daily lesson 11-step flow:
     // 1=Words, 2=Write, 3=Grammar, 4=Verb, 5=Numbers/Time/Prices,
     // 6=Listening, 7=Sentence Builder, 8=Dialog, 9=Phrases, 10=Natural, 11=Sentences/Examples
-    var dailyStep by remember { mutableIntStateOf(1) }
+    var dailyStep by rememberSaveable { mutableIntStateOf(1) }
+    val ttsAvailability by ttsManager.availability.collectAsState()
+    val ttsStatusDetail by ttsManager.statusDetailRu.collectAsState()
+    var ttsBannerDismissed by rememberSaveable { mutableStateOf(false) }
+    val appContext = LocalContext.current
     var showDayFinishedDialog by remember { mutableStateOf(false) }
+    var finishedLastCourseDay by remember { mutableStateOf(false) }
+
+    // Пропущенные этапы дня: если их слишком много, день не засчитывается
+    val lastCourseDay = allDays.maxOrNull() ?: 1
+    var skippedSteps by remember(currentDay) { mutableStateOf(repository.skippedSteps(currentDay)) }
+    var catchUpMode by rememberSaveable { mutableStateOf(false) }
+    var showTooManySkipsDialog by remember { mutableStateOf(false) }
+    var showCourseCompleteDialog by remember { mutableStateOf(false) }
+
+    // Этап урока сохраняется в базе: можно выйти и продолжить с того же места
+    LaunchedEffect(currentScreen, dailyStep) {
+        if (currentScreen == "daily_flow") repository.setStep(dailyStep)
+    }
+
+    fun nextDailyStep(next: Int): Int =
+        if (catchUpMode) {
+            (skippedSteps.filter { it > dailyStep }.minOrNull() ?: TOTAL_DAILY_STEPS).coerceAtLeast(next)
+        } else {
+            next
+        }
+
+    fun completeStep(next: Int) {
+        if (dailyStep in skippedSteps) {
+            skippedSteps = skippedSteps - dailyStep
+            repository.saveSkippedSteps(currentDay, skippedSteps)
+        }
+        dailyStep = nextDailyStep(next)
+    }
+
+    fun skipStep(next: Int) {
+        skippedSteps = skippedSteps + dailyStep
+        repository.saveSkippedSteps(currentDay, skippedSteps)
+        dailyStep = nextDailyStep(next)
+    }
+
+    fun finishDay(skippedLast: Boolean) {
+        skippedSteps = if (skippedLast) skippedSteps + TOTAL_DAILY_STEPS else skippedSteps - TOTAL_DAILY_STEPS
+        repository.saveSkippedSteps(currentDay, skippedSteps)
+        if (skippedSteps.size > MAX_SKIPPED_DAILY_STEPS) {
+            showTooManySkipsDialog = true
+            return
+        }
+        catchUpMode = false
+        finishedLastCourseDay = currentDay >= lastCourseDay
+        coroutineScope.launch { repository.advanceDay() }
+        showDayFinishedDialog = true
+        currentScreen = "home"
+    }
 
     LaunchedEffect(currentLanguage) {
         ttsManager.setLanguageLocale(currentLanguage.javaLocale)
@@ -232,7 +250,12 @@ fun RomanianDailyApp(
     }
 
     fun startDailyFlow() {
-        dailyStep = 1
+        if (currentDay > lastCourseDay) {
+            showCourseCompleteDialog = true
+            return
+        }
+        catchUpMode = false
+        dailyStep = repository.currentStep.value.coerceIn(1, TOTAL_DAILY_STEPS)
         currentScreen = "daily_flow"
     }
 
@@ -303,39 +326,51 @@ fun RomanianDailyApp(
                     val step = key.substringAfter(':', "1").toIntOrNull() ?: 1
                     when (screen) {
                         "home" -> {
-                            HomeScreen(
-                                currentDay = currentDay,
-                                dailyWords = dailyWords,
-                                dailyPhrases = dailyPhrases,
-                                allWordsCount = words.size,
-                                learnedCount = learnedIds.size,
-                                dueSrsCount = dueSrsCount,
-                                allDays = allDays,
-                                onSelectDay = { day ->
-                                    coroutineScope.launch { repository.setDay(day) }
-                                },
-                                onStartDay = { startDailyFlow() },
-                                onNavigate = { route ->
-                                    when (route) {
-                                        "natural_hub", "stories", "phrase_expansion", "content_pack", "natural_review" -> {
-                                            naturalReturnRoute = "home"
-                                            currentScreen = route
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                if (!ttsBannerDismissed) {
+                                    TtsVoiceBanner(
+                                        availability = ttsAvailability,
+                                        detailRu = ttsStatusDetail,
+                                        onInstallVoice = { ttsManager.openInstallTtsData(appContext) },
+                                        onRecheck = { ttsManager.refreshDiagnostics() },
+                                        onDismiss = { ttsBannerDismissed = true }
+                                    )
+                                }
+                                HomeScreen(
+                                    currentDay = currentDay.coerceAtMost(lastCourseDay),
+                                    dailyWords = dailyWords,
+                                    dailyPhrases = dailyPhrases,
+                                    allWordsCount = words.size,
+                                    learnedCount = learnedIds.size,
+                                    dueSrsCount = dueSrsCount,
+                                    allDays = allDays,
+                                    onSelectDay = { day ->
+                                        coroutineScope.launch { repository.setDay(day) }
+                                    },
+                                    onStartDay = { startDailyFlow() },
+                                    onNavigate = { route ->
+                                        when (route) {
+                                            "natural_hub", "stories", "phrase_expansion", "content_pack", "natural_review" -> {
+                                                naturalReturnRoute = "home"
+                                                currentScreen = route
+                                            }
+                                            "verbs", "numbers", "pronunciation", "pairs_game", "citizenship", "dialogs", "phrases" -> {
+                                                practiceReturnRoute = "home"
+                                                currentScreen = route
+                                            }
+                                            else -> {
+                                                currentScreen = route
+                                            }
                                         }
-                                        "verbs", "numbers", "pronunciation", "pairs_game", "citizenship", "dialogs", "phrases" -> {
-                                            practiceReturnRoute = "home"
-                                            currentScreen = route
-                                        }
-                                        else -> {
-                                            currentScreen = route
-                                        }
-                                    }
-                                },
-                                onSpeak = { text -> ttsManager.speak(text) },
-                                petState = petState,
-                                onQuickPet = { repository.petCompanion() },
-                                streak = streak,
-                                wrongCount = wrongIds.size
-                            )
+                                    },
+                                    onSpeak = { text -> ttsManager.speak(text) },
+                                    petState = petState,
+                                    onQuickPet = { repository.petCompanion() },
+                                    streak = streak,
+                                    wrongCount = wrongIds.size,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
 
                         "pet" -> {
@@ -383,9 +418,9 @@ fun RomanianDailyApp(
                                         },
                                         onFinishStep = {
                                             repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 1: Новые слова")
-                                            dailyStep = 2
+                                            completeStep(2)
                                         },
-                                        onSkipStep = { dailyStep = 2 },
+                                        onSkipStep = { skipStep(2) },
                                         onBack = { currentScreen = "home" }
                                     )
                                 }
@@ -407,9 +442,9 @@ fun RomanianDailyApp(
                                         },
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 2: Правописание")
-                                            dailyStep = 3
+                                            completeStep(3)
                                         },
-                                        onSkipStep = { dailyStep = 3 },
+                                        onSkipStep = { skipStep(3) },
                                         onBack = { dailyStep = 1 }
                                     )
                                 }
@@ -443,10 +478,19 @@ fun RomanianDailyApp(
                                         else -> null
                                     }
 
+                                    // Только пройденная лексика: слова дней 1..currentDay во всех формах + служебные слова.
+                                    val studied = remember(words, currentDay, currentLanguage) {
+                                        if (currentLanguage == AppLanguage.ROMANIAN) {
+                                            StudiedVocabulary.build(words, currentDay)
+                                        } else null
+                                    }
+                                    val allowedQuestions = repository.grammarQuestions.filter { q ->
+                                        studied?.hasNoFutureWords(q.opts.joinToString(" ") + " " + q.why) ?: true
+                                    }
                                     val tagged = if (tagForDay != null) {
-                                        repository.grammarQuestions.filter { it.tag == tagForDay }
+                                        allowedQuestions.filter { it.tag == tagForDay }
                                     } else emptyList()
-                                    val remaining = repository.grammarQuestions.filter { q ->
+                                    val remaining = allowedQuestions.filter { q ->
                                         tagged.none { it.id == q.id }
                                     }
                                     val offset = if (remaining.isNotEmpty()) {
@@ -457,10 +501,12 @@ fun RomanianDailyApp(
                                     } else emptyList()
                                     val dayQuestions = (tagged + rotatedRemaining).take(15)
 
-                                    val dayRuleExamples = remember(currentDay, dailyWords, words) {
+                                    val dayRuleExamples = remember(currentDay, dailyWords, words, studied) {
                                         val collected = LinkedHashMap<String, Example>()
                                         fun addEx(ex: Example) {
-                                            if (ex.ro.isNotBlank() && !collected.containsKey(ex.ro)) {
+                                            if (ex.ro.isNotBlank() && !collected.containsKey(ex.ro) &&
+                                                (studied?.isKnownSentence(ex.ro) ?: true)
+                                            ) {
                                                 collected[ex.ro] = ex
                                             }
                                         }
@@ -470,7 +516,11 @@ fun RomanianDailyApp(
                                                 .forEach { addEx(it) }
                                         }
                                         if (collected.size < 15 && words.isNotEmpty()) {
-                                            val otherWords = words.filter { w -> dailyWords.none { it.id == w.id } }
+                                            // Добираем только из уже пройденных дней, не из будущих.
+                                            val otherWords = words.filter { w ->
+                                                dailyWords.none { it.id == w.id } &&
+                                                    (studied == null || w.day < currentDay)
+                                            }
                                             val wOffset = ((currentDay - 1) * 5) % otherWords.size.coerceAtLeast(1)
                                             val rotatedWords = otherWords.drop(wOffset) + otherWords.take(wOffset)
                                             for (w in rotatedWords) {
@@ -495,9 +545,9 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Глагол дня",
                                         onFinishStep = {
                                             repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 5, reasonRu = "Этап 3: Грамматика")
-                                            dailyStep = 4
+                                            completeStep(4)
                                         },
-                                        onSkipStep = { dailyStep = 4 },
+                                        onSkipStep = { skipStep(4) },
                                         onBack = { dailyStep = 2 }
                                     )
                                 }
@@ -511,9 +561,9 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Числа и время",
                                         onFinishStep = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Глагол дня")
-                                            dailyStep = 5
+                                            completeStep(5)
                                         },
-                                        onSkipStep = { dailyStep = 5 },
+                                        onSkipStep = { skipStep(5) },
                                         onBack = { dailyStep = 3 }
                                     )
                                 }
@@ -531,9 +581,9 @@ fun RomanianDailyApp(
                                         },
                                         onFinishStep = {
                                             repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 5: Числа, время и цены")
-                                            dailyStep = 6
+                                            completeStep(6)
                                         },
-                                        onSkipStep = { dailyStep = 6 },
+                                        onSkipStep = { skipStep(6) },
                                         onBack = { dailyStep = 4 }
                                     )
                                 }
@@ -555,9 +605,9 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Конструктор фраз",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 6: Аудирование")
-                                            dailyStep = 7
+                                            completeStep(7)
                                         },
-                                        onSkipStep = { dailyStep = 7 },
+                                        onSkipStep = { skipStep(7) },
                                         onBack = { dailyStep = 5 }
                                     )
                                 }
@@ -586,16 +636,17 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Живой диалог",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 7: Конструктор")
-                                            dailyStep = 8
+                                            completeStep(8)
                                         },
-                                        onSkipStep = { dailyStep = 8 },
+                                        onSkipStep = { skipStep(8) },
                                         onBack = { dailyStep = 6 }
                                     )
                                 }
                                 8 -> {
                                     // Step 8: Dialog of the day
-                                    val scenarioIndex = ((currentDay - 1) % CitizenshipData.dialogs.size.coerceAtLeast(1))
-                                    val scenario = CitizenshipData.dialogs.getOrNull(scenarioIndex)
+                                    val dayDialogs = CitizenshipData.dailyDialogs
+                                    val scenarioIndex = ((currentDay - 1) % dayDialogs.size.coerceAtLeast(1))
+                                    val scenario = dayDialogs.getOrNull(scenarioIndex)
                                         ?: CitizenshipData.dialogs.first()
 
                                     DialogsScreen(
@@ -604,9 +655,9 @@ fun RomanianDailyApp(
                                         finishButtonText = "Далее: Фразы дня",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 8: Живой диалог")
-                                            dailyStep = 9
+                                            completeStep(9)
                                         },
-                                        onSkipStep = { dailyStep = 9 },
+                                        onSkipStep = { skipStep(9) },
                                         onBack = { dailyStep = 7 }
                                     )
                                 }
@@ -615,7 +666,7 @@ fun RomanianDailyApp(
                                     PhrasesStudyScreen(
                                         phrases = dailyPhrases,
                                         stepTitle = "День $currentDay • Этап 9/11: Фразы дня",
-                                        finishButtonText = "Далее: Курс Natural",
+                                        finishButtonText = "Далее: Сцены на румынском",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMarkPhrase = { phrase, isKnown ->
                                             coroutineScope.launch {
@@ -624,9 +675,9 @@ fun RomanianDailyApp(
                                         },
                                         onFinish = {
                                             repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 9: Фразы дня")
-                                            dailyStep = 10
+                                            completeStep(10)
                                         },
-                                        onSkipStep = { dailyStep = 10 },
+                                        onSkipStep = { skipStep(10) },
                                         onBack = { dailyStep = 8 }
                                     )
                                 }
@@ -644,13 +695,14 @@ fun RomanianDailyApp(
                                                 }
                                             },
                                             onSaveProgress = { _, _, _, _, _ -> },
-                                            stepTitlePrefix = "День $currentDay · Natural (${dailyNaturalLesson.lessonId})",
+                                            stepTitlePrefix = "День $currentDay • Тема ${dailyNaturalTheme?.themeNumber ?: 1}/${dailyNaturalTheme?.themesTotal ?: 1} • Урок ${dailyNaturalTheme?.part ?: 1}/${dailyNaturalTheme?.partsTotal ?: 1}",
+                                            theme = dailyNaturalTheme,
                                             finishButtonText = "Далее: Предложения",
                                             onFinishStep = {
                                                 repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 6, reasonRu = "Этап 10: Курс Natural")
-                                                dailyStep = 11
+                                                completeStep(11)
                                             },
-                                            onSkipStep = { dailyStep = 11 },
+                                            onSkipStep = { skipStep(11) },
                                             onBack = { dailyStep = 9 }
                                         )
                                     } else {
@@ -682,20 +734,8 @@ fun RomanianDailyApp(
                                                 repository.recordSkillAttempt(SkillType.COMPREHENSION, wordId, isKnown, "daily_examples")
                                             }
                                         },
-                                        onFinish = {
-                                            coroutineScope.launch {
-                                                repository.advanceDay()
-                                            }
-                                            showDayFinishedDialog = true
-                                            currentScreen = "home"
-                                        },
-                                        onSkipStep = {
-                                            coroutineScope.launch {
-                                                repository.advanceDay()
-                                            }
-                                            showDayFinishedDialog = true
-                                            currentScreen = "home"
-                                        },
+                                        onFinish = { finishDay(skippedLast = false) },
+                                        onSkipStep = { finishDay(skippedLast = true) },
                                         onBack = { dailyStep = 10 }
                                     )
                                 }
@@ -1388,312 +1428,53 @@ fun RomanianDailyApp(
                 )
             }
 
+            // День не засчитан: пропущено слишком много этапов
+            if (showTooManySkipsDialog) {
+                TooManySkipsDialog(
+                    skippedCount = skippedSteps.size,
+                    onCatchUp = {
+                        showTooManySkipsDialog = false
+                        catchUpMode = true
+                        dailyStep = skippedSteps.minOrNull() ?: 1
+                        currentScreen = "daily_flow"
+                    },
+                    onLater = {
+                        showTooManySkipsDialog = false
+                        currentScreen = "home"
+                    }
+                )
+            }
+
+            // Все дни курса пройдены
+            if (showCourseCompleteDialog) {
+                CourseCompleteDialog(
+                    lastCourseDay = lastCourseDay,
+                    onRestart = {
+                        showCourseCompleteDialog = false
+                        coroutineScope.launch { repository.setDay(1, resetStep = true) }
+                        repository.saveSkippedSteps(1, emptySet())
+                    },
+                    onPractice = {
+                        showCourseCompleteDialog = false
+                        currentScreen = "practice"
+                    },
+                    onDismiss = { showCourseCompleteDialog = false }
+                )
+            }
+
             // Поздравление по завершении дня
             if (showDayFinishedDialog) {
-                AlertDialog(
-                    onDismissRequest = {
+                DayFinishedDialog(
+                    streak = streak,
+                    finishedLastCourseDay = finishedLastCourseDay,
+                    petAdopted = petState.isAdopted,
+                    petName = petState.name,
+                    onContinue = {
                         showDayFinishedDialog = false
                         currentScreen = "home"
-                    },
-                    icon = {
-                        IconBadge(
-                            icon = Icons.Rounded.EmojiEvents,
-                            tint = MaterialTheme.colorScheme.secondary,
-                            background = MaterialTheme.colorScheme.secondaryContainer,
-                            size = 64.dp
-                        )
-                    },
-                    title = {
-                        Text(
-                            "День завершён!",
-                            style = MaterialTheme.typography.headlineMedium,
-                            textAlign = TextAlign.Center
-                        )
-                    },
-                    text = {
-                        val petRewardLine = if (petState.isAdopted) {
-                            "\nБонус питомцу ${petState.name}: +75 XP · +40 🪙 · сытость +15%"
-                        } else {
-                            "\nБонус к прогрессу: +75 XP · +40 🪙 (выберите питомца во вкладке «Питомец»!)"
-                        }
-                        Text(
-                            "Отличная работа! Серия: $streak 🔥\nСледующий день курса уже открыт.$petRewardLine",
-                            style = MaterialTheme.typography.bodyLarge,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    },
-                    confirmButton = {
-                        Button(
-                            onClick = {
-                                showDayFinishedDialog = false
-                                currentScreen = "home"
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text("Продолжить", fontWeight = FontWeight.Bold)
-                        }
-                    },
-                    containerColor = MaterialTheme.colorScheme.surface,
-                    shape = RoundedCornerShape(28.dp)
-                )
-            }
-            }
-        }
-    }
-}
-
-@Composable
-fun PhrasesStudyScreen(
-    phrases: List<Phrase>,
-    onSpeak: (String) -> Unit,
-    onFinish: () -> Unit,
-    onBack: () -> Unit,
-    stepTitle: String? = null,
-    onSkipStep: (() -> Unit)? = null,
-    finishButtonText: String = "Завершить",
-    onMarkPhrase: ((Phrase, Boolean) -> Unit)? = null,
-    modifier: Modifier = Modifier
-) {
-    if (phrases.isEmpty()) {
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(18.dp),
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            TopBackButton(onBack = onBack, onSkip = onSkipStep)
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = "Фразы для этого шага не найдены.",
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center
-                )
-                Button(
-                    onClick = if (onSkipStep != null) onFinish else onBack,
-                    shape = CircleShape,
-                    modifier = Modifier.height(48.dp)
-                ) {
-                    Text(if (onSkipStep != null) finishButtonText else "Назад")
-                }
-            }
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-        return
-    }
-
-    var idx by remember(phrases) { mutableIntStateOf(0) }
-    var isRevealed by remember(phrases) { mutableStateOf(false) }
-    var knownCount by remember(phrases) { mutableIntStateOf(0) }
-
-    if (idx >= phrases.size) {
-        Column(
-            modifier = modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(
-                text = "Фразы пройдены!",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = if (onMarkPhrase != null) {
-                    "Вы повторили ${phrases.size} фраз (уверенно: $knownCount)."
-                } else {
-                    "Вы изучили ${phrases.size} полезных разговорных фраз."
-                },
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-            Spacer(modifier = Modifier.height(28.dp))
-            Button(
-                onClick = onFinish,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .testTag("btn_phrases_finish"),
-                shape = CircleShape
-            ) {
-                Text(finishButtonText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
-        }
-        return
-    }
-
-    val phrase = phrases[idx]
-    val progress = (idx + 1).toFloat() / phrases.size.toFloat()
-    val placeLabel = when (phrase.place) {
-        "home" -> "🏠 Дома"
-        "custom" -> "✍️ Своя фраза"
-        else -> "🚶 На людях"
-    }
-
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(18.dp),
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            TopBackButton(onBack = onBack, onSkip = onSkipStep)
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = if (!stepTitle.isNullOrBlank()) "$stepTitle • ${idx + 1}/${phrases.size}" else "Фраза ${idx + 1}/${phrases.size}",
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            ProgressBar(progress = progress)
-        }
-
-        Surface(
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .padding(vertical = 12.dp),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(24.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primaryContainer)
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        Text(
-                            text = placeLabel,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
                     }
-
-                    Spacer(modifier = Modifier.height(18.dp))
-
-                    Text(
-                        text = phrase.ro,
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 26.sp, lineHeight = 32.sp),
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    SpeakerButton(onClick = { onSpeak(phrase.ro) })
-
-                    if (isRevealed) {
-                        Spacer(modifier = Modifier.height(22.dp))
-                        HorizontalDivider(
-                            modifier = Modifier.fillMaxWidth(0.75f),
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-                        )
-                        Spacer(modifier = Modifier.height(18.dp))
-                        Text(
-                            text = phrase.ru,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.primary,
-                            textAlign = TextAlign.Center
-                        )
-                    }
-                }
+                )
             }
-        }
-
-        if (!isRevealed) {
-            Button(
-                onClick = {
-                    isRevealed = true
-                    onSpeak(phrase.ro)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .testTag("phrase_reveal_button"),
-                shape = CircleShape
-            ) {
-                Text("Показать перевод", fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            }
-        } else if (onMarkPhrase != null) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        onMarkPhrase(phrase, false)
-                        idx++
-                        isRevealed = false
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .testTag("phrase_unknown_button"),
-                    shape = CircleShape
-                ) {
-                    Text("Не помню", fontWeight = FontWeight.Bold)
-                }
-                Button(
-                    onClick = {
-                        knownCount++
-                        onMarkPhrase(phrase, true)
-                        idx++
-                        isRevealed = false
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .testTag("phrase_known_button"),
-                    shape = CircleShape
-                ) {
-                    Text("Знаю", fontWeight = FontWeight.Bold)
-                }
-            }
-        } else {
-            Button(
-                onClick = {
-                    idx++
-                    isRevealed = false
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-                    .testTag("phrase_next_button"),
-                shape = CircleShape
-            ) {
-                Text(if (idx == phrases.size - 1) finishButtonText else "Далее", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

@@ -262,7 +262,7 @@ fun AppBottomNavigation(
 
 val DailySteps = listOf(
     "Слова", "Письмо", "Грамматика", "Глагол", "Числа",
-    "Аудирование", "Конструктор", "Диалог", "Фразы", "Natural", "Предложения"
+    "Аудирование", "Конструктор", "Диалог", "Фразы", "Сцены", "Предложения"
 )
 
 @Composable
@@ -819,6 +819,14 @@ fun WordFormsPanel(
         val full = AdjectiveFullForms.get(forms.singular)
         if (full != null) {
             AdjectiveFormsTable(forms = full, onSpeak = onSpeak, modifier = modifier)
+            return
+        }
+    }
+    // Существительные: род, без артикля / неопр. / опр. артикль, ед. и мн. число, падежи
+    if (forms.kind == "noun") {
+        val table = RomanianWordForms.getNounTable(forms)
+        if (table != null) {
+            NounFormsTable(forms = table, onSpeak = onSpeak, modifier = modifier)
             return
         }
     }

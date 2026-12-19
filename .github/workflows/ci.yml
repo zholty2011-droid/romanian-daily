@@ -2,35 +2,42 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
 
 jobs:
-  data:
-    name: Данные курса
+  android:
+    name: Тесты и сборка Android
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Валидация слов, грамматики, квиза и фраз
-        run: node ./tests/validate-data.mjs
 
-  app:
-    name: Тесты и сборка
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-java@v4
         with:
-          node-version: 20
-      - run: npm ci
-      - name: Тесты (данные + интерфейс)
-        run: npm test
-      - name: Пересборка офлайн-файла
-        run: npm run build:offline
-      - name: Офлайн-сборка актуальна
-        run: |
-          git diff --exit-code -- romanian-daily-offline.html \
-            || { echo "romanian-daily-offline.html устарел — выполните npm run build:offline"; exit 1; }
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Права на gradlew
+        run: chmod +x gradlew
+
+      - name: Юнит-тесты (формы слов, числа, темы, диалоги)
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Сборка debug-APK
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: APK для установки
+        uses: actions/upload-artifact@v4
+        with:
+          name: romanian-daily-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+      - name: Отчёт тестов при ошибке
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: app/build/reports/tests/

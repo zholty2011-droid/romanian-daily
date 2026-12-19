@@ -67,6 +67,7 @@ fun DailyNumbersStepScreen(
                 val categoryPool = when (target.category) {
                     "time" -> NumbersData.timeList
                     "prices" -> NumbersData.pricesList
+                    "days" -> NumbersData.daysList
                     else -> NumbersData.numbersList
                 }
                 val others = categoryPool.filter { it.digits != target.digits }.shuffled().take(3)
@@ -113,7 +114,7 @@ fun DailyNumbersStepScreen(
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "Числа, время и цены",
+                    text = "Числа, время, цены и дни",
                     style = MaterialTheme.typography.headlineMedium.copy(fontSize = 21.sp),
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -138,7 +139,7 @@ fun DailyNumbersStepScreen(
 
         if (!isQuizMode) {
             Text(
-                text = "Нажмите на карточку, чтобы прослушать число, время или цену, затем пройдите мини-проверку.",
+                text = "Нажмите на карточку, чтобы прослушать число, время, цену или день, затем пройдите мини-проверку.",
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -153,6 +154,7 @@ fun DailyNumbersStepScreen(
                     val catBadge = when (item.category) {
                         "time" -> "⏰ Время"
                         "prices" -> "🏷️ Цена"
+                        "days" -> "📅 День"
                         else -> "1️⃣ Число"
                     }
                     Surface(

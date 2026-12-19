@@ -25,8 +25,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.model.*
+import com.aistudio.romaniandaily.data.repository.NaturalThemeDay
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.ui.components.DualSpeedAudioBar
+import com.aistudio.romaniandaily.ui.components.NaturalThemeCard
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.SentenceWordFormsSection
 import com.aistudio.romaniandaily.ui.components.TopBackButton
@@ -46,6 +48,7 @@ fun NaturalLessonScreen(
     onFinishStep: (() -> Unit)? = null,
     onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Вернуться к урокам",
+    theme: NaturalThemeDay? = null,
     modifier: Modifier = Modifier
 ) {
     val steps = lesson.steps
@@ -84,6 +87,8 @@ fun NaturalLessonScreen(
     var showTranslation by remember(lessonKey, currentIndex) { mutableStateOf(false) }
     var showGrammarNote by remember(lessonKey, currentIndex) { mutableStateOf(false) }
     var showFullStoryLines by remember(lessonKey, currentIndex) { mutableStateOf(false) }
+    var showWordForms by remember(lessonKey, currentIndex) { mutableStateOf(false) }
+    var showIntro by remember(lessonKey) { mutableStateOf(true) }
 
     var selectedOptionId by remember(lessonKey, currentIndex) { mutableStateOf<String?>(null) }
     var optionWasCorrect by remember(lessonKey, currentIndex) { mutableStateOf<Boolean?>(null) }
@@ -134,7 +139,8 @@ fun NaturalLessonScreen(
             Spacer(modifier = Modifier.height(14.dp))
             Text(
                 text = when {
-                    onFinishStep != null -> "Этап Natural пройден!"
+                    theme != null -> "Урок ${theme.part} из ${theme.partsTotal} пройден!"
+                    onFinishStep != null -> "Этап пройден!"
                     finishedEarly -> "Занятие завершено раньше"
                     else -> "Урок ${lesson.lessonId} пройден!"
                 },
@@ -145,7 +151,12 @@ fun NaturalLessonScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = when {
-                    onFinishStep != null -> "Вы изучили блок ${lesson.lessonId}: «${lesson.title}» (${steps.size} шагов)."
+                    theme != null && theme.part < theme.partsTotal ->
+                        "Тема «${theme.baseLesson.title}»: «${theme.partTitleRu}» готово. " +
+                            "В следующий день — урок ${theme.part + 1}: «${com.aistudio.romaniandaily.data.repository.NaturalThemes.PART_TITLES[theme.part]}»."
+                    theme != null ->
+                        "Тема «${theme.baseLesson.title}» пройдена полностью! В следующий день начнётся новая тема."
+                    onFinishStep != null -> "Вы прошли «${lesson.title}» (${steps.size} шагов)."
                     finishedEarly -> "Прогресс сохранён без штрафов. Вы можете продолжить в удобное время."
                     else -> "Отличная работа! Материал добавлен в расписание интервального повторения."
                 },
@@ -264,12 +275,88 @@ fun NaturalLessonScreen(
             }
         }
 
-        Text(
-            text = step.instructionRu,
-            fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            lineHeight = 20.sp
-        )
+        // Карточка темы — на первом шаге урока
+        if (theme != null && currentIndex == 0) {
+            NaturalThemeCard(theme = theme, onSpeak = onSpeakNormal)
+        }
+
+        // Короткое объяснение этапа — на первом шаге, пока не закрыли
+        if (currentIndex == 0 && showIntro) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = QuizletBlueSoft,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("natural_intro")
+            ) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "Как проходить этот этап",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = QuizletBlue
+                    )
+                    Text(
+                        text = (if (theme != null) "Каждая тема идёт ${theme.partsTotal} дня: знакомство, примеры из жизни и закрепление. " else "") +
+                            "Сегодня ${steps.size} шагов. " +
+                            "Слушайте фразу (🐢 — медленно) и старайтесь понять смысл по картинке и знакомым словам. " +
+                            "Перевод можно открыть кнопкой «Показать перевод». " +
+                            "На каждом шаге сверху написано, что нужно сделать.",
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    TextButton(
+                        onClick = { showIntro = false },
+                        modifier = Modifier.align(Alignment.End)
+                    ) {
+                        Text("Понятно", fontWeight = FontWeight.Bold, color = QuizletBlue)
+                    }
+                }
+            }
+        }
+
+        // Что делать на этом шаге — простыми словами
+        Surface(
+            shape = RoundedCornerShape(14.dp),
+            color = QuizletYellowSoft,
+            border = BorderStroke(1.dp, QuizletYellowDark.copy(alpha = 0.35f)),
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("natural_task")
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = "Задание",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = QuizletYellowDark,
+                    letterSpacing = 0.8.sp
+                )
+                Text(
+                    text = naturalTaskText(step.type),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = 20.sp,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                val hint = cleanNaturalHint(step.instructionRu)
+                if (hint.isNotEmpty()) {
+                    Text(
+                        text = hint,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
 
         // Core Scene & Phrase Card
         Surface(
@@ -308,17 +395,33 @@ fun NaturalLessonScreen(
                 val stepNounForms = remember(step.romanianText) {
                     RomanianWordForms.getForms(step.romanianText)?.takeIf { it.kind != "verb" }
                 }
-                if (stepNounForms != null) {
-                    WordFormsPanel(
-                        forms = stepNounForms,
-                        onSpeak = onSpeakNormal
+                // Формы слов — по кнопке, чтобы задание и варианты ответа были видны сразу
+                TextButton(
+                    onClick = { showWordForms = !showWordForms },
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 40.dp)
+                        .testTag("btn_toggle_word_forms")
+                ) {
+                    Text(
+                        text = if (showWordForms) "Скрыть формы слов ▲" else "Формы слов ▼",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                } else {
-                    SentenceWordFormsSection(
-                        sentence = step.romanianText,
-                        onSpeak = onSpeakNormal,
-                        includeVerbs = false
-                    )
+                }
+                AnimatedVisibility(visible = showWordForms) {
+                    if (stepNounForms != null) {
+                        WordFormsPanel(
+                            forms = stepNounForms,
+                            onSpeak = onSpeakNormal
+                        )
+                    } else {
+                        SentenceWordFormsSection(
+                            sentence = step.romanianText,
+                            onSpeak = onSpeakNormal,
+                            includeVerbs = false
+                        )
+                    }
                 }
 
                 DualSpeedAudioBar(
@@ -757,7 +860,11 @@ fun NaturalLessonScreen(
                     .testTag("btn_next_natural_step")
             ) {
                 Text(
-                    text = if (currentIndex == steps.lastIndex) "Завершить урок" else "Дальше",
+                    text = when {
+                        needsCorrectSelection -> "Сначала выберите ответ выше ↑"
+                        currentIndex == steps.lastIndex -> if (onFinishStep != null) "Завершить этап" else "Завершить урок"
+                        else -> "Дальше"
+                    },
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -765,3 +872,24 @@ fun NaturalLessonScreen(
         }
     }
 }
+
+/** Что нужно сделать на шаге — одной фразой, без терминов. */
+internal fun naturalTaskText(type: NaturalStepType): String = when (type) {
+    NaturalStepType.LISTEN_SCENE ->
+        "Послушайте фразу и постарайтесь понять смысл. Если непонятно — откройте перевод. Затем нажмите «Дальше»."
+    NaturalStepType.TPR_ACTION ->
+        "Послушайте просьбу на румынском и выберите ниже, что нужно сделать."
+    NaturalStepType.RECOGNIZE_CONTEXT ->
+        "Послушайте фразу и выберите ниже, что она значит."
+    NaturalStepType.PHRASE_EXPANSION ->
+        "Фраза стала длиннее. Послушайте, прочитайте её вслух и нажмите «Дальше»."
+    NaturalStepType.STORY ->
+        "Прослушайте историю («Вся история») и ответьте на вопросы под ней."
+    NaturalStepType.SPEAK_REPEAT ->
+        "Послушайте фразу и повторите её вслух. Потом нажмите зелёную кнопку внизу."
+}
+
+/** Подсказка из курса без методических терминов вроде «(метод TPR)». */
+internal fun cleanNaturalHint(instruction: String): String =
+    instruction.replace(Regex("\\s*\\((метод )?TPR\\)"), "").trim()
+

@@ -610,6 +610,26 @@ class RomanianRepository(private val context: Context) {
         persistProgress()
     }
 
+    private val dailyFlowPrefs by lazy {
+        context.getSharedPreferences("daily_flow_prefs", Context.MODE_PRIVATE)
+    }
+
+    /** Этапы дня [day], пропущенные кнопкой «Пропустить». */
+    fun skippedSteps(day: Int): Set<Int> {
+        if (dailyFlowPrefs.getInt("day", -1) != day) return emptySet()
+        return dailyFlowPrefs.getString("skipped", "").orEmpty()
+            .split(',')
+            .mapNotNull { it.trim().toIntOrNull() }
+            .toSet()
+    }
+
+    fun saveSkippedSteps(day: Int, steps: Set<Int>) {
+        dailyFlowPrefs.edit()
+            .putInt("day", day)
+            .putString("skipped", steps.sorted().joinToString(","))
+            .apply()
+    }
+
     suspend fun setScreen(screen: String) {
         _lastScreen.value = screen
         persistProgress()

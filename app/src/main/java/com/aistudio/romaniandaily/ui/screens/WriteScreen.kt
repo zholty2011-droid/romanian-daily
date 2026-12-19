@@ -21,6 +21,7 @@ import com.aistudio.romaniandaily.data.model.Example
 import com.aistudio.romaniandaily.data.model.VerbConjugation
 import com.aistudio.romaniandaily.data.model.Word
 import com.aistudio.romaniandaily.data.model.WordForms
+import com.aistudio.romaniandaily.data.repository.AdjectiveFullForms
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.data.repository.VerbsData
 import com.aistudio.romaniandaily.ui.components.LetterPad
@@ -480,7 +481,7 @@ private fun buildWriteTasks(
     val usedVerbs = HashSet<String>()
     val usedAdjs = HashSet<String>()
     val usedNouns = HashSet<String>()
-    val candidateLimit = targetCount * 3
+    val candidateLimit = targetCount * 6
 
     fun addVerbBundle(verb: VerbConjugation, sourceWord: Word? = null) {
         if (candidates.size >= candidateLimit) return
@@ -623,6 +624,41 @@ private fun buildWriteTasks(
             )
         }
 
+        // Мн. число с определённым артиклем (bunii / bunele) — из полной таблицы прилагательного
+        val full = AdjectiveFullForms.get(mSg)
+        if (full != null) {
+            val defMPl = full.m.plDef.trim().lowercase()
+            val defFPl = full.f.plDef.trim().lowercase()
+            if (defMPl.isNotEmpty()) {
+                adjTasks.add(
+                    WriteTask(
+                        id = "adj_def_mpl_$mSg",
+                        sourceWord = wordObj,
+                        prompt = "С определённым артиклем, м.р., мн. ч. • «$mSg» (${wordObj.translation})",
+                        badge = "Прилагательное • Опр. артикль (м.р., мн. ч.)",
+                        target = defMPl,
+                        acceptedAnswers = listOf(defMPl),
+                        speakText = defMPl,
+                        forms = wf
+                    )
+                )
+            }
+            if (defFPl.isNotEmpty() && defFPl != defMPl) {
+                adjTasks.add(
+                    WriteTask(
+                        id = "adj_def_fpl_$mSg",
+                        sourceWord = wordObj,
+                        prompt = "С определённым артиклем, ж.р., мн. ч. • «$mSg» (${wordObj.translation})",
+                        badge = "Прилагательное • Опр. артикль (ж.р., мн. ч.)",
+                        target = defFPl,
+                        acceptedAnswers = listOf(defFPl),
+                        speakText = defFPl,
+                        forms = wf
+                    )
+                )
+            }
+        }
+
         candidates.addAll(adjTasks.shuffled())
     }
 
@@ -653,7 +689,7 @@ private fun buildWriteTasks(
                 WriteTask(
                     id = "n_pl_$key",
                     sourceWord = wordObj,
-                    prompt = "Множественное число • «$key» (${wordObj.translation})",
+                    prompt = "Множественное число, без артикля • «$key» (${wordObj.translation})",
                     badge = "${wf.genderRu} • Мн. число",
                     target = pl,
                     acceptedAnswers = listOf(pl),
@@ -661,6 +697,30 @@ private fun buildWriteTasks(
                     forms = wf
                 )
             )
+        }
+
+        // Формы с артиклем — как в таблице этапа «Слова»
+        val table = RomanianWordForms.getNounTable(wf)
+        fun addArticleTask(idPart: String, label: String, badgePart: String, form: String) {
+            val target = form.trim().lowercase()
+            if (target.isEmpty() || target == key) return
+            nounTasks.add(
+                WriteTask(
+                    id = "n_${idPart}_$key",
+                    sourceWord = wordObj,
+                    prompt = "$label • «$key» (${wordObj.translation})",
+                    badge = "${wf.genderRu} • $badgePart",
+                    target = target,
+                    acceptedAnswers = listOf(target),
+                    speakText = form.trim(),
+                    forms = wf
+                )
+            )
+        }
+        if (table != null) {
+            addArticleTask("indef_sg", "С неопределённым артиклем, ед. ч.", "Неопр. артикль (un / o)", table.indefSg)
+            addArticleTask("def_sg", "С определённым артиклем, ед. ч.", "Опр. артикль, ед. ч.", table.defSg)
+            addArticleTask("def_pl", "С определённым артиклем, мн. ч.", "Опр. артикль, мн. ч.", table.defPl)
         }
 
         candidates.addAll(nounTasks.shuffled())
@@ -699,8 +759,16 @@ private fun buildWriteTasks(
         }
     }
 
+    // Сначала основная форма каждого слова дня (чтобы ни одно слово не выпало),
+    // затем случайные формы — с артиклем и без — до targetCount.
+    val unique = candidates.distinctBy { it.id }
+    val baseIdPrefixes = listOf("n_sg_", "adj_msg_", "v_base_", "wf_v_base_", "w_")
+    val (baseTasks, formTasks) = unique.partition { t -> baseIdPrefixes.any { t.id.startsWith(it) } }
+    val picked = baseTasks.shuffled().take(targetCount)
+    val selected = (picked + formTasks.shuffled().take((targetCount - picked.size).coerceAtLeast(0)))
+        .shuffled()
+        .toMutableList()
     // Shuffle all selected tasks and avoid placing two forms of the same word consecutively
-    val selected = candidates.distinctBy { it.id }.shuffled().take(targetCount).toMutableList()
     val arranged = mutableListOf<WriteTask>()
     while (selected.isNotEmpty()) {
         val lastWordId = arranged.lastOrNull()?.sourceWord?.id
