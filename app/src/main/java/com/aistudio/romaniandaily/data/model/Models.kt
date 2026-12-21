@@ -126,7 +126,7 @@ data class DailyLessonStage(
 )
 
 /** Этапов в ежедневном уроке. */
-const val TOTAL_DAILY_STEPS = 11
+const val TOTAL_DAILY_STEPS = 12
 
 /** Сколько этапов можно пропустить, чтобы день всё равно засчитался. */
 const val MAX_SKIPPED_DAILY_STEPS = 5

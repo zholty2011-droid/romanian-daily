@@ -37,6 +37,7 @@ fun ReminderSettingsCard(
     var hasPermission by remember { mutableStateOf(NotificationHelper.hasNotificationPermission(context)) }
     var dailyEnabled by remember { mutableStateOf(NotificationHelper.isNotificationEnabled(context)) }
     var petEnabled by remember { mutableStateOf(NotificationHelper.isPetReminderEnabled(context)) }
+    var petPerDay by remember { mutableIntStateOf(NotificationHelper.getPetRemindersPerDay(context)) }
     var timePair by remember { mutableStateOf(NotificationHelper.getNotificationTime(context)) }
     var showTimeDialog by remember { mutableStateOf(false) }
     var pendingAction by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -218,7 +219,11 @@ fun ReminderSettingsCard(
                         )
                         val petLabel = if (petName.isNotBlank()) petName else "питомец"
                         Text(
-                            text = "Напомнит, когда $petLabel проголодается",
+                            text = if (petEnabled && hasPermission) {
+                                "$petLabel напомнит о себе: ${NotificationHelper.activePetScheduleLabel(petPerDay)}"
+                            } else {
+                                "Напомнит, когда $petLabel проголодается"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = scheme.onSurfaceVariant
                         )
@@ -233,7 +238,7 @@ fun ReminderSettingsCard(
                                 NotificationHelper.setPetReminderEnabled(context, true)
                                 Toast.makeText(
                                     context,
-                                    "Напоминания о питомце включены!",
+                                    "Напоминания о питомце включены ($petPerDay ${if (petPerDay == 1) "раз" else "раза"} в день)!",
                                     Toast.LENGTH_SHORT
                                 ).show()
                             }
@@ -246,25 +251,109 @@ fun ReminderSettingsCard(
                 )
             }
 
-            Button(
-                onClick = {
-                    ensurePermissionThen {
-                        NotificationHelper.sendTestNotification(context)
-                        Toast.makeText(context, "Уведомление отправлено!", Toast.LENGTH_SHORT).show()
+            if (petEnabled && hasPermission) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(scheme.surfaceVariant.copy(alpha = 0.5f))
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "Частота напоминаний от питомца",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = scheme.onSurface
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        listOf(1 to "1/день", 2 to "2/день", 3 to "3/день").forEach { (count, label) ->
+                            FilterChip(
+                                selected = petPerDay == count,
+                                onClick = {
+                                    petPerDay = count
+                                    NotificationHelper.setPetRemindersPerDay(context, count)
+                                    Toast.makeText(
+                                        context,
+                                        "Расписание: ${NotificationHelper.activePetScheduleLabel(count)}",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                },
+                                label = {
+                                    Text(
+                                        text = label,
+                                        fontWeight = if (petPerDay == count) FontWeight.Bold else FontWeight.Normal,
+                                        maxLines = 1
+                                    )
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .testTag("pet_freq_${count}_chip")
+                            )
+                        }
                     }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(48.dp)
-                    .testTag("test_notification_button"),
-                shape = CircleShape,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = scheme.primaryContainer,
-                    contentColor = scheme.primary
-                )
-            ) {
-                Text("Проверить уведомление сейчас", fontWeight = FontWeight.Bold)
+                    Text(
+                        text = "Расписание: ${NotificationHelper.activePetScheduleLabel(petPerDay)}. Восстанавливается автоматически после перезагрузки и обновления.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = scheme.onSurfaceVariant
+                    )
+                }
             }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Button(
+                    onClick = {
+                        ensurePermissionThen {
+                            NotificationHelper.sendTestNotification(context)
+                            Toast.makeText(context, "Уведомление урока отправлено!", Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("test_notification_button"),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = scheme.primaryContainer,
+                        contentColor = scheme.primary
+                    ),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                ) {
+                    Text("Тест урока", fontWeight = FontWeight.Bold, maxLines = 1)
+                }
+                Button(
+                    onClick = {
+                        ensurePermissionThen {
+                            NotificationHelper.sendPetCareNotification(context, NotificationHelper.SLOT_DAY)
+                            Toast.makeText(context, "Уведомление от питомца отправлено!", Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("test_pet_notification_button"),
+                    shape = CircleShape,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = scheme.secondaryContainer,
+                        contentColor = scheme.onSecondaryContainer
+                    ),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp)
+                ) {
+                    Text("Тест питомца", fontWeight = FontWeight.Bold, maxLines = 1)
+                }
+            }
+
+            Text(
+                text = "Совет: если уведомления пропадают в фоне, откройте настройки приложения в Android и отключите экономию батареи («Без ограничений»).",
+                style = MaterialTheme.typography.bodySmall,
+                color = scheme.onSurfaceVariant
+            )
         }
     }
 

@@ -33,7 +33,7 @@ fun NaturalThemeCard(
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.2.dp, QuizletBlue.copy(alpha = 0.35f)),
+        border = BorderStroke(1.2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
         modifier = modifier
             .fillMaxWidth()
             .testTag("natural_theme_card")
@@ -51,15 +51,15 @@ fun NaturalThemeCard(
                     text = "📚 ТЕМА ${theme.themeNumber} ИЗ ${theme.themesTotal}",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = QuizletBlue,
+                    color = MaterialTheme.colorScheme.primary,
                     letterSpacing = 0.8.sp
                 )
-                Surface(shape = CircleShape, color = QuizletBlueSoft) {
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
                     Text(
                         text = "${base.level.code} · ${base.level.titleRu}",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = QuizletBlue,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
@@ -85,8 +85,8 @@ fun NaturalThemeCard(
                 (1..theme.partsTotal).forEach { p ->
                     val title = NaturalThemes.PART_TITLES.getOrElse(p - 1) { "Урок $p" }
                     val (mark, color, weight) = when {
-                        p < theme.part -> Triple("✓", QuizletGreenDark, FontWeight.SemiBold)
-                        p == theme.part -> Triple("▶", QuizletBlue, FontWeight.ExtraBold)
+                        p < theme.part -> Triple("✓", AppPalette.success, FontWeight.SemiBold)
+                        p == theme.part -> Triple("▶", MaterialTheme.colorScheme.primary, FontWeight.ExtraBold)
                         else -> Triple("○", MaterialTheme.colorScheme.onSurfaceVariant, FontWeight.Normal)
                     }
                     Text(
@@ -108,7 +108,7 @@ fun NaturalThemeCard(
                     text = if (showExamples) "Скрыть примеры темы ▲" else "Все примеры темы (${theme.allExamples.size}) ▼",
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
-                    color = QuizletBlue
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
 
@@ -144,7 +144,7 @@ fun NaturalThemeCard(
                                 Icon(
                                     imageVector = Icons.Default.VolumeUp,
                                     contentDescription = "Озвучить",
-                                    tint = QuizletBlue,
+                                    tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }

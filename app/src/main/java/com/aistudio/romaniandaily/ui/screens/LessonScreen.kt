@@ -91,7 +91,9 @@ fun LessonScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .padding(vertical = 12.dp),
+                .padding(vertical = 12.dp)
+                .clickable { isRevealed = !isRevealed }
+                .testTag("lesson_flashcard"),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
         ) {
             Box(
@@ -169,7 +171,7 @@ fun LessonScreen(
                         )
                     } else {
                         Text(
-                            text = "Нажмите кнопку внизу для перевода",
+                            text = "Нажмите на карточку или кнопку внизу для перевода",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                             textAlign = TextAlign.Center

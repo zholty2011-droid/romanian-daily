@@ -7,8 +7,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -30,11 +33,15 @@ import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
@@ -260,9 +267,14 @@ fun AppBottomNavigation(
 // Ежедневный урок: индикатор этапов
 // ---------------------------------------------------------------------------
 
+/** Первые этапы дня — изучение материала, затем — проверка и практика. */
+const val DAILY_STUDY_STEPS_COUNT = 7
+
 val DailySteps = listOf(
-    "Слова", "Письмо", "Грамматика", "Глагол", "Числа",
-    "Аудирование", "Конструктор", "Диалог", "Фразы", "Сцены", "Предложения"
+    // Часть 1: Изучение (1..7)
+    "Слова", "Предложения", "Фразы", "Диалог", "Грамматика", "Глагол", "Числа",
+    // Часть 2: Проверка (8..12)
+    "Письмо", "Аудирование", "Произношение", "Конструктор", "Сцены"
 )
 
 @Composable
@@ -270,9 +282,13 @@ fun DailyStepper(
     day: Int,
     step: Int,
     onClose: () -> Unit,
+    onSelectStep: ((Int) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val total = DailySteps.size
+    val isStudyPhase = step <= DAILY_STUDY_STEPS_COUNT
+    var showStepPicker by remember { mutableStateOf(false) }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -283,16 +299,57 @@ fun DailyStepper(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "ДЕНЬ $day · ЭТАП $step ИЗ $total",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "ДЕНЬ $day · ЭТАП $step ИЗ $total",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = if (isStudyPhase) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.secondaryContainer
+                        }
+                    ) {
+                        Text(
+                            text = if (isStudyPhase) "1 · ИЗУЧЕНИЕ" else "2 · ПРОВЕРКА",
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 0.6.sp,
+                            color = if (isStudyPhase) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSecondaryContainer
+                            },
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                        )
+                    }
+                }
                 Text(
                     text = DailySteps.getOrElse(step - 1) { "" },
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground
                 )
+            }
+            if (onSelectStep != null) {
+                TextButton(
+                    onClick = { showStepPicker = true },
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("daily_steps_picker_button")
+                ) {
+                    Text(
+                        text = "Этапы",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
             IconButton(onClick = onClose, modifier = Modifier.testTag("daily_close")) {
                 Icon(
@@ -325,8 +382,96 @@ fun DailyStepper(
                         .clip(CircleShape)
                         .background(color)
                 )
+                if (i == DAILY_STUDY_STEPS_COUNT) {
+                    Spacer(modifier = Modifier.width(6.dp))
+                }
             }
         }
+    }
+
+    if (showStepPicker && onSelectStep != null) {
+        AlertDialog(
+            onDismissRequest = { showStepPicker = false },
+            title = { Text("Этапы дня $day") },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "1 · ИЗУЧЕНИЕ",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    DailySteps.forEachIndexed { idx, label ->
+                        val num = idx + 1
+                        if (num == DAILY_STUDY_STEPS_COUNT + 1) {
+                            Spacer(modifier = Modifier.height(6.dp))
+                            Text(
+                                text = "2 · ПРОВЕРКА",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.secondary
+                            )
+                        }
+                        val isCurrent = num == step
+                        val displayName = if (num == 1) "$label (карточки)" else label
+                        Surface(
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isCurrent) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .defaultMinSize(minHeight = 48.dp)
+                                .clickable {
+                                    showStepPicker = false
+                                    onSelectStep(num)
+                                }
+                                .testTag("pick_daily_step_$num")
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Text(
+                                    text = "$num. $displayName",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = if (isCurrent || num == 1) FontWeight.Bold else FontWeight.Medium,
+                                    color = if (isCurrent) {
+                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    }
+                                )
+                                if (isCurrent) {
+                                    Text(
+                                        text = "Сейчас",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showStepPicker = false }) {
+                    Text("Закрыть")
+                }
+            }
+        )
     }
 }
 
@@ -595,13 +740,21 @@ fun LetterPad(
     onLetterClick: (String) -> Unit,
     onSpaceClick: () -> Unit,
     onBackspace: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTextChange: ((String) -> Unit)? = null,
+    enabled: Boolean = true,
+    inputTestTag: String? = null
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // Поле с набранным текстом
+        val textStyle = MaterialTheme.typography.headlineMedium.copy(
+            fontFamily = FontFamily.Serif,
+            letterSpacing = 1.sp,
+            textAlign = TextAlign.Center
+        )
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -615,17 +768,45 @@ fun LetterPad(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                text = currentText.ifEmpty { "слово появится здесь" },
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 1.sp
-                ),
-                color = if (currentText.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                else MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(16.dp),
-                textAlign = TextAlign.Center
-            )
+            if (onTextChange != null) {
+                BasicTextField(
+                    value = currentText,
+                    onValueChange = { if (enabled) onTextChange(it) },
+                    enabled = enabled,
+                    singleLine = true,
+                    textStyle = textStyle.copy(color = MaterialTheme.colorScheme.onSurface),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .let { if (inputTestTag != null) it.testTag(inputTestTag) else it },
+                    decorationBox = { innerTextField ->
+                        Box(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (currentText.isEmpty()) {
+                                Text(
+                                    text = "слово появится здесь",
+                                    style = textStyle,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
+                            innerTextField()
+                        }
+                    }
+                )
+            } else {
+                Text(
+                    text = currentText.ifEmpty { "слово появится здесь" },
+                    style = textStyle,
+                    color = if (currentText.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                    else MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(16.dp),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
 
         if (bankLetters.isNotEmpty()) {

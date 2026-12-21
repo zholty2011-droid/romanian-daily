@@ -75,6 +75,7 @@ fun RomanianDailyApp(
     val learnedIds by repository.learnedWordIds.collectAsState()
     val wrongIds by repository.wrongIds.collectAsState()
     val currentDay by repository.currentDay.collectAsState()
+    val savedStep by repository.currentStep.collectAsState()
     val streak by repository.streak.collectAsState()
     val attempts by repository.attempts.collectAsState()
     val correct by repository.correct.collectAsState()
@@ -119,7 +120,7 @@ fun RomanianDailyApp(
         DailyPlan.sliceForDay(phrases, allDays, currentDay)
     }
 
-    // Этап 10: каждая тема курса идёт 3 дня (знакомство → примеры из жизни → закрепление)
+    // Этап 12: каждая тема курса идёт 3 дня (знакомство → примеры из жизни → закрепление)
     val dailyNaturalTheme = remember(naturalLessons, currentDay, allDays) {
         NaturalThemes.forDay(naturalLessons, DailyPlan.dayPosition(allDays, currentDay))
     }
@@ -144,9 +145,9 @@ fun RomanianDailyApp(
     var naturalReturnRoute by remember { mutableStateOf("home") }
     var practiceReturnRoute by remember { mutableStateOf("practice") }
 
-    // Comprehensive Daily lesson 11-step flow:
-    // 1=Words, 2=Write, 3=Grammar, 4=Verb, 5=Numbers/Time/Prices,
-    // 6=Listening, 7=Sentence Builder, 8=Dialog, 9=Phrases, 10=Natural, 11=Sentences/Examples
+    // Comprehensive Daily lesson 12-step flow (Study first -> Check after):
+    // Phase 1 (Study): 1=Words, 2=Sentences, 3=Phrases, 4=Dialog, 5=Grammar, 6=Verb, 7=Numbers/Time/Prices
+    // Phase 2 (Check): 8=Write, 9=Listening, 10=Pronunciation, 11=Sentence Builder, 12=Natural
     var dailyStep by rememberSaveable { mutableIntStateOf(1) }
     val ttsAvailability by ttsManager.availability.collectAsState()
     val ttsStatusDetail by ttsManager.statusDetailRu.collectAsState()
@@ -249,13 +250,18 @@ fun RomanianDailyApp(
         }
     }
 
-    fun startDailyFlow() {
+    fun startDailyFlow(forceFromStart: Boolean = false) {
         if (currentDay > lastCourseDay) {
             showCourseCompleteDialog = true
             return
         }
         catchUpMode = false
-        dailyStep = repository.currentStep.value.coerceIn(1, TOTAL_DAILY_STEPS)
+        if (forceFromStart) {
+            dailyStep = 1
+            coroutineScope.launch { repository.setStep(1) }
+        } else {
+            dailyStep = repository.currentStep.value.coerceIn(1, TOTAL_DAILY_STEPS)
+        }
         currentScreen = "daily_flow"
     }
 
@@ -292,7 +298,10 @@ fun RomanianDailyApp(
                     DailyStepper(
                         day = currentDay,
                         step = dailyStep,
-                        onClose = { currentScreen = "home" }
+                        onClose = { currentScreen = "home" },
+                        onSelectStep = { chosen ->
+                            dailyStep = chosen.coerceIn(1, TOTAL_DAILY_STEPS)
+                        }
                     )
                 } else {
                     AppHeader(
@@ -348,6 +357,8 @@ fun RomanianDailyApp(
                                         coroutineScope.launch { repository.setDay(day) }
                                     },
                                     onStartDay = { startDailyFlow() },
+                                    onStartDayFromBeginning = { startDailyFlow(forceFromStart = true) },
+                                    savedStep = savedStep,
                                     onNavigate = { route ->
                                         when (route) {
                                             "natural_hub", "stories", "phrase_expansion", "content_pack", "natural_review" -> {
@@ -406,9 +417,10 @@ fun RomanianDailyApp(
                         "daily_flow" -> {
                             when (step) {
                                 1 -> {
+                                    // Phase 1 (Study) — Step 1: New Words
                                     LessonScreen(
                                         words = dailyWords,
-                                        stepTitle = "День $currentDay • Этап 1/11: Новые слова",
+                                        stepTitle = "День $currentDay • Этап 1/12: Слова (карточки)",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onMarkWord = { wordId, isKnown ->
                                             coroutineScope.launch {
@@ -425,23 +437,32 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 2 -> {
-                                    WriteScreen(
-                                        words = dailyWords,
-                                        allWords = words,
-                                        currentLanguage = currentLanguage,
-                                        targetCount = 20,
-                                        isWriteRussian = false,
-                                        stepTitle = "День $currentDay • Этап 2/11: Правописание",
-                                        finishButtonText = "Далее: Грамматика",
+                                    // Phase 1 (Study) — Step 2: Daily Examples & Sentences
+                                    val dailyExamples = dailyWords.flatMap { w ->
+                                        w.examples.map { ex -> ExampleItem(word = w, example = ex) }
+                                    }.ifEmpty {
+                                        dailyPhrases.ifEmpty { phrases.take(6) }.map { p ->
+                                            ExampleItem(
+                                                word = Word(id = p.id, word = p.ro, translation = p.ru),
+                                                example = Example(ro = p.ro, ru = p.ru)
+                                            )
+                                        }
+                                    }
+
+                                    ExamplesScreen(
+                                        items = dailyExamples,
+                                        title = "День $currentDay • Этап 2/12: Предложения",
+                                        showWordForms = false,
+                                        finishButtonText = "Далее: Фразы дня",
                                         onSpeak = { text -> ttsManager.speak(text) },
-                                        onAnswer = { wordId, isCorrect ->
+                                        onMark = { wordId, exRo, isKnown ->
                                             coroutineScope.launch {
-                                                repository.markResult(wordId, isCorrect)
-                                                repository.recordSkillAttempt(SkillType.VOCABULARY, wordId, isCorrect, "daily_write")
+                                                repository.markExample(wordId, exRo, isKnown)
+                                                repository.recordSkillAttempt(SkillType.COMPREHENSION, wordId, isKnown, "daily_examples")
                                             }
                                         },
                                         onFinish = {
-                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 2: Правописание")
+                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 2: Предложения")
                                             completeStep(3)
                                         },
                                         onSkipStep = { skipStep(3) },
@@ -449,6 +470,46 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 3 -> {
+                                    // Phase 1 (Study) — Step 3: Daily Phrases (100 phrases distributed across the course days)
+                                    PhrasesStudyScreen(
+                                        phrases = dailyPhrases,
+                                        stepTitle = "День $currentDay • Этап 3/12: Фразы дня",
+                                        finishButtonText = "Далее: Живой диалог",
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        onMarkPhrase = { phrase, isKnown ->
+                                            coroutineScope.launch {
+                                                repository.recordSkillAttempt(SkillType.COMPREHENSION, phrase.id, isKnown, "daily_phrases")
+                                            }
+                                        },
+                                        onFinish = {
+                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 3: Фразы дня")
+                                            completeStep(4)
+                                        },
+                                        onSkipStep = { skipStep(4) },
+                                        onBack = { dailyStep = 2 }
+                                    )
+                                }
+                                4 -> {
+                                    // Phase 1 (Study) — Step 4: Dialog of the day
+                                    val dayDialogs = CitizenshipData.dailyDialogs
+                                    val scenarioIndex = ((currentDay - 1) % dayDialogs.size.coerceAtLeast(1))
+                                    val scenario = dayDialogs.getOrNull(scenarioIndex)
+                                        ?: CitizenshipData.dialogs.first()
+
+                                    DialogsScreen(
+                                        initialScenarioId = scenario.id,
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        finishButtonText = "Далее: Грамматика",
+                                        onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Живой диалог")
+                                            completeStep(5)
+                                        },
+                                        onSkipStep = { skipStep(5) },
+                                        onBack = { dailyStep = 3 }
+                                    )
+                                }
+                                5 -> {
+                                    // Phase 1 (Study) — Step 5: Grammar rule of the day (theory first, then short check)
                                     val rule = repository.grammarRules.find { it.day == currentDay }
                                         ?: repository.grammarRules.firstOrNull()
 
@@ -541,46 +602,10 @@ fun RomanianDailyApp(
                                         questions = dayQuestions,
                                         ruleExamples = dayRuleExamples,
                                         onSpeak = { text -> ttsManager.speak(text) },
-                                        stepLabel = "День $currentDay • Этап 3/11: Грамматика",
+                                        stepLabel = "День $currentDay • Этап 5/12: Грамматика",
                                         finishButtonText = "Далее: Глагол дня",
                                         onFinishStep = {
-                                            repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 5, reasonRu = "Этап 3: Грамматика")
-                                            completeStep(4)
-                                        },
-                                        onSkipStep = { skipStep(4) },
-                                        onBack = { dailyStep = 2 }
-                                    )
-                                }
-                                4 -> {
-                                    // Step 4: Verb of the day — conjugation (Prezent / Perfect compus / Viitor) + write drill
-                                    DailyVerbStepScreen(
-                                        currentDay = currentDay,
-                                        currentLanguage = currentLanguage,
-                                        onSpeak = { text -> ttsManager.speak(text) },
-                                        stepLabel = "День $currentDay • Этап 4/11: Глагол дня",
-                                        finishButtonText = "Далее: Числа и время",
-                                        onFinishStep = {
-                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 4: Глагол дня")
-                                            completeStep(5)
-                                        },
-                                        onSkipStep = { skipStep(5) },
-                                        onBack = { dailyStep = 3 }
-                                    )
-                                }
-                                5 -> {
-                                    // Step 5: Numbers, Time, and Prices of the day
-                                    DailyNumbersStepScreen(
-                                        currentDay = currentDay,
-                                        onSpeak = { text -> ttsManager.speak(text) },
-                                        stepLabel = "День $currentDay • Этап 5/11: Числа, время и цены",
-                                        finishButtonText = "Далее: Аудирование",
-                                        onAnswer = { itemDigits, isCorrect ->
-                                            coroutineScope.launch {
-                                                repository.recordSkillAttempt(SkillType.LISTENING, "num_$itemDigits", isCorrect, "daily_numbers")
-                                            }
-                                        },
-                                        onFinishStep = {
-                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 5: Числа, время и цены")
+                                            repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 5, reasonRu = "Этап 5: Грамматика")
                                             completeStep(6)
                                         },
                                         onSkipStep = { skipStep(6) },
@@ -588,23 +613,15 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 6 -> {
-                                    // Step 6: Listening comprehension (strictly today's words)
-                                    ListeningScreen(
-                                        wordsPool = dailyWords.ifEmpty { words.take(10) },
-                                        distractorPool = words,
-                                        maxQuestions = 18,
-                                        prioritizeFirst = true,
-                                        stepTitle = "День $currentDay • Этап 6/11: Слух",
+                                    // Phase 1 (Study) — Step 6: Verb of the day (conjugation table first, then drill)
+                                    DailyVerbStepScreen(
+                                        currentDay = currentDay,
+                                        currentLanguage = currentLanguage,
                                         onSpeak = { text -> ttsManager.speak(text) },
-                                        onAnswer = { wordId, isCorrect ->
-                                            coroutineScope.launch {
-                                                repository.markResult(wordId, isCorrect)
-                                                repository.recordSkillAttempt(SkillType.LISTENING, wordId, isCorrect, "daily_listening")
-                                            }
-                                        },
-                                        finishButtonText = "Далее: Конструктор фраз",
-                                        onFinish = {
-                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 6: Аудирование")
+                                        stepLabel = "День $currentDay • Этап 6/12: Глагол дня",
+                                        finishButtonText = "Далее: Числа и время",
+                                        onFinishStep = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 6: Глагол дня")
                                             completeStep(7)
                                         },
                                         onSkipStep = { skipStep(7) },
@@ -612,7 +629,100 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 7 -> {
-                                    // Step 7: Sentence Builder (strictly today's words)
+                                    // Phase 1 (Study) — Step 7: Numbers, Time, Prices, and Days (cards first, then check)
+                                    DailyNumbersStepScreen(
+                                        currentDay = currentDay,
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        stepLabel = "День $currentDay • Этап 7/12: Числа, время и цены",
+                                        finishButtonText = "Далее: Проверка (Письмо)",
+                                        onAnswer = { itemDigits, isCorrect ->
+                                            coroutineScope.launch {
+                                                repository.recordSkillAttempt(SkillType.LISTENING, "num_$itemDigits", isCorrect, "daily_numbers")
+                                            }
+                                        },
+                                        onFinishStep = {
+                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 7: Числа, время и цены")
+                                            completeStep(8)
+                                        },
+                                        onSkipStep = { skipStep(8) },
+                                        onBack = { dailyStep = 6 }
+                                    )
+                                }
+                                8 -> {
+                                    // Phase 2 (Check) — Step 8: Spelling / Writing test
+                                    WriteScreen(
+                                        words = dailyWords,
+                                        allWords = words,
+                                        currentLanguage = currentLanguage,
+                                        targetCount = 20,
+                                        isWriteRussian = false,
+                                        stepTitle = "День $currentDay • Этап 8/12: Правописание",
+                                        finishButtonText = "Далее: Аудирование",
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        onAnswer = { wordId, isCorrect ->
+                                            coroutineScope.launch {
+                                                repository.markResult(wordId, isCorrect)
+                                                repository.recordSkillAttempt(SkillType.VOCABULARY, wordId, isCorrect, "daily_write")
+                                            }
+                                        },
+                                        onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 8: Правописание")
+                                            completeStep(9)
+                                        },
+                                        onSkipStep = { skipStep(9) },
+                                        onBack = { dailyStep = 7 }
+                                    )
+                                }
+                                9 -> {
+                                    // Phase 2 (Check) — Step 9: Listening comprehension (strictly today's words)
+                                    ListeningScreen(
+                                        wordsPool = dailyWords.ifEmpty { words.take(10) },
+                                        distractorPool = words,
+                                        maxQuestions = 18,
+                                        prioritizeFirst = true,
+                                        stepTitle = "День $currentDay • Этап 9/12: Аудирование",
+                                        onSpeak = { text -> ttsManager.speak(text) },
+                                        onAnswer = { wordId, isCorrect ->
+                                            coroutineScope.launch {
+                                                repository.markResult(wordId, isCorrect)
+                                                repository.recordSkillAttempt(SkillType.LISTENING, wordId, isCorrect, "daily_listening")
+                                            }
+                                        },
+                                        finishButtonText = "Далее: Произношение",
+                                        onFinish = {
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 9: Аудирование")
+                                            completeStep(10)
+                                        },
+                                        onSkipStep = { skipStep(10) },
+                                        onBack = { dailyStep = 8 }
+                                    )
+                                }
+                                10 -> {
+                                    // Phase 2 (Check) — Step 10: Pronunciation of today's words and examples
+                                    PronunciationScreen(
+                                        currentLanguage = currentLanguage,
+                                        wordsPool = dailyWords.ifEmpty { words.take(10) },
+                                        prioritizeWordsPool = true,
+                                        maxExercises = 12,
+                                        stepTitle = "День $currentDay • Этап 10/12: Произношение",
+                                        finishButtonText = "Далее: Конструктор фраз",
+                                        onSpeak = { text -> ttsManager.speakNormal(text) },
+                                        onSpeakSlow = { text -> ttsManager.speakSlow(text) },
+                                        onEvaluated = { phraseRo, isGood ->
+                                            coroutineScope.launch {
+                                                repository.recordSkillAttempt(SkillType.PRONUNCIATION, phraseRo, isGood, "daily_pronunciation")
+                                            }
+                                        },
+                                        onFinish = {
+                                            repository.grantPetBonus(xp = 18, coins = 10, happinessBoost = 5, reasonRu = "Этап 10: Произношение")
+                                            completeStep(11)
+                                        },
+                                        onSkipStep = { skipStep(11) },
+                                        onBack = { dailyStep = 9 }
+                                    )
+                                }
+                                11 -> {
+                                    // Phase 2 (Check) — Step 11: Sentence Builder (now after words, sentences, verb!)
                                     val dayVerb = remember(currentDay, currentLanguage) {
                                         VerbsData.getVerbForDay(currentDay, currentLanguage)
                                     }
@@ -626,63 +736,24 @@ fun RomanianDailyApp(
                                         wordsPool = dailyWords.ifEmpty { words.take(10) },
                                         extraKnownTokens = dayVerbTokens,
                                         maxPuzzles = 5,
-                                        stepTitle = "День $currentDay • Этап 7/11: Конструктор",
+                                        stepTitle = "День $currentDay • Этап 11/12: Конструктор",
                                         onSpeak = { text -> ttsManager.speak(text) },
                                         onAnswer = { sentenceRo, isCorrect ->
                                             coroutineScope.launch {
                                                 repository.recordSkillAttempt(SkillType.SPEAKING, sentenceRo, isCorrect, "daily_sentence_builder")
                                             }
                                         },
-                                        finishButtonText = "Далее: Живой диалог",
-                                        onFinish = {
-                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 7: Конструктор")
-                                            completeStep(8)
-                                        },
-                                        onSkipStep = { skipStep(8) },
-                                        onBack = { dailyStep = 6 }
-                                    )
-                                }
-                                8 -> {
-                                    // Step 8: Dialog of the day
-                                    val dayDialogs = CitizenshipData.dailyDialogs
-                                    val scenarioIndex = ((currentDay - 1) % dayDialogs.size.coerceAtLeast(1))
-                                    val scenario = dayDialogs.getOrNull(scenarioIndex)
-                                        ?: CitizenshipData.dialogs.first()
-
-                                    DialogsScreen(
-                                        initialScenarioId = scenario.id,
-                                        onSpeak = { text -> ttsManager.speak(text) },
-                                        finishButtonText = "Далее: Фразы дня",
-                                        onFinish = {
-                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 8: Живой диалог")
-                                            completeStep(9)
-                                        },
-                                        onSkipStep = { skipStep(9) },
-                                        onBack = { dailyStep = 7 }
-                                    )
-                                }
-                                9 -> {
-                                    // Step 9: Daily Phrases (100 phrases distributed across the course days)
-                                    PhrasesStudyScreen(
-                                        phrases = dailyPhrases,
-                                        stepTitle = "День $currentDay • Этап 9/11: Фразы дня",
                                         finishButtonText = "Далее: Сцены на румынском",
-                                        onSpeak = { text -> ttsManager.speak(text) },
-                                        onMarkPhrase = { phrase, isKnown ->
-                                            coroutineScope.launch {
-                                                repository.recordSkillAttempt(SkillType.COMPREHENSION, phrase.id, isKnown, "daily_phrases")
-                                            }
-                                        },
                                         onFinish = {
-                                            repository.grantPetBonus(xp = 15, coins = 8, happinessBoost = 4, reasonRu = "Этап 9: Фразы дня")
-                                            completeStep(10)
+                                            repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 11: Конструктор")
+                                            completeStep(12)
                                         },
-                                        onSkipStep = { skipStep(10) },
-                                        onBack = { dailyStep = 8 }
+                                        onSkipStep = { skipStep(12) },
+                                        onBack = { dailyStep = 10 }
                                     )
                                 }
-                                10 -> {
-                                    // Step 10: Romanian Naturally Course slice (4 immersion steps per day covering A0-B2)
+                                12 -> {
+                                    // Phase 2 (Check) — Step 12: Final step — Romanian Naturally Course slice
                                     if (dailyNaturalLesson != null) {
                                         NaturalLessonScreen(
                                             lesson = dailyNaturalLesson,
@@ -697,47 +768,17 @@ fun RomanianDailyApp(
                                             onSaveProgress = { _, _, _, _, _ -> },
                                             stepTitlePrefix = "День $currentDay • Тема ${dailyNaturalTheme?.themeNumber ?: 1}/${dailyNaturalTheme?.themesTotal ?: 1} • Урок ${dailyNaturalTheme?.part ?: 1}/${dailyNaturalTheme?.partsTotal ?: 1}",
                                             theme = dailyNaturalTheme,
-                                            finishButtonText = "Далее: Предложения",
+                                            finishButtonText = "Завершить день 🎉",
                                             onFinishStep = {
-                                                repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 6, reasonRu = "Этап 10: Курс Natural")
-                                                completeStep(11)
+                                                repository.grantPetBonus(xp = 20, coins = 12, happinessBoost = 6, reasonRu = "Этап 12: Курс Natural")
+                                                finishDay(skippedLast = false)
                                             },
-                                            onSkipStep = { skipStep(11) },
-                                            onBack = { dailyStep = 9 }
+                                            onSkipStep = { finishDay(skippedLast = true) },
+                                            onBack = { dailyStep = 11 }
                                         )
                                     } else {
-                                        LaunchedEffect(Unit) { dailyStep = 11 }
+                                        LaunchedEffect(Unit) { finishDay(skippedLast = false) }
                                     }
-                                }
-                                11 -> {
-                                    // Step 11: Final Daily Examples & Sentences
-                                    val dailyExamples = dailyWords.flatMap { w ->
-                                        w.examples.map { ex -> ExampleItem(word = w, example = ex) }
-                                    }.ifEmpty {
-                                        dailyPhrases.ifEmpty { phrases.take(6) }.map { p ->
-                                            ExampleItem(
-                                                word = Word(id = p.id, word = p.ro, translation = p.ru),
-                                                example = Example(ro = p.ro, ru = p.ru)
-                                            )
-                                        }
-                                    }
-
-                                    ExamplesScreen(
-                                        items = dailyExamples,
-                                        title = "День $currentDay • Этап 11/11: Предложения",
-                                        showWordForms = false,
-                                        finishButtonText = "Завершить день 🎉",
-                                        onSpeak = { text -> ttsManager.speak(text) },
-                                        onMark = { wordId, exRo, isKnown ->
-                                            coroutineScope.launch {
-                                                repository.markExample(wordId, exRo, isKnown)
-                                                repository.recordSkillAttempt(SkillType.COMPREHENSION, wordId, isKnown, "daily_examples")
-                                            }
-                                        },
-                                        onFinish = { finishDay(skippedLast = false) },
-                                        onSkipStep = { finishDay(skippedLast = true) },
-                                        onBack = { dailyStep = 10 }
-                                    )
                                 }
                             }
                         }
@@ -1003,6 +1044,9 @@ fun RomanianDailyApp(
                                     coroutineScope.launch { repository.resetToDefaultCourse() }
                                 },
                                 petName = petState.name,
+                                lastBackupLabel = repository.getLastBackupLabel(),
+                                onExportJson = { repository.exportBackupJson() },
+                                onImportJson = { json -> repository.importBackupJson(json) },
                                 onBack = { currentScreen = "home" }
                             )
                         }

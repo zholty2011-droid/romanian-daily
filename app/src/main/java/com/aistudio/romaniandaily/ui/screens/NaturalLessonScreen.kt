@@ -168,7 +168,10 @@ fun NaturalLessonScreen(
             Button(
                 onClick = { onFinishStep?.invoke() ?: onBack() },
                 shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = QuizletBlue),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp)
@@ -224,13 +227,13 @@ fun NaturalLessonScreen(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = QuizletBlueSoft
+                    color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
                         text = step.type.badgeRu.uppercase(),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = QuizletBlue,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
                         letterSpacing = 0.8.sp,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
@@ -245,10 +248,10 @@ fun NaturalLessonScreen(
 
             Surface(
                 shape = CircleShape,
-                color = if (autoPlayAudio) QuizletGreenSoft else MaterialTheme.colorScheme.surfaceVariant,
+                color = if (autoPlayAudio) AppPalette.successContainer else MaterialTheme.colorScheme.surfaceVariant,
                 border = BorderStroke(
                     1.dp,
-                    if (autoPlayAudio) QuizletGreen.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
+                    if (autoPlayAudio) AppPalette.success.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant
                 ),
                 modifier = Modifier
                     .clickable { autoPlayAudio = !autoPlayAudio }
@@ -262,14 +265,14 @@ fun NaturalLessonScreen(
                     Icon(
                         imageVector = if (autoPlayAudio) Icons.Default.VolumeUp else Icons.Default.VolumeOff,
                         contentDescription = "Автоозвучка шагов",
-                        tint = if (autoPlayAudio) QuizletGreenDark else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = if (autoPlayAudio) AppPalette.success else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
                         text = if (autoPlayAudio) "Автозвук ВКЛ" else "Автозвук ВЫКЛ",
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (autoPlayAudio) QuizletGreenDark else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = if (autoPlayAudio) AppPalette.success else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -284,7 +287,7 @@ fun NaturalLessonScreen(
         if (currentIndex == 0 && showIntro) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = QuizletBlueSoft,
+                color = MaterialTheme.colorScheme.primaryContainer,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("natural_intro")
@@ -297,7 +300,7 @@ fun NaturalLessonScreen(
                         text = "Как проходить этот этап",
                         fontSize = 14.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = QuizletBlue
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     Text(
                         text = (if (theme != null) "Каждая тема идёт ${theme.partsTotal} дня: знакомство, примеры из жизни и закрепление. " else "") +
@@ -307,13 +310,17 @@ fun NaturalLessonScreen(
                             "На каждом шаге сверху написано, что нужно сделать.",
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                     TextButton(
                         onClick = { showIntro = false },
                         modifier = Modifier.align(Alignment.End)
                     ) {
-                        Text("Понятно", fontWeight = FontWeight.Bold, color = QuizletBlue)
+                        Text(
+                            "Понятно",
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
                     }
                 }
             }
@@ -322,8 +329,8 @@ fun NaturalLessonScreen(
         // Что делать на этом шаге — простыми словами
         Surface(
             shape = RoundedCornerShape(14.dp),
-            color = QuizletYellowSoft,
-            border = BorderStroke(1.dp, QuizletYellowDark.copy(alpha = 0.35f)),
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)),
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("natural_task")
@@ -336,7 +343,7 @@ fun NaturalLessonScreen(
                     text = "Задание",
                     fontSize = 11.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = QuizletYellowDark,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     letterSpacing = 0.8.sp
                 )
                 Text(
@@ -344,7 +351,7 @@ fun NaturalLessonScreen(
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                     lineHeight = 20.sp,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
                 val hint = cleanNaturalHint(step.instructionRu)
                 if (hint.isNotEmpty()) {
@@ -352,7 +359,7 @@ fun NaturalLessonScreen(
                         text = hint,
                         fontSize = 13.sp,
                         lineHeight = 18.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
                     )
                 }
             }
@@ -378,7 +385,7 @@ fun NaturalLessonScreen(
                         text = step.sceneTitleRu,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = QuizletBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
 
@@ -440,27 +447,27 @@ fun NaturalLessonScreen(
                         imageVector = if (showTranslation) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                         contentDescription = if (showTranslation) "Скрыть перевод" else "Показать перевод",
                         modifier = Modifier.size(18.dp),
-                        tint = QuizletBlue
+                        tint = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = if (showTranslation) "Скрыть перевод" else "Показать перевод",
                         fontWeight = FontWeight.Bold,
-                        color = QuizletBlue
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
 
                 AnimatedVisibility(visible = showTranslation) {
                     Surface(
                         shape = RoundedCornerShape(12.dp),
-                        color = QuizletBlueSoft,
+                        color = MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = step.translationRu,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color = QuizletBlue,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.padding(12.dp)
                         )
@@ -476,13 +483,13 @@ fun NaturalLessonScreen(
                     step.options.forEach { opt ->
                         val isSelected = selectedOptionId == opt.id
                         val bgColor = when {
-                            isSelected && opt.isCorrect -> QuizletGreenSoft
-                            isSelected && !opt.isCorrect -> QuizletCoralSoft
+                            isSelected && opt.isCorrect -> AppPalette.successContainer
+                            isSelected && !opt.isCorrect -> AppPalette.dangerContainer
                             else -> MaterialTheme.colorScheme.surface
                         }
                         val borderColor = when {
-                            isSelected && opt.isCorrect -> QuizletGreen
-                            isSelected && !opt.isCorrect -> QuizletCoral
+                            isSelected && opt.isCorrect -> AppPalette.success
+                            isSelected && !opt.isCorrect -> AppPalette.danger
                             else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                         }
 
@@ -535,7 +542,7 @@ fun NaturalLessonScreen(
                                     Icon(
                                         imageVector = Icons.Default.CheckCircle,
                                         contentDescription = "Верно",
-                                        tint = QuizletGreen
+                                        tint = AppPalette.success
                                     )
                                 }
                             }
@@ -545,8 +552,8 @@ fun NaturalLessonScreen(
                     if (optionWasCorrect == false) {
                         Surface(
                             shape = RoundedCornerShape(14.dp),
-                            color = QuizletYellowSoft,
-                            border = BorderStroke(1.dp, QuizletYellowDark.copy(alpha = 0.45f)),
+                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(
@@ -556,7 +563,7 @@ fun NaturalLessonScreen(
                                 Text(
                                     text = "Спокойная подсказка: не торопитесь. Прослушайте медленную версию и обратите внимание на смысл сцены.",
                                     fontSize = 13.sp,
-                                    color = QuizletYellowDark,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 OutlinedButton(
@@ -573,7 +580,7 @@ fun NaturalLessonScreen(
                                         text = "🐢 Медленное аудио + пояснение",
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = QuizletYellowDark
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer
                                     )
                                 }
                             }
@@ -605,7 +612,10 @@ fun NaturalLessonScreen(
                                 advanceToNext()
                             },
                             shape = RoundedCornerShape(14.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = QuizletGreen),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = AppPalette.success,
+                                contentColor = MaterialTheme.colorScheme.onPrimary
+                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .defaultMinSize(minHeight = 48.dp)
@@ -651,7 +661,7 @@ fun NaturalLessonScreen(
                                     text = "ИСТОРИЯ ЦЕЛИКОМ (${linkedStory.lines.size} РЕПЛИК)",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = QuizletBlue,
+                                    color = MaterialTheme.colorScheme.primary,
                                     letterSpacing = 0.8.sp
                                 )
                                 TextButton(
@@ -709,7 +719,7 @@ fun NaturalLessonScreen(
                                                 Icon(
                                                     imageVector = Icons.Default.VolumeUp,
                                                     contentDescription = "Озвучить строку",
-                                                    tint = QuizletBlue,
+                                                    tint = MaterialTheme.colorScheme.primary,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }
@@ -736,7 +746,7 @@ fun NaturalLessonScreen(
                                     text = "ПРОВЕРКА ПОНИМАНИЯ (${qIndex + 1}/${storyQuestions.size})",
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.ExtraBold,
-                                    color = QuizletBlue,
+                                    color = MaterialTheme.colorScheme.primary,
                                     letterSpacing = 0.8.sp
                                 )
                                 Text(
@@ -751,15 +761,15 @@ fun NaturalLessonScreen(
                                     Surface(
                                         shape = RoundedCornerShape(12.dp),
                                         color = when {
-                                            isSel && isCorr -> QuizletGreenSoft
-                                            isSel && !isCorr -> QuizletCoralSoft
+                                            isSel && isCorr -> AppPalette.successContainer
+                                            isSel && !isCorr -> AppPalette.dangerContainer
                                             else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
                                         },
                                         border = BorderStroke(
                                             1.2.dp,
                                             when {
-                                                isSel && isCorr -> QuizletGreen
-                                                isSel && !isCorr -> QuizletCoral
+                                                isSel && isCorr -> AppPalette.success
+                                                isSel && !isCorr -> AppPalette.danger
                                                 else -> Color.Transparent
                                             }
                                         ),
@@ -781,6 +791,7 @@ fun NaturalLessonScreen(
                                             text = optText,
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
                                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
                                         )
                                     }
@@ -789,7 +800,7 @@ fun NaturalLessonScreen(
                                     Text(
                                         text = storyQuestion.explanationRu,
                                         fontSize = 12.sp,
-                                        color = QuizletBlue,
+                                        color = MaterialTheme.colorScheme.primary,
                                         fontWeight = FontWeight.Medium
                                     )
                                 }
@@ -808,8 +819,8 @@ fun NaturalLessonScreen(
         if (step.grammarNoteRu.isNotEmpty()) {
             Surface(
                 shape = RoundedCornerShape(14.dp),
-                color = QuizletYellowSoft,
-                border = BorderStroke(1.dp, QuizletYellowDark.copy(alpha = 0.35f)),
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.4f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { showGrammarNote = !showGrammarNote }
@@ -820,13 +831,13 @@ fun NaturalLessonScreen(
                         text = if (showGrammarNote) "💡 Короткое пояснение ▲" else "💡 Показать пояснение конструкции ▼",
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        color = QuizletYellowDark
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     AnimatedVisibility(visible = showGrammarNote) {
                         Text(
                             text = step.grammarNoteRu,
                             fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.padding(top = 6.dp),
                             lineHeight = 18.sp
                         )
@@ -853,7 +864,10 @@ fun NaturalLessonScreen(
                 },
                 enabled = !needsCorrectSelection,
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = QuizletBlue),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 52.dp)
