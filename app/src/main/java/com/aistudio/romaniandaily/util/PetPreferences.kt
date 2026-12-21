@@ -69,7 +69,9 @@ object PetPreferences {
     }
 
     fun applyElapsedTime(state: PetState, nowMillis: Long): PetState {
-        if (!state.isAdopted || state.lastUpdatedMillis <= 0L) {
+        // Питомца нет — менять и сохранять нечего
+        if (!state.isAdopted) return state
+        if (state.lastUpdatedMillis <= 0L) {
             return state.copy(lastUpdatedMillis = nowMillis)
         }
         val elapsedMs = (nowMillis - state.lastUpdatedMillis).coerceAtLeast(0L)

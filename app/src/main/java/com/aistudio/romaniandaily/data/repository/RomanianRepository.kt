@@ -133,7 +133,8 @@ class RomanianRepository(private val context: Context) {
     val adaptiveRecommendation: StateFlow<AdaptiveRecommendation> = _adaptiveRecommendation.asStateFlow()
 
     // Tamagotchi Pet Companion State
-    private val _petState = MutableStateFlow(PetState())
+    // Загружается сразу, а не в initialize(): onResume() срабатывает раньше и сохранил бы пустого питомца поверх настоящего
+    private val _petState = MutableStateFlow(PetPreferences.load(context))
     val petState: StateFlow<PetState> = _petState.asStateFlow()
 
     private val _petBonusEvent = MutableStateFlow<PetBonusEvent?>(null)
@@ -142,7 +143,6 @@ class RomanianRepository(private val context: Context) {
     suspend fun initialize() = withContext(Dispatchers.IO) {
         val lang = LanguagePreferences.getLanguage(context)
         _currentLanguage.value = lang
-        _petState.value = PetPreferences.load(context)
         loadLanguageData(lang)
         loadProgressFromDb()
         refreshCombinedWords()
