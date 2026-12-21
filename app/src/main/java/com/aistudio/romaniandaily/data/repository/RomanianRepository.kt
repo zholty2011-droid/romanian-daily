@@ -1398,4 +1398,410 @@ class RomanianRepository(private val context: Context) {
     fun consumePetBonusEvent() {
         _petBonusEvent.value = null
     }
+
+    // =========================================================================
+    // FULL PROGRESS BACKUP & RESTORE (SAF JSON, ZERO STORAGE PERMISSIONS)
+    // =========================================================================
+
+    fun getLastBackupLabel(): String? {
+        val ts = dailyFlowPrefs.getLong("last_backup_at", 0L)
+        if (ts <= 0L) return null
+        return SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault()).format(Date(ts))
+    }
+
+    private fun saveLastBackupNow() {
+        dailyFlowPrefs.edit().putLong("last_backup_at", System.currentTimeMillis()).apply()
+    }
+
+    suspend fun exportBackupJson(): String = withContext(Dispatchers.IO) {
+        persistProgress()
+        val root = JSONObject()
+        root.put("format", "romanian_daily_backup")
+        root.put("version", 1)
+        root.put("createdAtMillis", System.currentTimeMillis())
+        root.put("activeLanguage", _currentLanguage.value.code)
+
+        // All languages' progress rows
+        val progressArr = JSONArray()
+        AppLanguage.entries.forEach { lang ->
+            val p = dao.getProgress(lang.dbId) ?: return@forEach
+            val obj = JSONObject()
+            obj.put("id", p.id)
+            obj.put("currentDay", p.currentDay)
+            obj.put("currentStep", p.currentStep)
+            obj.put("lastScreen", p.lastScreen)
+            obj.put("streak", p.streak)
+            obj.put("lastStudyDate", p.lastStudyDate ?: JSONObject.NULL)
+            obj.put("attempts", p.attempts)
+            obj.put("correct", p.correct)
+            obj.put("learnedIdsJson", p.learnedIdsJson)
+            obj.put("wrongIdsJson", p.wrongIdsJson)
+            obj.put("exampleMarksJson", p.exampleMarksJson)
+            obj.put("srsMapJson", p.srsMapJson)
+            obj.put("hardStreakJson", p.hardStreakJson)
+            progressArr.put(obj)
+        }
+        root.put("userProgress", progressArr)
+
+        // Study days
+        val daysArr = JSONArray()
+        dao.getAllStudyDays().forEach { daysArr.put(it) }
+        root.put("studyDays", daysArr)
+
+        // Custom words
+        val wordsArr = JSONArray()
+        dao.getCustomWords().forEach { w ->
+            wordsArr.put(JSONObject().apply {
+                put("id", w.id)
+                put("word", w.word)
+                put("translation", w.translation)
+                put("transcription", w.transcription)
+                put("day", w.day)
+            })
+        }
+        root.put("customWords", wordsArr)
+
+        // Custom phrases
+        val phrasesArr = JSONArray()
+        dao.getCustomPhrases().forEach { ph ->
+            phrasesArr.put(JSONObject().apply {
+                put("id", ph.id)
+                put("place", ph.place)
+                put("ro", ph.ro)
+                put("ru", ph.ru)
+            })
+        }
+        root.put("customPhrases", phrasesArr)
+
+        // Skill metrics
+        val skillsArr = JSONArray()
+        dao.getSkillMetrics().forEach { s ->
+            skillsArr.put(JSONObject().apply {
+                put("skillKey", s.skillKey)
+                put("attempts", s.attempts)
+                put("correct", s.correct)
+                put("lastUpdatedAt", s.lastUpdatedAt)
+            })
+        }
+        root.put("skillMetrics", skillsArr)
+
+        // Natural item states
+        val itemsArr = JSONArray()
+        dao.getAllItemStates().forEach { item ->
+            itemsArr.put(JSONObject().apply {
+                put("itemId", item.itemId)
+                put("state", item.state)
+                put("contextsSeen", item.contextsSeen)
+                put("contextTagsJson", item.contextTagsJson)
+                put("correctCount", item.correctCount)
+                put("wrongCount", item.wrongCount)
+                put("intervalMinutes", item.intervalMinutes)
+                put("nextDueAt", item.nextDueAt)
+                put("lastReviewedAt", item.lastReviewedAt)
+            })
+        }
+        root.put("naturalItemStates", itemsArr)
+
+        // Natural lesson progress
+        val lessonsArr = JSONArray()
+        dao.getAllLessonProgress().forEach { lp ->
+            lessonsArr.put(JSONObject().apply {
+                put("lessonId", lp.lessonId)
+                put("completedSteps", lp.completedSteps)
+                put("totalSteps", lp.totalSteps)
+                put("isCompleted", lp.isCompleted)
+                put("lastScorePct", lp.lastScorePct)
+                put("completedAt", lp.completedAt)
+            })
+        }
+        root.put("naturalLessonProgress", lessonsArr)
+
+        // Daily flow skipped steps
+        root.put("dailyFlow", JSONObject().apply {
+            put("day", dailyFlowPrefs.getInt("day", -1))
+            put("skipped", dailyFlowPrefs.getString("skipped", "").orEmpty())
+        })
+
+        // Natural detected level
+        root.put("naturalPrefs", JSONObject().apply {
+            val lvl = naturalPrefs.getString("detected_level", null)
+            put("detectedLevel", lvl ?: JSONObject.NULL)
+        })
+
+        // Learned verbs per language
+        val verbsObj = JSONObject()
+        AppLanguage.entries.forEach { lang ->
+            val setArr = JSONArray()
+            VerbsData.getLearnedVerbs(context, lang).forEach { setArr.put(it) }
+            verbsObj.put(lang.code, setArr)
+        }
+        root.put("learnedVerbs", verbsObj)
+
+        // Finished live dialogs
+        root.put("liveDialogsDone", JSONArray().apply {
+            LiveDialogProgress.done(context).forEach { put(it) }
+        })
+
+        // Pet state
+        val pet = _petState.value
+        root.put("pet", JSONObject().apply {
+            put("species", pet.species?.key ?: JSONObject.NULL)
+            put("name", pet.name)
+            put("xp", pet.xp)
+            put("coins", pet.coins)
+            put("hunger", pet.hunger)
+            put("happiness", pet.happiness)
+            put("energy", pet.energy)
+            put("equippedAccessory", pet.equippedAccessory.key)
+            put("lastUpdatedMillis", pet.lastUpdatedMillis)
+            put("totalPetsCount", pet.totalPetsCount)
+            put("totalFeedsCount", pet.totalFeedsCount)
+            put("totalDaysRewarded", pet.totalDaysRewarded)
+            put("totalLevelsRewarded", pet.totalLevelsRewarded)
+            put("totalTasksRewarded", pet.totalTasksRewarded)
+        })
+
+        saveLastBackupNow()
+        root.toString(2)
+    }
+
+    suspend fun importBackupJson(jsonStr: String): Result<String> = withContext(Dispatchers.IO) {
+        try {
+            val root = JSONObject(jsonStr.trim())
+            val format = root.optString("format", "")
+            val looksValid = format == "romanian_daily_backup" ||
+                root.has("userProgress") ||
+                root.has("studyDays") ||
+                root.has("pet")
+            if (!looksValid) {
+                return@withContext Result.failure(IllegalArgumentException("Это не файл резервной копии Romanian Daily."))
+            }
+
+            // 1. User progress for all languages
+            val progressArr = root.optJSONArray("userProgress")
+            var restoredDaysCount = 0
+            if (progressArr != null) {
+                for (i in 0 until progressArr.length()) {
+                    val obj = progressArr.getJSONObject(i)
+                    val lastDate = if (obj.isNull("lastStudyDate")) null else obj.optString("lastStudyDate", "").ifBlank { null }
+                    dao.saveProgress(
+                        ProgressEntity(
+                            id = obj.optInt("id", 1),
+                            currentDay = obj.optInt("currentDay", 1).coerceAtLeast(1),
+                            currentStep = obj.optInt("currentStep", 1).coerceIn(1, TOTAL_DAILY_STEPS),
+                            lastScreen = obj.optString("lastScreen", "home").ifBlank { "home" },
+                            streak = obj.optInt("streak", 0).coerceAtLeast(0),
+                            lastStudyDate = lastDate,
+                            attempts = obj.optInt("attempts", 0).coerceAtLeast(0),
+                            correct = obj.optInt("correct", 0).coerceAtLeast(0),
+                            learnedIdsJson = obj.optString("learnedIdsJson", "[]"),
+                            wrongIdsJson = obj.optString("wrongIdsJson", "[]"),
+                            exampleMarksJson = obj.optString("exampleMarksJson", "{}"),
+                            srsMapJson = obj.optString("srsMapJson", "{}"),
+                            hardStreakJson = obj.optString("hardStreakJson", "{}")
+                        )
+                    )
+                }
+            }
+
+            // 2. Study days
+            root.optJSONArray("studyDays")?.let { arr ->
+                dao.clearStudyDays()
+                for (i in 0 until arr.length()) {
+                    val d = arr.optString(i, "").trim()
+                    if (d.isNotEmpty()) {
+                        dao.insertStudyDay(StudyDayEntity(d))
+                        restoredDaysCount++
+                    }
+                }
+            }
+
+            // 3. Custom words
+            var restoredWordsCount = 0
+            root.optJSONArray("customWords")?.let { arr ->
+                dao.clearCustomWords()
+                val words = mutableListOf<CustomWordEntity>()
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    words.add(
+                        CustomWordEntity(
+                            id = o.optString("id", "restored-$i"),
+                            word = o.optString("word", ""),
+                            translation = o.optString("translation", ""),
+                            transcription = o.optString("transcription", ""),
+                            day = o.optInt("day", 1)
+                        )
+                    )
+                }
+                if (words.isNotEmpty()) {
+                    dao.insertCustomWords(words)
+                    restoredWordsCount = words.size
+                }
+            }
+
+            // 4. Custom phrases
+            root.optJSONArray("customPhrases")?.let { arr ->
+                dao.clearCustomPhrases()
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    dao.insertCustomPhrase(
+                        CustomPhraseEntity(
+                            id = o.optString("id", "restored-p-$i"),
+                            place = o.optString("place", "home"),
+                            ro = o.optString("ro", ""),
+                            ru = o.optString("ru", "")
+                        )
+                    )
+                }
+            }
+
+            // 5. Skill metrics
+            root.optJSONArray("skillMetrics")?.let { arr ->
+                dao.clearSkillMetrics()
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    val key = o.optString("skillKey", "")
+                    if (key.isNotEmpty()) {
+                        dao.upsertSkillMetric(
+                            SkillMetricsEntity(
+                                skillKey = key,
+                                attempts = o.optInt("attempts", 0),
+                                correct = o.optInt("correct", 0),
+                                lastUpdatedAt = o.optLong("lastUpdatedAt", 0L)
+                            )
+                        )
+                    }
+                }
+            }
+
+            // 6. Natural item states
+            root.optJSONArray("naturalItemStates")?.let { arr ->
+                dao.clearItemStates()
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    val id = o.optString("itemId", "")
+                    if (id.isNotEmpty()) {
+                        dao.upsertItemState(
+                            NaturalItemStateEntity(
+                                itemId = id,
+                                state = o.optString("state", "NEW"),
+                                contextsSeen = o.optInt("contextsSeen", 0),
+                                contextTagsJson = o.optString("contextTagsJson", "[]"),
+                                correctCount = o.optInt("correctCount", 0),
+                                wrongCount = o.optInt("wrongCount", 0),
+                                intervalMinutes = o.optInt("intervalMinutes", 5),
+                                nextDueAt = o.optLong("nextDueAt", 0L),
+                                lastReviewedAt = o.optLong("lastReviewedAt", 0L)
+                            )
+                        )
+                    }
+                }
+            }
+
+            // 7. Natural lesson progress
+            root.optJSONArray("naturalLessonProgress")?.let { arr ->
+                dao.clearLessonProgress()
+                for (i in 0 until arr.length()) {
+                    val o = arr.getJSONObject(i)
+                    val id = o.optString("lessonId", "")
+                    if (id.isNotEmpty()) {
+                        dao.upsertLessonProgress(
+                            NaturalLessonProgressEntity(
+                                lessonId = id,
+                                completedSteps = o.optInt("completedSteps", 0),
+                                totalSteps = o.optInt("totalSteps", 0),
+                                isCompleted = o.optBoolean("isCompleted", false),
+                                lastScorePct = o.optInt("lastScorePct", 0),
+                                completedAt = o.optLong("completedAt", 0L)
+                            )
+                        )
+                    }
+                }
+            }
+
+            // 8. Daily flow prefs
+            root.optJSONObject("dailyFlow")?.let { df ->
+                dailyFlowPrefs.edit()
+                    .putInt("day", df.optInt("day", -1))
+                    .putString("skipped", df.optString("skipped", ""))
+                    .apply()
+            }
+
+            // 9. Natural detected level
+            root.optJSONObject("naturalPrefs")?.let { np ->
+                val lvlStr = if (np.isNull("detectedLevel")) null else np.optString("detectedLevel", "").ifBlank { null }
+                naturalPrefs.edit().putString("detected_level", lvlStr).apply()
+                _detectedNaturalLevel.value = lvlStr?.let { CefrLevel.fromCode(it) }
+            }
+
+            // 10. Learned verbs per language
+            root.optJSONObject("learnedVerbs")?.let { vo ->
+                AppLanguage.entries.forEach { lang ->
+                    vo.optJSONArray(lang.code)?.let { arr ->
+                        val set = mutableSetOf<String>()
+                        for (i in 0 until arr.length()) {
+                            val inf = arr.optString(i, "").trim()
+                            if (inf.isNotEmpty()) set.add(inf)
+                        }
+                        context.getSharedPreferences("verbs_learned_${lang.code}", Context.MODE_PRIVATE)
+                            .edit()
+                            .putStringSet("learned_verb_infinitives", set)
+                            .apply()
+                    }
+                }
+            }
+
+            // Finished live dialogs (нет в старых копиях — тогда отметки не трогаем)
+            root.optJSONArray("liveDialogsDone")?.let { arr ->
+                val ids = (0 until arr.length()).map { arr.optString(it, "") }.filter { it.isNotBlank() }.toSet()
+                LiveDialogProgress.setDone(context, ids)
+            }
+
+            // 11. Pet state
+            var petSummary = ""
+            root.optJSONObject("pet")?.let { po ->
+                val speciesKey = if (po.isNull("species")) null else po.optString("species", "").ifBlank { null }
+                val restoredPet = PetState(
+                    species = PetSpecies.fromKey(speciesKey),
+                    name = po.optString("name", ""),
+                    xp = po.optInt("xp", 0).coerceAtLeast(0),
+                    coins = po.optInt("coins", 0).coerceAtLeast(0),
+                    hunger = po.optInt("hunger", 85).coerceIn(10, 100),
+                    happiness = po.optInt("happiness", 85).coerceIn(10, 100),
+                    energy = po.optInt("energy", 90).coerceIn(10, 100),
+                    equippedAccessory = PetAccessory.fromKey(po.optString("equippedAccessory", null)),
+                    lastUpdatedMillis = po.optLong("lastUpdatedMillis", System.currentTimeMillis()),
+                    totalPetsCount = po.optInt("totalPetsCount", 0),
+                    totalFeedsCount = po.optInt("totalFeedsCount", 0),
+                    totalDaysRewarded = po.optInt("totalDaysRewarded", 0),
+                    totalLevelsRewarded = po.optInt("totalLevelsRewarded", 0),
+                    totalTasksRewarded = po.optInt("totalTasksRewarded", 0)
+                )
+                PetPreferences.save(context, restoredPet)
+                _petState.value = restoredPet
+                if (restoredPet.isAdopted) {
+                    petSummary = ", питомец ${restoredPet.name} (ур. ${restoredPet.level})"
+                }
+            }
+
+            // 12. Active language & reload all flows
+            val activeLangCode = root.optString("activeLanguage", _currentLanguage.value.code)
+            val lang = AppLanguage.fromCode(activeLangCode)
+            _currentLanguage.value = lang
+            LanguagePreferences.setLanguage(context, lang)
+            loadLanguageData(lang)
+            loadProgressFromDb()
+            refreshCombinedWords()
+            refreshCombinedPhrases()
+            refreshNaturalMetricsFromDb()
+
+            val learnedTotal = _learnedWordIds.value.size
+            val wordsPart = if (restoredWordsCount > 0) ", своих слов: $restoredWordsCount" else ""
+            Result.success(
+                "Восстановлено: день ${_currentDay.value}, выучено $learnedTotal слов, дней занятий: $restoredDaysCount$wordsPart$petSummary."
+            )
+        } catch (e: Exception) {
+            Result.failure(IllegalArgumentException("Не удалось прочитать файл копии: ${e.message ?: "ошибка формата"}"))
+        }
+    }
 }

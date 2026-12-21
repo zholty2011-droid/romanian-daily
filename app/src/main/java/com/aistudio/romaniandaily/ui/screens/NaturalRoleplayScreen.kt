@@ -9,17 +9,23 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -29,11 +35,94 @@ import com.aistudio.romaniandaily.ui.components.DualSpeedAudioBar
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
+import java.text.Normalizer
+
+private val RoleplayDiacritics = listOf("ă", "â", "î", "ș", "ț")
 
 private enum class RoleplayPracticeMode(val label: String) {
     NATURAL_CHOICE("Естественный ответ"),
+    FREE_WRITING("Свой ответ"),
     CHUNK_BUILD("Сборка из блоков"),
     FREE_SPEAKING("Свободная речь")
+}
+
+private data class RoleplayReplyEval(
+    val submittedText: String,
+    val bestReference: String,
+    val exactMatch: Boolean,
+    val diacriticOnlyDiff: Boolean,
+    val matchedWordsCount: Int,
+    val referenceWordsCount: Int
+) {
+    val isStrongMatch: Boolean
+        get() = exactMatch || diacriticOnlyDiff || (referenceWordsCount > 0 && matchedWordsCount.toFloat() / referenceWordsCount >= 0.6f)
+}
+
+private fun normalizeRo(text: String, stripDiacritics: Boolean): String {
+    var s = text.lowercase().trim()
+    if (stripDiacritics) {
+        s = Normalizer.normalize(s, Normalizer.Form.NFD)
+            .replace(Regex("\\p{InCombiningDiacriticalMarks}+"), "")
+            .replace('ș', 's').replace('ş', 's')
+            .replace('ț', 't').replace('ţ', 't')
+    }
+    return s.replace(Regex("[^\\p{L}\\p{N}\\s]"), " ")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+}
+
+private fun evaluateRoleplayReply(
+    userInput: String,
+    targetRo: String,
+    alternativesRo: List<String>
+): RoleplayReplyEval {
+    val candidates = (listOf(targetRo) + alternativesRo).filter { it.isNotBlank() }
+    val userExact = normalizeRo(userInput, stripDiacritics = false)
+    val userLoose = normalizeRo(userInput, stripDiacritics = true)
+    val userTokens = userLoose.split(' ').filter { it.length >= 2 }.toSet()
+
+    var bestRef = targetRo
+    var bestOverlap = -1
+    var bestRefCount = 0
+    var exact = false
+    var loose = false
+
+    candidates.forEach { ref ->
+        val refExact = normalizeRo(ref, stripDiacritics = false)
+        val refLoose = normalizeRo(ref, stripDiacritics = true)
+        if (userExact == refExact && userExact.isNotEmpty()) {
+            exact = true
+            bestRef = ref
+            val cnt = refLoose.split(' ').count { it.length >= 2 }
+            bestOverlap = cnt
+            bestRefCount = cnt
+            return@forEach
+        }
+        if (userLoose == refLoose && userLoose.isNotEmpty()) {
+            loose = true
+            bestRef = ref
+            val cnt = refLoose.split(' ').count { it.length >= 2 }
+            bestOverlap = cnt
+            bestRefCount = cnt
+            return@forEach
+        }
+        val refTokens = refLoose.split(' ').filter { it.length >= 2 }.toSet()
+        val overlap = userTokens.intersect(refTokens).size
+        if (!exact && !loose && overlap > bestOverlap) {
+            bestOverlap = overlap
+            bestRef = ref
+            bestRefCount = refTokens.size
+        }
+    }
+
+    return RoleplayReplyEval(
+        submittedText = userInput.trim(),
+        bestReference = bestRef,
+        exactMatch = exact,
+        diacriticOnlyDiff = !exact && loose,
+        matchedWordsCount = bestOverlap.coerceAtLeast(0),
+        referenceWordsCount = bestRefCount
+    )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -194,6 +283,10 @@ fun NaturalRoleplayScreen(
 
         // Mode 3: Free speaking template reveal
         var showFreeModel by remember(activeScenario.scenarioId, turnIndex) { mutableStateOf(false) }
+
+        // Mode 4: Free writing custom reply
+        var customReplyDraft by remember(activeScenario.scenarioId, turnIndex) { mutableStateOf("") }
+        var customReplyEval by remember(activeScenario.scenarioId, turnIndex) { mutableStateOf<RoleplayReplyEval?>(null) }
 
         if (isScenarioDone || turn == null) {
             Column(
@@ -414,6 +507,211 @@ fun NaturalRoleplayScreen(
                                         fontWeight = FontWeight.SemiBold,
                                         color = if (opt.isNaturalBest) QuizletGreenDark else QuizletCoralDark
                                     )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                RoleplayPracticeMode.FREE_WRITING -> {
+                    item {
+                        val scheme = MaterialTheme.colorScheme
+                        fun submitCustomReply() {
+                            val text = customReplyDraft.trim()
+                            if (text.isEmpty()) return
+                            val eval = evaluateRoleplayReply(text, turn.targetReplyRo, turn.alternativesRo)
+                            customReplyEval = eval
+                            onSpeakNormal(text)
+                            if (eval.isStrongMatch) {
+                                turnSolved = true
+                                onRecordAttempt(
+                                    SkillType.SPEAKING,
+                                    turn.turnId,
+                                    true,
+                                    "roleplay_write_${activeScenario.scenarioId}"
+                                )
+                            }
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = scheme.surface,
+                            border = BorderStroke(1.2.dp, scheme.primary.copy(alpha = 0.45f)),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Text(
+                                    text = "Напишите свой ответ по-румынски:",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = scheme.onSurface
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    RoleplayDiacritics.forEach { ch ->
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = scheme.surfaceVariant,
+                                            modifier = Modifier
+                                                .minimumInteractiveComponentSize()
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .clickable { customReplyDraft += ch }
+                                                .testTag("rp_diacritic_$ch")
+                                        ) {
+                                            Text(
+                                                text = ch,
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = scheme.onSurface,
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                            )
+                                        }
+                                    }
+                                }
+
+                                OutlinedTextField(
+                                    value = customReplyDraft,
+                                    onValueChange = { customReplyDraft = it },
+                                    placeholder = { Text("Например: ${turn.targetReplyRo.take(28)}…", fontSize = 13.sp) },
+                                    maxLines = 4,
+                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                                    keyboardActions = KeyboardActions(onSend = { submitCustomReply() }),
+                                    shape = RoundedCornerShape(14.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("rp_custom_input")
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Button(
+                                        onClick = { submitCustomReply() },
+                                        enabled = customReplyDraft.isNotBlank(),
+                                        shape = RoundedCornerShape(12.dp),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = scheme.primary,
+                                            contentColor = scheme.onPrimary
+                                        ),
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .defaultMinSize(minHeight = 48.dp)
+                                            .testTag("btn_rp_submit_custom")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Rounded.Send,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text("Отправить", fontWeight = FontWeight.Bold)
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            val text = customReplyDraft.trim()
+                                            if (text.isNotEmpty()) onSpeakNormal(text)
+                                        },
+                                        enabled = customReplyDraft.isNotBlank(),
+                                        shape = RoundedCornerShape(12.dp),
+                                        modifier = Modifier
+                                            .defaultMinSize(minHeight = 48.dp)
+                                            .testTag("btn_rp_speak_custom")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.VolumeUp,
+                                            contentDescription = "Озвучить мой ответ",
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                }
+
+                                customReplyEval?.let { eval ->
+                                    val okBg = if (eval.isStrongMatch) AppPalette.successContainer else scheme.secondaryContainer
+                                    val okFg = if (eval.isStrongMatch) AppPalette.success else scheme.onSecondaryContainer
+
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = okBg,
+                                        border = BorderStroke(1.dp, okFg.copy(alpha = 0.35f)),
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Column(
+                                            modifier = Modifier.padding(12.dp),
+                                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Text(
+                                                text = when {
+                                                    eval.exactMatch -> "✅ Отлично! Точный естественный ответ!"
+                                                    eval.diacriticOnlyDiff -> "✅ Почти идеально! Обратите внимание на диакритики (ă â î ș ț)."
+                                                    eval.isStrongMatch -> "✅ Хорошо! Смысл передан верно (${eval.matchedWordsCount}/${eval.referenceWordsCount} ключевых слов)."
+                                                    else -> "💬 Ваш вариант сохранён! Сравните с естественным эталоном:"
+                                                },
+                                                fontSize = 13.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = okFg
+                                            )
+                                            Text(
+                                                text = "Вы написали: ${eval.submittedText}",
+                                                fontSize = 13.sp,
+                                                color = scheme.onSurface
+                                            )
+                                            HorizontalDivider(color = scheme.outline.copy(alpha = 0.3f))
+                                            Text(
+                                                text = "Эталон: ${eval.bestReference}",
+                                                fontSize = 14.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = scheme.onSurface
+                                            )
+                                            Text(
+                                                text = turn.targetReplyRu,
+                                                fontSize = 12.sp,
+                                                color = scheme.onSurfaceVariant
+                                            )
+                                            DualSpeedAudioBar(
+                                                onSpeakNormal = { onSpeakNormal(eval.bestReference) },
+                                                onSpeakSlow = { onSpeakSlow(eval.bestReference) }
+                                            )
+                                            if (turn.alternativesRo.isNotEmpty()) {
+                                                Text(
+                                                    text = "Другие варианты: ${turn.alternativesRo.joinToString(" • ")}",
+                                                    fontSize = 12.sp,
+                                                    color = scheme.primary
+                                                )
+                                            }
+                                            if (!turnSolved) {
+                                                Button(
+                                                    onClick = {
+                                                        turnSolved = true
+                                                        onRecordAttempt(
+                                                            SkillType.SPEAKING,
+                                                            turn.turnId,
+                                                            true,
+                                                            "roleplay_write_custom_${activeScenario.scenarioId}"
+                                                        )
+                                                    },
+                                                    shape = RoundedCornerShape(12.dp),
+                                                    colors = ButtonDefaults.buttonColors(
+                                                        containerColor = AppPalette.success,
+                                                        contentColor = Color.White
+                                                    ),
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .defaultMinSize(minHeight = 48.dp)
+                                                        .testTag("btn_rp_accept_custom")
+                                                ) {
+                                                    Text("Засчитать мой ответ", fontWeight = FontWeight.Bold)
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

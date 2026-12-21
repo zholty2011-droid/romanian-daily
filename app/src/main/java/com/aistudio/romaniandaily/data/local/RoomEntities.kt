@@ -102,6 +102,9 @@ interface ProgressDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertStudyDay(day: StudyDayEntity)
 
+    @Query("DELETE FROM study_days")
+    suspend fun clearStudyDays()
+
     @Query("SELECT * FROM custom_words")
     fun getCustomWordsFlow(): Flow<List<CustomWordEntity>>
 
@@ -123,8 +126,14 @@ interface ProgressDao {
     @Query("SELECT * FROM custom_phrases")
     fun getCustomPhrasesFlow(): Flow<List<CustomPhraseEntity>>
 
+    @Query("SELECT * FROM custom_phrases")
+    suspend fun getCustomPhrases(): List<CustomPhraseEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCustomPhrase(phrase: CustomPhraseEntity)
+
+    @Query("DELETE FROM custom_phrases")
+    suspend fun clearCustomPhrases()
 
     // Romanian Naturally: 5 Skills
     @Query("SELECT * FROM skill_metrics")

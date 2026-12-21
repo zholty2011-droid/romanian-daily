@@ -82,6 +82,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        NotificationHelper.syncSchedulesIfEnabled(this)
         if (::repository.isInitialized) {
             repository.refreshPetElapsedTime()
         }

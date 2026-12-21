@@ -1,6 +1,5 @@
 package com.aistudio.romaniandaily.ui.screens
 
-import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,22 +31,12 @@ import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.repository.LiveAnswerChecker
 import com.aistudio.romaniandaily.data.repository.LiveCheck
 import com.aistudio.romaniandaily.data.repository.LiveDialog
+import com.aistudio.romaniandaily.data.repository.LiveDialogProgress
 import com.aistudio.romaniandaily.data.repository.LiveReply
 import com.aistudio.romaniandaily.data.repository.LiveVerdict
 import com.aistudio.romaniandaily.data.repository.RomanianTranscriber
 import com.aistudio.romaniandaily.ui.components.ProgressBar
 import com.aistudio.romaniandaily.ui.components.rememberVoiceInput
-
-/** Какие диалоги ученик уже прошёл, отвечая сам. */
-object LiveDialogProgress {
-    private fun prefs(context: Context) = context.getSharedPreferences("live_dialogs", Context.MODE_PRIVATE)
-
-    fun done(context: Context): Set<String> = prefs(context).getStringSet("done", emptySet()).orEmpty().toSet()
-
-    fun markDone(context: Context, id: String) {
-        prefs(context).edit().putStringSet("done", done(context) + id).apply()
-    }
-}
 
 /** Диалог в двух режимах: «Учить» (все реплики и варианты) и «Отвечать самому» (голосом или с клавиатуры). */
 @Composable

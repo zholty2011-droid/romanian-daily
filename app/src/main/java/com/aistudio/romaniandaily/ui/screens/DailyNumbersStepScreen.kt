@@ -31,10 +31,108 @@ import com.aistudio.romaniandaily.ui.components.SpeakerButton
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
 
+import kotlin.math.abs
+
+private enum class NumberQuizMode {
+    LISTEN_PICK_VALUE,
+    READ_PICK_RO
+}
+
 private data class DailyNumberQuizItem(
     val item: NumberItem,
-    val options: List<NumberItem>
+    val options: List<NumberItem>,
+    val mode: NumberQuizMode
 )
+
+private fun parseNumberValue(digits: String): Long? =
+    digits.filter { it.isDigit() }.toLongOrNull()
+
+private fun parsePriceValue(digits: String): Double? =
+    digits.replace("lei", "", ignoreCase = true)
+        .replace(" ", "")
+        .replace(",", ".")
+        .trim()
+        .toDoubleOrNull()
+
+private fun parseTimeMinutes(digits: String): Int? {
+    val parts = digits.trim().split(":")
+    if (parts.size != 2) return null
+    val h = parts[0].toIntOrNull() ?: return null
+    val m = parts[1].toIntOrNull() ?: return null
+    return h * 60 + m
+}
+
+private fun isTeenTyConfusion(a: Long, b: Long): Boolean {
+    val pairs = listOf(12L to 20L, 13L to 30L, 14L to 40L, 15L to 50L, 16L to 60L, 17L to 70L, 18L to 80L, 19L to 90L)
+    return pairs.any { (x, y) -> (a == x && b == y) || (a == y && b == x) }
+}
+
+private fun pickHardDistractors(target: NumberItem, fullPool: List<NumberItem>): List<NumberItem> {
+    val candidates = when (target.category) {
+        "days" -> {
+            val isWeekday = NumbersData.weekdaysList.any { it.digits == target.digits }
+            if (isWeekday) NumbersData.weekdaysList else NumbersData.relativeDaysList
+        }
+        else -> fullPool
+    }.filter { it.digits != target.digits }
+
+    val scored = when (target.category) {
+        "numbers" -> {
+            val tv = parseNumberValue(target.digits) ?: 0L
+            candidates.sortedBy { c ->
+                val cv = parseNumberValue(c.digits) ?: 0L
+                val teenPenalty = if (isTeenTyConfusion(tv, cv)) 0L else 10_000L
+                val sameLenPenalty = if (target.digits.replace(" ", "").length == c.digits.replace(" ", "").length) 0L else 5_000L
+                val sameLastDigit = if (tv >= 10 && cv >= 10 && tv % 10 == cv % 10) 0L else 1_000L
+                teenPenalty + sameLenPenalty + sameLastDigit + abs(tv - cv).coerceAtMost(999L)
+            }
+        }
+        "time" -> {
+            val tm = parseTimeMinutes(target.digits) ?: 0
+            val th = tm / 60
+            val tmin = tm % 60
+            candidates.sortedBy { c ->
+                val cm = parseTimeMinutes(c.digits) ?: 0
+                val ch = cm / 60
+                val cmin = cm % 60
+                val hourDiff = minOf(abs(th - ch), 12 - abs(th - ch).coerceAtMost(12))
+                val sameMinPenalty = if (tmin == cmin) 0 else 40
+                val sameHourPenalty = if (th == ch || abs(th - ch) == 1) 0 else 60
+                val bothHalfOrQuarter = if ((tmin in listOf(15, 30, 45)) && (cmin in listOf(15, 30, 45))) 0 else 30
+                sameHourPenalty + sameMinPenalty + bothHalfOrQuarter + hourDiff * 5
+            }
+        }
+        "prices" -> {
+            val tp = parsePriceValue(target.digits) ?: 0.0
+            val targetHasBani = target.digits.contains(",")
+            val targetNearDeBoundary = tp in 11.0..25.0
+            candidates.sortedBy { c ->
+                val cp = parsePriceValue(c.digits) ?: 0.0
+                val cHasBani = c.digits.contains(",")
+                val baniPenalty = if (targetHasBani == cHasBani) 0.0 else 500.0
+                val deBoundaryPenalty = if (targetNearDeBoundary && cp in 11.0..25.0) 0.0 else if (targetNearDeBoundary) 200.0 else 0.0
+                baniPenalty + deBoundaryPenalty + abs(tp - cp)
+            }
+        }
+        "days" -> {
+            val tRo = target.ro.lowercase()
+            candidates.sortedBy { c ->
+                val cRo = c.ro.lowercase()
+                when {
+                    tRo.contains("ieri") && (cRo.contains("ieri") || cRo.contains("mâine") || cRo.contains("azi")) -> 0
+                    tRo.contains("mâine") && (cRo.contains("mâine") || cRo.contains("ieri") || cRo.contains("azi")) -> 0
+                    tRo.contains("săptămâna") && cRo.contains("săptămâna") -> 0
+                    tRo.contains("dimineață") && (cRo.contains("dimineață") || cRo.contains("seară")) -> 0
+                    tRo.contains("seară") && (cRo.contains("dimineață") || cRo.contains("seară")) -> 0
+                    else -> 10
+                }
+            }
+        }
+        else -> candidates.shuffled()
+    }
+
+    return scored.take(7).shuffled().take(3)
+}
 
 @Composable
 fun DailyNumbersStepScreen(
@@ -63,23 +161,27 @@ fun DailyNumbersStepScreen(
         if (!isQuizMode) {
             emptyList()
         } else {
-            dailyItems.map { target ->
+            dailyItems.shuffled().mapIndexed { idx, target ->
                 val categoryPool = when (target.category) {
                     "time" -> NumbersData.timeList
                     "prices" -> NumbersData.pricesList
                     "days" -> NumbersData.daysList
                     else -> NumbersData.numbersList
                 }
-                val others = categoryPool.filter { it.digits != target.digits }.shuffled().take(3)
+                val others = pickHardDistractors(target, categoryPool)
                 val opts = (others + target).shuffled()
-                DailyNumberQuizItem(target, opts)
+                val mode = if (idx % 2 == 0) NumberQuizMode.LISTEN_PICK_VALUE else NumberQuizMode.READ_PICK_RO
+                DailyNumberQuizItem(target, opts, mode)
             }
         }
     }
 
     LaunchedEffect(quizIndex, isQuizMode) {
         if (isQuizMode && quizIndex in quizQuestions.indices) {
-            onSpeak(quizQuestions[quizIndex].item.ro)
+            val currentQ = quizQuestions[quizIndex]
+            if (currentQ.mode == NumberQuizMode.LISTEN_PICK_VALUE) {
+                onSpeak(currentQ.item.ro)
+            }
         }
     }
 
@@ -231,7 +333,7 @@ fun DailyNumbersStepScreen(
                     .testTag("btn_daily_numbers_primary")
             ) {
                 Text(
-                    text = if (quizCompleted) finishButtonText else "🎧 Проверить на слух (${dailyItems.size})",
+                    text = if (quizCompleted) finishButtonText else "🎧 Сложная проверка (${dailyItems.size})",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -260,7 +362,7 @@ fun DailyNumbersStepScreen(
                         text = "Верно: $score",
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        color = GoodGreenLight
+                        color = AppPalette.success
                     )
                 }
 
@@ -275,6 +377,7 @@ fun DailyNumbersStepScreen(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    val isReadMode = q.mode == NumberQuizMode.READ_PICK_RO
                     Surface(
                         shape = RoundedCornerShape(20.dp),
                         color = MaterialTheme.colorScheme.surface,
@@ -285,41 +388,101 @@ fun DailyNumbersStepScreen(
                             modifier = Modifier.padding(18.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            IconButton(
-                                onClick = { onSpeak(q.item.ro) },
-                                modifier = Modifier
-                                    .size(60.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary)
-                                    .testTag("btn_daily_number_speak")
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.secondaryContainer
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.VolumeUp,
-                                    contentDescription = "Прослушать ещё раз",
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(30.dp)
+                                Text(
+                                    text = if (isReadMode) "ПЕРЕВЕДИТЕ НА РУМЫНСКИЙ" else "НА СЛУХ · БЕЗ ПОДСКАЗОК",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 0.7.sp,
+                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                             }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            Text(
-                                text = "Что вы услышали?",
-                                fontSize = 13.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            if (isAnswered) {
-                                Spacer(modifier = Modifier.height(6.dp))
+                            Spacer(modifier = Modifier.height(10.dp))
+                            if (isReadMode) {
                                 Text(
-                                    text = q.item.ro,
-                                    fontSize = 17.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    text = q.item.digits,
+                                    fontSize = 28.sp,
+                                    fontWeight = FontWeight.ExtraBold,
                                     color = MaterialTheme.colorScheme.primary,
                                     textAlign = TextAlign.Center
                                 )
+                                if (q.item.category == "prices" || q.item.category == "time") {
+                                    Text(
+                                        text = when (q.item.category) {
+                                            "prices" -> "Обратите внимание на предлог «de» и «bani»"
+                                            else -> "Обратите внимание на «și» и «fără»"
+                                        },
+                                        fontSize = 12.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                                if (isAnswered) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    IconButton(
+                                        onClick = { onSpeak(q.item.ro) },
+                                        modifier = Modifier
+                                            .size(48.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primaryContainer)
+                                            .testTag("btn_daily_number_speak")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.VolumeUp,
+                                            contentDescription = "Прослушать правильный ответ",
+                                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "${q.item.ru} · [${q.item.phonetics}]",
+                                        fontSize = 12.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center
+                                    )
+                                }
+                            } else {
+                                IconButton(
+                                    onClick = { onSpeak(q.item.ro) },
+                                    modifier = Modifier
+                                        .size(60.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary)
+                                        .testTag("btn_daily_number_speak")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.VolumeUp,
+                                        contentDescription = "Прослушать ещё раз",
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(30.dp)
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "[${q.item.phonetics}]",
-                                    fontSize = 12.sp,
+                                    text = "Что вы услышали?",
+                                    fontSize = 13.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                if (isAnswered) {
+                                    Spacer(modifier = Modifier.height(6.dp))
+                                    Text(
+                                        text = q.item.ro,
+                                        fontSize = 17.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Text(
+                                        text = "[${q.item.phonetics}]",
+                                        fontSize = 12.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
                             }
                         }
                     }
@@ -328,13 +491,13 @@ fun DailyNumbersStepScreen(
                         val isPicked = selectedDigits == opt.digits
                         val isCorrect = opt.digits == q.item.digits
                         val bg = when {
-                            isAnswered && isCorrect -> GoodGreenSoftLight
-                            isAnswered && isPicked && !isCorrect -> BadRedSoftLight
+                            isAnswered && isCorrect -> AppPalette.successContainer
+                            isAnswered && isPicked && !isCorrect -> AppPalette.dangerContainer
                             else -> MaterialTheme.colorScheme.surface
                         }
                         val border = when {
-                            isAnswered && isCorrect -> GoodGreenLight
-                            isAnswered && isPicked && !isCorrect -> BadRedLight
+                            isAnswered && isCorrect -> AppPalette.success
+                            isAnswered && isPicked && !isCorrect -> AppPalette.danger
                             else -> MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
                         }
 
@@ -349,6 +512,7 @@ fun DailyNumbersStepScreen(
                                     isAnswered = true
                                     val ok = opt.digits == q.item.digits
                                     if (ok) score++
+                                    if (isReadMode) onSpeak(q.item.ro)
                                     onAnswer(q.item.digits, ok)
                                 }
                                 .testTag("daily_num_opt_${opt.digits}")
@@ -356,32 +520,34 @@ fun DailyNumbersStepScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                    .padding(horizontal = 14.dp, vertical = 14.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = opt.digits,
-                                        fontSize = 16.sp,
+                                        text = if (isReadMode) opt.ro else opt.digits,
+                                        fontSize = if (isReadMode) 15.sp else 17.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = when {
-                                            isAnswered && isCorrect -> GoodGreenLight
-                                            isAnswered && isPicked && !isCorrect -> BadRedLight
+                                            isAnswered && isCorrect -> AppPalette.success
+                                            isAnswered && isPicked && !isCorrect -> AppPalette.danger
                                             else -> MaterialTheme.colorScheme.onSurface
                                         }
                                     )
-                                    Text(
-                                        text = opt.ru,
-                                        fontSize = 12.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                    if (isAnswered) {
+                                        Text(
+                                            text = if (isReadMode) "${opt.digits} · ${opt.ru}" else opt.ru,
+                                            fontSize = 12.sp,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                                 }
                                 if (isAnswered) {
                                     if (isCorrect) {
-                                        Icon(Icons.Default.Check, contentDescription = "Верно", tint = GoodGreenLight)
+                                        Icon(Icons.Default.Check, contentDescription = "Верно", tint = AppPalette.success)
                                     } else if (isPicked) {
-                                        Icon(Icons.Default.Close, contentDescription = "Неверно", tint = BadRedLight)
+                                        Icon(Icons.Default.Close, contentDescription = "Неверно", tint = AppPalette.danger)
                                     }
                                 }
                             }

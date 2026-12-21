@@ -308,7 +308,7 @@ fun WriteScreen(
                 }
             }
 
-            // Input and Letter pad with dedicated space support
+            // Input and Letter pad with dedicated space support (single upper input line)
             LetterPad(
                 currentText = userText,
                 bankLetters = bankLetters,
@@ -326,19 +326,10 @@ fun WriteScreen(
                     if (!isChecked && userText.isNotEmpty()) {
                         userText = userText.dropLast(1)
                     }
-                }
-            )
-
-            // Software text input alternative
-            OutlinedTextField(
-                value = userText,
-                onValueChange = { if (!isChecked) userText = it },
-                placeholder = { Text("Или введите с клавиатуры...") },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("write_input_field"),
-                singleLine = true,
-                enabled = !isChecked
+                },
+                onTextChange = { if (!isChecked) userText = it },
+                enabled = !isChecked,
+                inputTestTag = "write_input_field"
             )
 
             if (!isChecked && hintLevel < 3) {

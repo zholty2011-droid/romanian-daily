@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aistudio.romaniandaily.data.repository.LiveDialog
 import com.aistudio.romaniandaily.data.repository.LiveDialogData
+import com.aistudio.romaniandaily.data.repository.LiveDialogProgress
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 
 @Composable

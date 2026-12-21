@@ -493,8 +493,8 @@ fun PronunciationScreen(
             val isGood = pct >= 70
             Surface(
                 shape = RoundedCornerShape(18.dp),
-                color = if (isGood) GoodGreenSoftLight else BadRedSoftLight,
-                border = BorderStroke(1.dp, if (isGood) GoodGreenLight else BadRedLight),
+                color = if (isGood) AppPalette.successContainer else AppPalette.dangerContainer,
+                border = BorderStroke(1.dp, if (isGood) AppPalette.success else AppPalette.danger),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -507,7 +507,7 @@ fun PronunciationScreen(
                         else "🔄 Попробуйте произнести ещё раз",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        color = if (isGood) GoodGreenLight else BadRedLight
+                        color = if (isGood) AppPalette.success else AppPalette.danger
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -697,7 +697,10 @@ fun PronunciationScreen(
                     onFinish()
                 },
                 shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = QuizletBlue),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp)

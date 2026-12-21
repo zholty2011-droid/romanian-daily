@@ -292,16 +292,10 @@ fun VerbWriteDrill(
                 if (!state.checked && state.userText.isNotEmpty()) {
                     state.userText = state.userText.dropLast(1)
                 }
-            }
-        )
-
-        OutlinedTextField(
-            value = state.userText,
-            onValueChange = { if (!state.checked) state.userText = it },
-            placeholder = { Text("Или введите с клавиатуры...") },
-            modifier = Modifier.fillMaxWidth().testTag("verb_write_input"),
-            singleLine = true,
-            enabled = !state.checked
+            },
+            onTextChange = { if (!state.checked) state.userText = it },
+            enabled = !state.checked,
+            inputTestTag = "verb_write_input"
         )
 
         if (!state.checked && state.hint < 3) {

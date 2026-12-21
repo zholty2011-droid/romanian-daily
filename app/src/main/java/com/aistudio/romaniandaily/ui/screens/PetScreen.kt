@@ -430,10 +430,10 @@ fun PetScreen(
                 contentColor = scheme.onPrimaryContainer,
                 onClick = {
                     isSleeping = false
-                    if (petState.energy < 10) {
-                        statusNotice = "⚡ Питомец устал — дай ему немного отдохнуть!"
-                    } else if (wordsPool.size >= 3) {
+                    if (wordsPool.size >= 3) {
                         showMiniGameDialog = true
+                    } else if (petState.energy < 10) {
+                        statusNotice = "⚡ Питомец устал — дай ему немного отдохнуть!"
                     } else {
                         if (onPlayWithPet(false)) {
                             reactionTrigger++
@@ -752,20 +752,62 @@ fun PetScreen(
         )
     }
 
-    // Quick interactive Romanian mini-game with pet
+    // Endless interactive Romanian mini-game with pet (plays until closed)
     if (showMiniGameDialog && wordsPool.size >= 3) {
-        val options = remember(showMiniGameDialog, reactionTrigger) {
-            wordsPool.shuffled().take(3)
+        var roundIndex by remember(showMiniGameDialog) { mutableIntStateOf(0) }
+        var lastTargetId by remember(showMiniGameDialog) { mutableStateOf<String?>(null) }
+        var sessionCorrect by remember(showMiniGameDialog) { mutableIntStateOf(0) }
+        var sessionTotal by remember(showMiniGameDialog) { mutableIntStateOf(0) }
+
+        val targetWord = remember(showMiniGameDialog, roundIndex) {
+            val pool = if (wordsPool.size > 1 && lastTargetId != null) {
+                wordsPool.filter { it.id != lastTargetId }
+            } else wordsPool
+            pool.random()
         }
-        val targetWord = remember(options) { options.first() }
-        val choices = remember(options) { options.shuffled() }
-        var pickedWordId by remember { mutableStateOf<String?>(null) }
+        val choices = remember(targetWord, roundIndex) {
+            val distractors = wordsPool.filter { it.id != targetWord.id }.shuffled().take(2)
+            (distractors + targetWord).shuffled()
+        }
+        var pickedWordId by remember(showMiniGameDialog, roundIndex) { mutableStateOf<String?>(null) }
+        var lastWon by remember(showMiniGameDialog, roundIndex) { mutableStateOf(false) }
+        var lastRewarded by remember(showMiniGameDialog, roundIndex) { mutableStateOf(true) }
+
+        val closeGame: () -> Unit = {
+            if (sessionTotal > 0) {
+                statusNotice = "🎲 Сыграно раундов: $sessionTotal · Верно: $sessionCorrect"
+            }
+            showMiniGameDialog = false
+        }
+
+        val nextRound: () -> Unit = {
+            lastTargetId = targetWord.id
+            roundIndex++
+        }
 
         AlertDialog(
-            onDismissRequest = { showMiniGameDialog = false },
+            onDismissRequest = closeGame,
             title = { Text("${species.emoji} Игра с ${petState.name}") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Раунд ${roundIndex + 1}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.primary
+                        )
+                        Text(
+                            text = "Верно: $sessionCorrect из $sessionTotal",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = scheme.onSurfaceVariant
+                        )
+                    }
                     Text(
                         text = "${petState.name} просит найти румынское слово для:",
                         style = MaterialTheme.typography.bodyMedium,
@@ -795,14 +837,13 @@ fun PetScreen(
                                     pickedWordId = w.id
                                     onSpeak(w.word)
                                     val won = w.id == targetWord.id
-                                    onPlayWithPet(won)
+                                    lastWon = won
+                                    sessionTotal++
+                                    if (won) sessionCorrect++
+                                    lastRewarded = onPlayWithPet(won)
                                     reactionTrigger++
-                                    statusNotice = if (won) {
-                                        "🏆 Отлично! ${petState.name} счастлив: +18 XP и +8 🪙"
-                                    } else {
-                                        "🎲 Поиграли! Верно: «${targetWord.word}». +10 XP"
-                                    }
                                 }
+                                .testTag("pet_game_option_${w.id}")
                         ) {
                             Box(
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -811,16 +852,46 @@ fun PetScreen(
                                 Text(
                                     text = w.word,
                                     style = MaterialTheme.typography.titleMedium.copy(fontFamily = FontFamily.Serif),
-                                    fontWeight = FontWeight.Bold
+                                    fontWeight = FontWeight.Bold,
+                                    color = when {
+                                        pickedWordId != null && isRight -> AppPalette.success
+                                        pickedWordId != null && isPicked -> AppPalette.danger
+                                        else -> scheme.onSurface
+                                    }
                                 )
                             }
                         }
                     }
+                    if (pickedWordId != null) {
+                        val feedbackText = when {
+                            lastWon && lastRewarded -> "🏆 Верно! +18 XP и +8 🪙"
+                            !lastWon && lastRewarded -> "Верно: «${targetWord.word}» (+10 XP)"
+                            lastWon -> "🏆 Верно! (Награда после отдыха питомца)"
+                            else -> "Верно: «${targetWord.word}» (Награда после отдыха)"
+                        }
+                        Text(
+                            text = feedbackText,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (lastWon) AppPalette.success else AppPalette.danger
+                        )
+                    }
                 }
             },
             confirmButton = {
-                Button(onClick = { showMiniGameDialog = false }) {
-                    Text(if (pickedWordId != null) "Готово" else "Закрыть")
+                Button(
+                    onClick = nextRound,
+                    modifier = Modifier.testTag("pet_game_next_button")
+                ) {
+                    Text(if (pickedWordId != null) "Дальше" else "Пропустить")
+                }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = closeGame,
+                    modifier = Modifier.testTag("pet_game_close_button")
+                ) {
+                    Text("Завершить")
                 }
             }
         )

@@ -2,6 +2,7 @@ package com.aistudio.romaniandaily.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -50,6 +51,7 @@ import com.aistudio.romaniandaily.data.model.PetState
 import com.aistudio.romaniandaily.data.model.Phrase
 import com.aistudio.romaniandaily.data.model.Word
 import com.aistudio.romaniandaily.ui.components.AppCard
+import com.aistudio.romaniandaily.ui.components.DAILY_STUDY_STEPS_COUNT
 import com.aistudio.romaniandaily.ui.components.DailySteps
 import com.aistudio.romaniandaily.ui.components.IconBadge
 import com.aistudio.romaniandaily.ui.components.PetArtwork
@@ -68,6 +70,8 @@ fun HomeScreen(
     allDays: List<Int>,
     onSelectDay: (Int) -> Unit,
     onStartDay: () -> Unit,
+    onStartDayFromBeginning: (() -> Unit)? = null,
+    savedStep: Int = 1,
     onNavigate: (String) -> Unit,
     onSpeak: (String) -> Unit = {},
     petState: PetState = PetState(),
@@ -91,7 +95,9 @@ fun HomeScreen(
             dailyPhrasesCount = dailyPhrases.size,
             allWordsCount = allWordsCount,
             learnedCount = learnedCount,
-            onStartDay = onStartDay
+            savedStep = savedStep,
+            onStartDay = onStartDay,
+            onStartDayFromBeginning = onStartDayFromBeginning ?: onStartDay
         )
 
         HomePetCard(
@@ -243,7 +249,9 @@ private fun HeroCard(
     dailyPhrasesCount: Int,
     allWordsCount: Int,
     learnedCount: Int,
-    onStartDay: () -> Unit
+    savedStep: Int = 1,
+    onStartDay: () -> Unit,
+    onStartDayFromBeginning: () -> Unit = onStartDay
 ) {
     val pct = if (allWordsCount > 0) learnedCount.toFloat() / allWordsCount else 0f
     val onHero = AppPalette.onHero
@@ -304,21 +312,30 @@ private fun HeroCard(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            // Этапы урока
-            Text(
-                text = DailySteps.joinToString("  ›  "),
-                style = MaterialTheme.typography.bodySmall,
-                color = onHero.copy(alpha = 0.72f),
-                lineHeight = 18.sp
-            )
+            // Этапы урока: сначала изучение, затем проверка
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = "1. Изучение: " + DailySteps.take(DAILY_STUDY_STEPS_COUNT).joinToString("  ›  "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = onHero.copy(alpha = 0.85f),
+                    lineHeight = 17.sp
+                )
+                Text(
+                    text = "2. Проверка: " + DailySteps.drop(DAILY_STUDY_STEPS_COUNT).joinToString("  ›  "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = onHero.copy(alpha = 0.7f),
+                    lineHeight = 17.sp
+                )
+            }
 
             Spacer(modifier = Modifier.height(18.dp))
 
+            val isResuming = savedStep in 2..DailySteps.size
             Button(
                 onClick = onStartDay,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(54.dp)
+                    .defaultMinSize(minHeight = 54.dp)
                     .testTag("start_day_button"),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color.White,
@@ -334,10 +351,36 @@ private fun HeroCard(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Начать урок",
-                    fontSize = 16.sp,
+                    text = if (isResuming) {
+                        "Продолжить: этап $savedStep (${DailySteps.getOrElse(savedStep - 1) { "" }})"
+                    } else {
+                        "Начать урок · Этап 1: Слова"
+                    },
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.Bold
                 )
+            }
+
+            if (isResuming) {
+                Spacer(modifier = Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = onStartDayFromBeginning,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("start_day_from_beginning_button"),
+                    shape = RoundedCornerShape(16.dp),
+                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.45f)),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = Color.White
+                    )
+                ) {
+                    Text(
+                        text = "Сначала · Этап 1: Слова (карточки)",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
             }
         }
     }
