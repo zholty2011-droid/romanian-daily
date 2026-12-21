@@ -1,30 +1,26 @@
 package com.aistudio.romaniandaily.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aistudio.romaniandaily.data.model.DialogLine
-import com.aistudio.romaniandaily.data.model.DialogScenario
-import com.aistudio.romaniandaily.data.repository.CitizenshipData
+import com.aistudio.romaniandaily.data.repository.LiveDialog
+import com.aistudio.romaniandaily.data.repository.LiveDialogData
 import com.aistudio.romaniandaily.ui.components.TopBackButton
-import com.aistudio.romaniandaily.ui.theme.*
 
 @Composable
 fun DialogsScreen(
@@ -34,10 +30,16 @@ fun DialogsScreen(
     onFinish: (() -> Unit)? = null,
     onSkipStep: (() -> Unit)? = null,
     finishButtonText: String = "Далее: Предложения",
+    onStopSpeaking: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    var selectedScenarioId by remember { mutableStateOf<String?>(initialScenarioId) }
-    val scenario = CitizenshipData.dialogs.find { it.id == selectedScenarioId }
+    var selectedId by rememberSaveable(initialScenarioId) { mutableStateOf(initialScenarioId) }
+    val dialog = selectedId?.let { LiveDialogData.find(it) }
+    val inList = initialScenarioId == null
+    val listState = rememberLazyListState()
+
+    // Системная «Назад» из диалога возвращает к списку, а не закрывает раздел
+    BackHandler(enabled = inList && dialog != null) { selectedId = null }
 
     Column(
         modifier = modifier
@@ -45,209 +47,107 @@ fun DialogsScreen(
             .padding(18.dp)
     ) {
         TopBackButton(
-            onBack = {
-                if (scenario != null && initialScenarioId == null) selectedScenarioId = null else onBack()
-            },
+            onBack = { if (inList && dialog != null) selectedId = null else onBack() },
             onSkip = onSkipStep
         )
-
         Spacer(modifier = Modifier.height(6.dp))
 
-        if (scenario != null) {
-            // Detailed Active Dialog View
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text(
-                        text = "${scenario.icon} ${scenario.titleRu}",
-                        style = MaterialTheme.typography.headlineMedium.copy(fontSize = 22.sp),
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = scenario.titleRo,
-                        fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                items(scenario.lines) { line ->
-                    DialogBubble(line = line, onSpeak = onSpeak)
-                }
-            }
-
-            if (onFinish != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-                Button(
-                    onClick = onFinish,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .testTag("btn_dialog_finish"),
-                    shape = CircleShape
-                ) {
-                    Text(finishButtonText, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
-            }
+        if (dialog != null) {
+            LiveDialogView(
+                dialog = dialog,
+                onSpeak = onSpeak,
+                onStopSpeaking = onStopSpeaking,
+                onDone = { if (onFinish != null) onFinish() else selectedId = null },
+                doneButtonText = if (onFinish != null) finishButtonText else "К списку диалогов",
+                modifier = Modifier.weight(1f)
+            )
         } else {
-            // List of Scenarios
+            val context = LocalContext.current
+            val done = remember(selectedId) { LiveDialogProgress.done(context) }
+
             Text(
                 text = "Живые диалоги",
                 style = MaterialTheme.typography.headlineMedium.copy(fontSize = 24.sp),
                 color = MaterialTheme.colorScheme.onBackground
             )
             Text(
-                text = "Практические сценарии для жизни в Румынии с озвучкой",
+                text = "Выучите реплики, потом отвечайте сами — голосом или письменно",
                 fontSize = 13.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
             LazyColumn(
+                state = listState,
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(CitizenshipData.dialogs) { item ->
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { selectedScenarioId = item.id },
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(18.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(text = item.icon, fontSize = 32.sp)
-                            Spacer(modifier = Modifier.width(16.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = item.titleRu,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = item.titleRo,
-                                    fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = item.description,
-                                    fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                            Text(
-                                text = "→",
-                                fontSize = 20.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                LiveDialogData.topics.forEach { topic ->
+                    val list = LiveDialogData.byTopic(topic.id)
+                    item(key = "topic_${topic.id}") {
+                        TopicHeader(
+                            title = "${topic.icon} ${topic.titleRu}",
+                            subtitle = topic.descriptionRu,
+                            progress = "${list.count { it.id in done }} из ${list.size}"
+                        )
                     }
+                    items(list, key = { it.id }) { d -> DialogRow(d, d.id in done) { selectedId = d.id } }
                 }
+                item(key = "topic_other") {
+                    TopicHeader(
+                        title = "💬 Другие ситуации",
+                        subtitle = "Кафе, врач, соседи, транспорт, работа, гражданство.",
+                        progress = "${LiveDialogData.otherDialogs.count { it.id in done }} из ${LiveDialogData.otherDialogs.size}"
+                    )
+                }
+                items(LiveDialogData.otherDialogs, key = { it.id }) { d -> DialogRow(d, d.id in done) { selectedId = d.id } }
             }
         }
     }
 }
 
 @Composable
-private fun DialogBubble(
-    line: DialogLine,
-    onSpeak: (String) -> Unit
-) {
-    val isUser = line.isUser
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = if (isUser) Alignment.End else Alignment.Start
+private fun TopicHeader(title: String, subtitle: String, progress: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = line.speaker,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            color = if (isUser) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onBackground)
+            Text(subtitle, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Text(progress, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+    }
+}
 
-        Surface(
-            shape = RoundedCornerShape(
-                topStart = 18.dp,
-                topEnd = 18.dp,
-                bottomStart = if (isUser) 18.dp else 4.dp,
-                bottomEnd = if (isUser) 4.dp else 18.dp
-            ),
-            color = if (isUser) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth(0.92f),
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
+@Composable
+private fun DialogRow(dialog: LiveDialog, isDone: Boolean, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f)),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .testTag("dialog_${dialog.id}")
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = line.ro,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    if (line.transcription.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(2.dp))
-                        Text(
-                            text = "[${line.transcription}]",
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = line.ru,
-                        fontSize = 13.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                IconButton(
-                    onClick = { onSpeak(line.ro) },
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (isUser) MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
-                            else MaterialTheme.colorScheme.surfaceVariant
-                        )
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.VolumeUp,
-                        contentDescription = "Озвучить реплику",
-                        tint = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+            Text(text = dialog.icon, fontSize = 28.sp)
+            Spacer(modifier = Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(dialog.titleRu, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                Text(dialog.titleRo, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                Text(dialog.descriptionRu, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            Text(
+                text = if (isDone) "✓" else "→",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (isDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

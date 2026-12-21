@@ -37,6 +37,7 @@ import com.aistudio.romaniandaily.data.repository.RomanianRepository
 import com.aistudio.romaniandaily.data.repository.RomanianWordForms
 import com.aistudio.romaniandaily.data.repository.StudiedVocabulary
 import com.aistudio.romaniandaily.data.repository.DailyPlan
+import com.aistudio.romaniandaily.data.repository.LiveDialogData
 import com.aistudio.romaniandaily.data.repository.NaturalThemes
 import com.aistudio.romaniandaily.ui.components.TtsVoiceBanner
 import com.aistudio.romaniandaily.data.repository.VerbsData
@@ -643,15 +644,11 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 8 -> {
-                                    // Step 8: Dialog of the day
-                                    val dayDialogs = CitizenshipData.dailyDialogs
-                                    val scenarioIndex = ((currentDay - 1) % dayDialogs.size.coerceAtLeast(1))
-                                    val scenario = dayDialogs.getOrNull(scenarioIndex)
-                                        ?: CitizenshipData.dialogs.first()
-
+                                    // Step 8: Dialog of the day — магазин, затем курьер, затем остальные ситуации
                                     DialogsScreen(
-                                        initialScenarioId = scenario.id,
+                                        initialScenarioId = LiveDialogData.forDay(currentDay).id,
                                         onSpeak = { text -> ttsManager.speak(text) },
+                                        onStopSpeaking = { ttsManager.stop() },
                                         finishButtonText = "Далее: Фразы дня",
                                         onFinish = {
                                             repository.grantPetBonus(xp = 20, coins = 10, happinessBoost = 5, reasonRu = "Этап 8: Живой диалог")
@@ -1029,6 +1026,7 @@ fun RomanianDailyApp(
                         "dialogs" -> {
                             DialogsScreen(
                                 onSpeak = { text -> ttsManager.speak(text) },
+                                onStopSpeaking = { ttsManager.stop() },
                                 onBack = { currentScreen = practiceReturnRoute }
                             )
                         }
