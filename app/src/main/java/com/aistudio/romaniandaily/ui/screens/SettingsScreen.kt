@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.ui.components.ResetCourseDialog
 import com.aistudio.romaniandaily.ui.components.IconBadge
 import com.aistudio.romaniandaily.ui.components.ReminderSettingsCard
 import com.aistudio.romaniandaily.ui.components.TopBackButton
@@ -384,25 +385,12 @@ fun SettingsScreen(
     }
 
     if (showResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            title = { Text("Сбросить весь прогресс?") },
-            text = { Text("Все данные об изученных словах, ошибках и днях будут обнулены.") },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        showResetDialog = false
-                        onResetProgress()
-                    }
-                ) {
-                    Text("Сбросить", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
-                }
+        ResetCourseDialog(
+            onConfirm = {
+                showResetDialog = false
+                onResetProgress()
             },
-            dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) {
-                    Text("Отмена")
-                }
-            }
+            onDismiss = { showResetDialog = false }
         )
     }
 }

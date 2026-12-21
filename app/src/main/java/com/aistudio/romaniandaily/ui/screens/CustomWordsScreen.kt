@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.aistudio.romaniandaily.ui.components.ResetCourseDialog
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.*
 
@@ -28,7 +29,19 @@ fun CustomWordsScreen(
     var textInput by remember { mutableStateOf("") }
     var isReplace by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var showResetDialog by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
+
+    if (showResetDialog) {
+        ResetCourseDialog(
+            onConfirm = {
+                showResetDialog = false
+                onResetToDefault()
+                message = "Курс возвращен к стандартной программе."
+            },
+            onDismiss = { showResetDialog = false }
+        )
+    }
 
     Column(
         modifier = modifier
@@ -160,10 +173,7 @@ fun CustomWordsScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         OutlinedButton(
-            onClick = {
-                onResetToDefault()
-                message = "Курс возвращен к стандартной программе."
-            },
+            onClick = { showResetDialog = true },
             modifier = Modifier
                 .fillMaxWidth()
                 .height(48.dp)
