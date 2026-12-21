@@ -53,13 +53,17 @@ object LiveDialogData {
     const val TOPIC_COURIER = "courier"
     const val TOPIC_DOCTOR = "doctor"
     const val TOPIC_PHARMACY = "pharmacy"
+    const val TOPIC_BANK = "bank"
+    const val TOPIC_POST = "post"
     const val TOPIC_OTHER = "other"
 
     val topics = listOf(
         LiveTopic(TOPIC_SHOP, "🛒", "В магазине с продавцом", "La magazin", "Найти товар, взвесить, примерить, заплатить, вернуть."),
         LiveTopic(TOPIC_COURIER, "📦", "С курьером", "Cu curierul", "Звонок, адрес, оплата, перенос доставки, проблемы с посылкой."),
         LiveTopic(TOPIC_DOCTOR, "🩺", "У врача", "La medic", "Запись, симптомы, анализы, стоматолог, педиатр, звонок 112."),
-        LiveTopic(TOPIC_PHARMACY, "💊", "В аптеке", "La farmacie", "Рецепт, лекарства без рецепта, как принимать, аналоги.")
+        LiveTopic(TOPIC_PHARMACY, "💊", "В аптеке", "La farmacie", "Рецепт, лекарства без рецепта, как принимать, аналоги."),
+        LiveTopic(TOPIC_BANK, "🏦", "В банке", "La bancă", "Счёт, карта, банкомат, перевод, обмен валюты, звонок мошенника."),
+        LiveTopic(TOPIC_POST, "📮", "На почте", "La poștă", "Письма, посылки, извещение, марки, оплата счетов.")
     )
 
     private val shop = listOf(
@@ -679,8 +683,10 @@ object LiveDialogData {
         )
     )
 
-    /** Все диалоги большой темы: магазин, курьер, врач, аптека. */
-    val dialogs: List<LiveDialog> = shop + courier + LiveHealthDialogs.doctor + LiveHealthDialogs.pharmacy
+    /** Все диалоги большой темы: магазин, курьер, врач, аптека, банк, почта. */
+    val dialogs: List<LiveDialog> = shop + courier +
+        LiveHealthDialogs.doctor + LiveHealthDialogs.pharmacy +
+        LiveBankPostDialogs.bank + LiveBankPostDialogs.post
 
     fun byTopic(topicId: String): List<LiveDialog> = dialogs.filter { it.topicId == topicId }
 
@@ -721,7 +727,7 @@ object LiveDialogData {
 
     fun find(id: String): LiveDialog? = dialogs.find { it.id == id } ?: otherDialogs.find { it.id == id }
 
-    /** Диалог этапа 8: магазин, курьер, врач, аптека, затем остальные ситуации. */
+    /** Диалог этапа 8: магазин, курьер, врач, аптека, банк, почта, затем остальные ситуации. */
     fun forDay(day: Int): LiveDialog {
         val all = dialogs + otherDialogs
         return all[(day - 1).coerceAtLeast(0) % all.size]

@@ -19,6 +19,8 @@ class LiveDialogTest {
         assertEquals(8, LiveDialogData.byTopic("courier").size)
         assertEquals(10, LiveDialogData.byTopic("doctor").size)
         assertEquals(6, LiveDialogData.byTopic("pharmacy").size)
+        assertEquals(7, LiveDialogData.byTopic("bank").size)
+        assertEquals(6, LiveDialogData.byTopic("post").size)
         assertEquals(d.size, LiveDialogData.topics.sumOf { LiveDialogData.byTopic(it.id).size })
         val all = d + LiveDialogData.otherDialogs
         assertEquals(all.size, all.map { it.id }.toSet().size)
@@ -80,6 +82,17 @@ class LiveDialogTest {
     }
 
     @Test
+    fun bankAndPostAnswersInOwnWords() {
+        assertEquals(LiveVerdict.GOOD, verdict("bank_lost_card", 0, "buna ziua, nu gasesc cardul, l-am pierdut"))
+        assertEquals(LiveVerdict.GOOD, verdict("bank_transfer", 1, "500 de lei"))
+        assertEquals(LiveVerdict.GOOD, verdict("post_stamps", 0, "vreau 2 timbre va rog"))
+        assertEquals(LiveVerdict.WRONG, verdict("bank_account", 0, "unde este gara"))
+        // Код из SMS мошеннику называть нельзя
+        assertTrue(verdict("bank_scam", 1, "codul este 1234") != LiveVerdict.GOOD)
+        assertTrue(verdict("bank_scam", 1, "da, vă spun codul") != LiveVerdict.GOOD)
+    }
+
+    @Test
     fun healthAnswersInOwnWords() {
         assertEquals(LiveVerdict.GOOD, verdict("doctor_cold", 0, "ma doare gatul si am tuse de ieri"))
         assertEquals(LiveVerdict.GOOD, verdict("doctor_cold", 2, "ieri am avut 38 de grade"))
@@ -95,7 +108,8 @@ class LiveDialogTest {
         assertTrue(order.subList(12, 20).all { it.topicId == "courier" })
         assertTrue(order.subList(20, 30).all { it.topicId == "doctor" })
         assertTrue(order.subList(30, 36).all { it.topicId == "pharmacy" })
-        assertTrue(order.drop(36).all { it.topicId == "other" })
+        assertTrue(order.subList(36, 43).all { it.topicId == "bank" })
+        assertTrue(order.subList(43, 49).all { it.topicId == "post" })
         assertEquals(50, order.map { it.id }.toSet().size)
     }
 }
