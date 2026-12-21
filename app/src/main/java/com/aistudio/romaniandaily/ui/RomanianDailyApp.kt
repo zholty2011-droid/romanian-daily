@@ -490,7 +490,7 @@ fun RomanianDailyApp(
                                     )
                                 }
                                 4 -> {
-                                    // Phase 1 (Study) — Step 4: Dialog of the day — магазин, затем курьер, затем остальные ситуации
+                                    // Phase 1 (Study) — Step 4: Dialog of the day (порядок тем — в LiveDialogData)
                                     DialogsScreen(
                                         initialScenarioId = LiveDialogData.forDay(currentDay).id,
                                         onSpeak = { text -> ttsManager.speak(text) },

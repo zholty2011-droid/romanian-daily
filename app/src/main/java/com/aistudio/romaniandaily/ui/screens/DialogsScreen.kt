@@ -97,7 +97,7 @@ fun DialogsScreen(
                 item(key = "topic_other") {
                     TopicHeader(
                         title = "💬 Другие ситуации",
-                        subtitle = "Кафе, врач, соседи, транспорт, работа, гражданство.",
+                        subtitle = "Кафе, соседи, транспорт, работа, гражданство.",
                         progress = "${LiveDialogData.otherDialogs.count { it.id in done }} из ${LiveDialogData.otherDialogs.size}"
                     )
                 }

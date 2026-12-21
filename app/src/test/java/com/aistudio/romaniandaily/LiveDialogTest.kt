@@ -17,6 +17,9 @@ class LiveDialogTest {
         val d = LiveDialogData.dialogs
         assertEquals(12, LiveDialogData.byTopic("shop").size)
         assertEquals(8, LiveDialogData.byTopic("courier").size)
+        assertEquals(10, LiveDialogData.byTopic("doctor").size)
+        assertEquals(6, LiveDialogData.byTopic("pharmacy").size)
+        assertEquals(d.size, LiveDialogData.topics.sumOf { LiveDialogData.byTopic(it.id).size })
         val all = d + LiveDialogData.otherDialogs
         assertEquals(all.size, all.map { it.id }.toSet().size)
         all.forEach { x -> assertTrue(x.id, x.turns.isNotEmpty()) }
@@ -77,10 +80,22 @@ class LiveDialogTest {
     }
 
     @Test
-    fun dailyOrderIsShopThenCourierThenOther() {
+    fun healthAnswersInOwnWords() {
+        assertEquals(LiveVerdict.GOOD, verdict("doctor_cold", 0, "ma doare gatul si am tuse de ieri"))
+        assertEquals(LiveVerdict.GOOD, verdict("doctor_cold", 2, "ieri am avut 38 de grade"))
+        assertEquals(LiveVerdict.GOOD, verdict("pharmacy_headache", 0, "vreau ceva pentru cap, ma doare"))
+        assertEquals(LiveVerdict.CLOSE, verdict("doctor_cold", 0, "mă doare gâtul"))
+        assertEquals(LiveVerdict.WRONG, verdict("pharmacy_prescription", 0, "unde este gara"))
+    }
+
+    @Test
+    fun dailyOrderFollowsTopicsWithoutRepeats() {
         val order = (1..50).map { LiveDialogData.forDay(it) }
         assertTrue(order.take(12).all { it.topicId == "shop" })
         assertTrue(order.subList(12, 20).all { it.topicId == "courier" })
+        assertTrue(order.subList(20, 30).all { it.topicId == "doctor" })
+        assertTrue(order.subList(30, 36).all { it.topicId == "pharmacy" })
+        assertTrue(order.drop(36).all { it.topicId == "other" })
         assertEquals(50, order.map { it.id }.toSet().size)
     }
 }
