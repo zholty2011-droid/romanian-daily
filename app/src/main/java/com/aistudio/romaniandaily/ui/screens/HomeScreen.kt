@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -208,6 +209,7 @@ fun HomeScreen(
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionLabel("Разделы")
             val tiles = listOf(
+                HomeTile("friends", "Друзья", "Прогресс и уведомления", Icons.Rounded.Group, TileTone.Primary, "action_friends"),
                 HomeTile("citizenship", "Гражданство", "Присяга и вопросы ANC", Icons.Rounded.AccountBalance, TileTone.Primary, "action_citizenship"),
                 HomeTile("dialogs", "Диалоги", "Кафе, врач, магазин", Icons.AutoMirrored.Rounded.Chat, TileTone.Tertiary, "action_dialogs"),
                 HomeTile("phrases", "Фразы", "100 фраз на каждый день", Icons.Rounded.FormatQuote, TileTone.Secondary, "action_phrases"),

@@ -51,9 +51,24 @@ import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.screens.*
 import com.aistudio.romaniandaily.ui.theme.AppPalette
 import com.aistudio.romaniandaily.ui.theme.RomanianDailyTheme
+import com.aistudio.romaniandaily.social.Buddy
+import com.aistudio.romaniandaily.social.FriendsRepository
+import com.aistudio.romaniandaily.social.LocalProgressSnapshot
+import com.aistudio.romaniandaily.social.NotificationKind
+import com.aistudio.romaniandaily.social.PublicProfile
+import com.aistudio.romaniandaily.social.SocialAuthHelper
+import com.aistudio.romaniandaily.util.NotificationHelper
 import com.aistudio.romaniandaily.util.TtsManager
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.auth
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun RomanianDailyApp(
@@ -156,6 +171,93 @@ fun RomanianDailyApp(
     var showDayFinishedDialog by remember { mutableStateOf(false) }
     var finishedLastCourseDay by remember { mutableStateOf(false) }
 
+    // Firebase Auth + Study Buddies state (all Firestore access strictly gated behind currentUser != null)
+    var currentUser by remember { mutableStateOf<FirebaseUser?>(Firebase.auth.currentUser) }
+    DisposableEffect(Unit) {
+        val listener = FirebaseAuth.AuthStateListener { auth ->
+            currentUser = auth.currentUser
+        }
+        Firebase.auth.addAuthStateListener(listener)
+        onDispose { Firebase.auth.removeAuthStateListener(listener) }
+    }
+    LaunchedEffect(Unit) {
+        SocialAuthHelper.attemptAutoSignIn(appContext)
+    }
+
+    val todayIso = remember {
+        SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+    }
+    val localProgress = remember(currentUser?.displayName, currentDay, learnedIds.size, streak, petState, todayIso) {
+        LocalProgressSnapshot(
+            displayName = currentUser?.displayName.orEmpty().ifBlank { "Ученик" },
+            currentDay = currentDay.coerceIn(1, 500),
+            learnedWordsCount = learnedIds.size.coerceIn(0, 20000),
+            streak = streak.coerceIn(0, 10000),
+            petName = petState.name.take(40),
+            petEmoji = (petState.species?.emoji ?: "🐾").take(4),
+            petLevel = petState.level.coerceIn(1, 500),
+            lastActiveDate = todayIso
+        )
+    }
+
+    val socialUid = currentUser?.uid
+    val friendsRepo = remember(appContext.applicationContext, socialUid) {
+        if (socialUid != null) FriendsRepository(appContext.applicationContext) else null
+    }
+    var mySocialProfile by remember(socialUid) { mutableStateOf<PublicProfile?>(null) }
+    var socialBuddies by remember(socialUid) { mutableStateOf<List<Buddy>>(emptyList()) }
+
+    LaunchedEffect(socialUid, friendsRepo) {
+        val repo = friendsRepo ?: return@LaunchedEffect
+        launch {
+            repo.observeMyProfile()
+                .catch { /* logged inside repository */ }
+                .collect { mySocialProfile = it }
+        }
+        launch {
+            repo.observeBuddies()
+                .catch { /* logged inside repository */ }
+                .collect { socialBuddies = it }
+        }
+        launch {
+            repo.observeNotifications()
+                .catch { /* logged inside repository */ }
+                .collect { list ->
+                    list.filter { !it.seen }.forEach { notif ->
+                        if (notif.id.isNotBlank()) {
+                            NotificationHelper.sendFriendNotification(
+                                context = appContext,
+                                notifDocId = notif.id,
+                                senderName = notif.senderName,
+                                message = notif.message,
+                                kind = notif.kind
+                            )
+                        }
+                    }
+                }
+        }
+    }
+
+    // Auto-sync user progress to Firestore whenever learning metrics change while signed in.
+    LaunchedEffect(
+        socialUid,
+        mySocialProfile?.friendCode,
+        localProgress.currentDay,
+        localProgress.learnedWordsCount,
+        localProgress.streak,
+        localProgress.petLevel,
+        localProgress.petName,
+        localProgress.petEmoji
+    ) {
+        val repo = friendsRepo ?: return@LaunchedEffect
+        val profile = mySocialProfile ?: return@LaunchedEffect
+        delay(1200L)
+        repo.syncMyProgress(
+            localProgress.copy(displayName = profile.displayName),
+            currentProfile = profile
+        )
+    }
+
     // Пропущенные этапы дня: если их слишком много, день не засчитывается
     val lastCourseDay = allDays.maxOrNull() ?: 1
     var skippedSteps by remember(currentDay) { mutableStateOf(repository.skippedSteps(currentDay)) }
@@ -198,7 +300,29 @@ fun RomanianDailyApp(
         }
         catchUpMode = false
         finishedLastCourseDay = currentDay >= lastCourseDay
-        coroutineScope.launch { repository.advanceDay() }
+        val completedDay = currentDay
+        val nextStreak = streak + 1
+        coroutineScope.launch {
+            repository.advanceDay()
+            val repo = friendsRepo
+            val profile = mySocialProfile
+            if (repo != null && profile != null) {
+                repo.broadcastLessonMilestone(
+                    myDisplayName = profile.displayName,
+                    kind = NotificationKind.DAY_DONE,
+                    message = "${profile.displayName} завершил(а) День $completedDay в Romanian Daily! 🎉",
+                    acceptedBuddies = socialBuddies
+                )
+                if (nextStreak >= 3) {
+                    repo.broadcastLessonMilestone(
+                        myDisplayName = profile.displayName,
+                        kind = NotificationKind.STREAK,
+                        message = "У ${profile.displayName} уже $nextStreak дн. подряд без пропусков! 🔥",
+                        acceptedBuddies = socialBuddies
+                    )
+                }
+            }
+        }
         showDayFinishedDialog = true
         currentScreen = "home"
     }
@@ -1354,6 +1478,14 @@ fun RomanianDailyApp(
                                     }
                                 },
                                 onBack = { currentScreen = naturalReturnRoute }
+                            )
+                        }
+
+                        "friends" -> {
+                            FriendsScreen(
+                                currentUser = currentUser,
+                                localProgress = localProgress,
+                                onBack = { currentScreen = "home" }
                             )
                         }
                     }

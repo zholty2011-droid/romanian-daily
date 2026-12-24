@@ -19,6 +19,8 @@ object NotificationHelper {
     private const val CHANNEL_NAME = "Ежедневные напоминания"
     private const val PET_CHANNEL_ID = "romanian_pet_reminder"
     private const val PET_CHANNEL_NAME = "Напоминания о питомце"
+    private const val FRIEND_CHANNEL_ID = "romanian_friend_notifications"
+    private const val FRIEND_CHANNEL_NAME = "Уведомления от друзей"
 
     private const val PREFS_NAME = "romanian_notifications_prefs"
     private const val KEY_ENABLED = "notifications_enabled"
@@ -26,6 +28,7 @@ object NotificationHelper {
     private const val KEY_PET_FREQUENCY = "pet_notifications_per_day"
     private const val KEY_HOUR = "notification_hour"
     private const val KEY_MINUTE = "notification_minute"
+    private const val KEY_SHOWN_FRIEND_NOTIFS = "shown_friend_notification_ids"
 
     const val EXTRA_REMINDER_TYPE = "reminder_type"
     const val EXTRA_PET_SLOT = "pet_slot"
@@ -78,8 +81,16 @@ object NotificationHelper {
             ).apply {
                 description = "Частые напоминания от питомца, чтобы не забывать о практике"
             }
+            val friendChannel = NotificationChannel(
+                FRIEND_CHANNEL_ID,
+                FRIEND_CHANNEL_NAME,
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Прогресс, напоминания и поддержка от друзей по учёбе"
+            }
             manager.createNotificationChannel(dailyChannel)
             manager.createNotificationChannel(petChannel)
+            manager.createNotificationChannel(friendChannel)
         }
     }
 
@@ -236,6 +247,52 @@ object NotificationHelper {
             title = title,
             body = body
         )
+    }
+
+    fun sendFriendNotification(
+        context: Context,
+        notifDocId: String,
+        senderName: String,
+        message: String,
+        kind: String
+    ) {
+        if (notifDocId.isNotBlank() && hasShownFriendNotification(context, notifDocId)) return
+        initNotificationChannel(context)
+        val prefix = when (kind) {
+            "DAY_DONE" -> "🎉 "
+            "STREAK" -> "🔥 "
+            "CHEER" -> "👏 "
+            "FRIEND_REQUEST" -> "👋 "
+            "FRIEND_ACCEPTED" -> "🤝 "
+            else -> "🔔 "
+        }
+        val title = "$prefix${senderName.ifBlank { "Друг" }}"
+        dispatchNotification(
+            context = context,
+            channelId = FRIEND_CHANNEL_ID,
+            notificationId = 2000 + (notifDocId.hashCode() and 0x0FFF),
+            title = title,
+            body = message
+        )
+        if (notifDocId.isNotBlank()) {
+            markFriendNotificationShown(context, notifDocId)
+        }
+    }
+
+    fun hasShownFriendNotification(context: Context, notifDocId: String): Boolean {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val ids = prefs.getStringSet(KEY_SHOWN_FRIEND_NOTIFS, emptySet()) ?: emptySet()
+        return notifDocId in ids
+    }
+
+    private fun markFriendNotificationShown(context: Context, notifDocId: String) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val current = (prefs.getStringSet(KEY_SHOWN_FRIEND_NOTIFS, emptySet()) ?: emptySet()).toMutableList()
+        if (notifDocId !in current) {
+            current.add(notifDocId)
+            val trimmed = if (current.size > 120) current.takeLast(120) else current
+            prefs.edit().putStringSet(KEY_SHOWN_FRIEND_NOTIFS, trimmed.toSet()).apply()
+        }
     }
 
     private fun dispatchNotification(

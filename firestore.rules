@@ -1,0 +1,240 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Helpers ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidFriendCode(code) {
+      return code is string && code.size() == 6 && code.matches('^[A-Z0-9]{6}$');
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isBuddyOf(ownerId, candidateId) {
+      return exists(/databases/$(database)/documents/users/$(ownerId)/buddies/$(candidateId));
+    }
+
+    function isAcceptedBuddyWithNotifications(ownerId, candidateId) {
+      return isBuddyOf(ownerId, candidateId) &&
+        get(/databases/$(database)/documents/users/$(ownerId)/buddies/$(candidateId)).data.status == 'ACCEPTED' &&
+        get(/databases/$(database)/documents/users/$(ownerId)/buddies/$(candidateId)).data.shareNotifications == true;
+    }
+
+    function isValidPublicProfile(data) {
+      return data.userId is string && isValidId(data.userId) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+        data.friendCode is string && isValidFriendCode(data.friendCode) &&
+        data.currentDay is int && data.currentDay >= 1 && data.currentDay <= 500 &&
+        data.learnedWordsCount is int && data.learnedWordsCount >= 0 && data.learnedWordsCount <= 20000 &&
+        data.streak is int && data.streak >= 0 && data.streak <= 10000 &&
+        data.petName is string && data.petName.size() <= 40 &&
+        data.petEmoji is string && data.petEmoji.size() <= 12 &&
+        data.petLevel is int && data.petLevel >= 1 && data.petLevel <= 500 &&
+        data.lastActiveDate is string && data.lastActiveDate.size() <= 20 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFriendCodeDoc(data) {
+      return data.userId is string && isValidId(data.userId) &&
+        data.friendCode is string && isValidFriendCode(data.friendCode) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    function isValidBuddy(data) {
+      return data.ownerUid is string && isValidId(data.ownerUid) &&
+        data.buddyUid is string && isValidId(data.buddyUid) &&
+        data.ownerUid != data.buddyUid &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 50 &&
+        data.friendCode is string && isValidFriendCode(data.friendCode) &&
+        data.status in ['PENDING_OUT', 'PENDING_IN', 'ACCEPTED'] &&
+        data.shareNotifications is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidNotification(data) {
+      return data.recipientUid is string && isValidId(data.recipientUid) &&
+        data.senderUid is string && isValidId(data.senderUid) &&
+        data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 50 &&
+        data.kind in ['NUDGE', 'DAY_DONE', 'STREAK', 'CHEER', 'FRIEND_REQUEST', 'FRIEND_ACCEPTED'] &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 200 &&
+        data.seen is bool &&
+        isValidTimestamp(data.createdAt);
+    }
+
+    // ---------- /public_profiles/{userId} ----------
+    match /public_profiles/{userId} {
+      // Only owner or an accepted buddy can read a user's progress profile; no list scraping.
+      allow get: if isSignedIn() && isValidId(userId) && (
+        request.auth.uid == userId ||
+        (isBuddyOf(userId, request.auth.uid) &&
+          get(/databases/$(database)/documents/users/$(userId)/buddies/$(request.auth.uid)).data.status == 'ACCEPTED')
+      );
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        request.auth.uid == userId &&
+        incoming().keys().hasAll(['userId', 'displayName', 'friendCode', 'currentDay', 'learnedWordsCount', 'streak', 'petName', 'petEmoji', 'petLevel', 'lastActiveDate', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'displayName', 'friendCode', 'currentDay', 'learnedWordsCount', 'streak', 'petName', 'petEmoji', 'petLevel', 'lastActiveDate', 'createdAt', 'updatedAt']) &&
+        incoming().userId == request.auth.uid &&
+        isValidPublicProfile(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidPublicProfile(incoming()) &&
+        request.auth.uid == userId &&
+        incoming().userId == existing().userId &&
+        incoming().friendCode == existing().friendCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'currentDay', 'learnedWordsCount', 'streak',
+          'petName', 'petEmoji', 'petLevel', 'lastActiveDate', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+    }
+
+    // ---------- /friend_codes/{code} ----------
+    match /friend_codes/{code} {
+      // Exact code lookup only (prevents enumerating all users).
+      allow get: if isSignedIn() && isValidFriendCode(code);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+        isValidFriendCode(code) &&
+        incoming().keys().hasAll(['userId', 'friendCode', 'displayName', 'createdAt']) &&
+        incoming().keys().hasOnly(['userId', 'friendCode', 'displayName', 'createdAt']) &&
+        incoming().userId == request.auth.uid &&
+        incoming().friendCode == code &&
+        isValidFriendCodeDoc(incoming());
+
+      allow update: if isSignedIn() &&
+        isValidFriendCode(code) &&
+        isValidFriendCodeDoc(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().userId == existing().userId &&
+        incoming().friendCode == existing().friendCode &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName']);
+
+      allow delete: if isSignedIn() && isValidFriendCode(code) && existing().userId == request.auth.uid;
+    }
+
+    // ---------- /users/{userId}/buddies/{buddyId} ----------
+    match /users/{userId}/buddies/{buddyId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(buddyId);
+      allow list: if isOwner(userId);
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidId(buddyId) &&
+        userId != buddyId &&
+        incoming().keys().hasAll(['ownerUid', 'buddyUid', 'displayName', 'friendCode', 'status', 'shareNotifications', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['ownerUid', 'buddyUid', 'displayName', 'friendCode', 'status', 'shareNotifications', 'createdAt', 'updatedAt']) &&
+        incoming().ownerUid == userId &&
+        incoming().buddyUid == buddyId &&
+        isValidBuddy(incoming()) && (
+          // Action 1: Owner creates their own outgoing request
+          (request.auth.uid == userId && incoming().status == 'PENDING_OUT') ||
+          // Action 2: Sender places a pending incoming request into target's list
+          (request.auth.uid == buddyId && incoming().status == 'PENDING_IN' && incoming().shareNotifications == true)
+        );
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidId(buddyId) &&
+        isValidBuddy(incoming()) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().buddyUid == existing().buddyUid &&
+        incoming().friendCode == existing().friendCode &&
+        incoming().createdAt == existing().createdAt && (
+          // Action 1: Owner accepts PENDING_IN -> ACCEPTED
+          (request.auth.uid == userId &&
+            existing().status == 'PENDING_IN' &&
+            incoming().status == 'ACCEPTED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'displayName', 'shareNotifications', 'updatedAt'])) ||
+          // Action 2: Owner updates notification toggle or friend display name
+          (request.auth.uid == userId &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'shareNotifications', 'updatedAt'])) ||
+          // Action 3: Recipient confirms sender's PENDING_OUT -> ACCEPTED
+          (request.auth.uid == buddyId &&
+            existing().status == 'PENDING_OUT' &&
+            incoming().status == 'ACCEPTED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'displayName', 'updatedAt']))
+        );
+
+      allow delete: if isSignedIn() && isValidId(userId) && isValidId(buddyId) && (
+        request.auth.uid == userId ||
+        (request.auth.uid == buddyId && existing().status == 'PENDING_OUT')
+      );
+    }
+
+    // ---------- /users/{userId}/notifications/{notifId} ----------
+    match /users/{userId}/notifications/{notifId} {
+      allow get: if isOwner(userId) && isValidId(userId) && isValidId(notifId);
+      allow list: if isOwner(userId);
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        isValidId(notifId) &&
+        userId != request.auth.uid &&
+        incoming().keys().hasAll(['recipientUid', 'senderUid', 'senderName', 'kind', 'message', 'seen', 'createdAt']) &&
+        incoming().keys().hasOnly(['recipientUid', 'senderUid', 'senderName', 'kind', 'message', 'seen', 'createdAt']) &&
+        incoming().recipientUid == userId &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().seen == false &&
+        isValidNotification(incoming()) && (
+          // Friend request notification allowed when sending a request by code
+          (incoming().kind == 'FRIEND_REQUEST') ||
+          // Friend accepted notification allowed when sender already exists in recipient's buddies
+          (incoming().kind == 'FRIEND_ACCEPTED' && isBuddyOf(userId, request.auth.uid)) ||
+          // Peer progress & nudge notifications require mutual ACCEPTED status & recipient notifications enabled
+          (incoming().kind in ['NUDGE', 'DAY_DONE', 'STREAK', 'CHEER'] &&
+            isAcceptedBuddyWithNotifications(userId, request.auth.uid))
+        );
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidId(notifId) &&
+        isValidNotification(incoming()) &&
+        incoming().recipientUid == existing().recipientUid &&
+        incoming().senderUid == existing().senderUid &&
+        incoming().senderName == existing().senderName &&
+        incoming().kind == existing().kind &&
+        incoming().message == existing().message &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['seen']);
+
+      allow delete: if isOwner(userId) && isValidId(userId) && isValidId(notifId);
+    }
+  }
+}

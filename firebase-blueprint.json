@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public non-PII study progress profile shared exclusively with accepted study buddies.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Public nickname shown to friends (1-50 chars)." },
+        "friendCode": { "type": "string", "description": "6-character uppercase alphanumeric code used to add as a buddy." },
+        "currentDay": { "type": "integer", "description": "Current daily course day number." },
+        "learnedWordsCount": { "type": "integer", "description": "Total number of learned words." },
+        "streak": { "type": "integer", "description": "Consecutive study days streak." },
+        "petName": { "type": "string", "description": "Companion pet name." },
+        "petEmoji": { "type": "string", "description": "Companion pet species emoji." },
+        "petLevel": { "type": "integer", "description": "Companion pet level." },
+        "lastActiveDate": { "type": "string", "description": "ISO date yyyy-MM-dd of latest activity." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "friendCode", "currentDay", "learnedWordsCount", "streak", "petName", "petEmoji", "petLevel", "lastActiveDate", "createdAt", "updatedAt"]
+    },
+    "FriendCode": {
+      "title": "FriendCode",
+      "description": "Exact-lookup index mapping a 6-character code to a user's UID and nickname (no list queries allowed).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID that owns this friend code." },
+        "friendCode": { "type": "string", "description": "6-character uppercase alphanumeric code matching the document ID." },
+        "displayName": { "type": "string", "description": "Nickname shown when previewing the invite target." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "friendCode", "displayName", "createdAt"]
+    },
+    "Buddy": {
+      "title": "Buddy",
+      "description": "A user's study buddy connection or pending request, with notification sharing preference.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Owner UID matching parent {userId} path segment." },
+        "buddyUid": { "type": "string", "description": "Friend UID matching {buddyId} document ID." },
+        "displayName": { "type": "string", "description": "Friend nickname." },
+        "friendCode": { "type": "string", "description": "Friend 6-character code." },
+        "status": { "type": "string", "enum": ["PENDING_OUT", "PENDING_IN", "ACCEPTED"], "description": "Connection status." },
+        "shareNotifications": { "type": "boolean", "description": "Whether notifications are enabled with this buddy." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["ownerUid", "buddyUid", "displayName", "friendCode", "status", "shareNotifications", "createdAt", "updatedAt"]
+    },
+    "FriendNotification": {
+      "title": "FriendNotification",
+      "description": "Peer notification or nudge delivered to a buddy's inbox.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "description": "Recipient UID matching parent {userId} path segment." },
+        "senderUid": { "type": "string", "description": "Sender UID matching request.auth.uid." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "kind": { "type": "string", "enum": ["NUDGE", "DAY_DONE", "STREAK", "CHEER", "FRIEND_REQUEST", "FRIEND_ACCEPTED"], "description": "Notification type." },
+        "message": { "type": "string", "description": "Notification text (1-200 chars)." },
+        "seen": { "type": "boolean", "description": "Whether recipient has viewed/notified this message." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["recipientUid", "senderUid", "senderName", "kind", "message", "seen", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII progress snapshots readable only by owner or accepted buddies."
+    },
+    "/friend_codes/{code}": {
+      "schema": { "$ref": "#/entities/FriendCode" },
+      "description": "Direct single-doc lookup for adding a study buddy by 6-char code."
+    },
+    "/users/{userId}/buddies/{buddyId}": {
+      "schema": { "$ref": "#/entities/Buddy" },
+      "description": "Per-user list of study buddies and pending requests."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/FriendNotification" },
+      "description": "Per-user inbox of friend nudges and milestone notifications."
+    }
+  }
+}
