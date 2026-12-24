@@ -6,9 +6,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Campaign
@@ -85,7 +87,9 @@ fun FriendsScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            TopBackButton(onBack = onBack, modifier = Modifier.testTag("friends_back_button"))
+            // Кнопка сама растягивается на всю ширину: без ограничения заголовку не остаётся места,
+            // он переносится по букве, и шапка вытесняет содержимое за экран
+            TopBackButton(onBack = onBack, modifier = Modifier.width(40.dp).testTag("friends_back_button"))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "Друзья",
@@ -172,6 +176,7 @@ private fun SignedOutFriendsView(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
