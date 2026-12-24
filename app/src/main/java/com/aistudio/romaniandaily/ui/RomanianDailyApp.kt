@@ -57,6 +57,7 @@ import com.aistudio.romaniandaily.social.LocalProgressSnapshot
 import com.aistudio.romaniandaily.social.NotificationKind
 import com.aistudio.romaniandaily.social.PublicProfile
 import com.aistudio.romaniandaily.social.SocialAuthHelper
+import com.aistudio.romaniandaily.social.SocialConfig
 import com.aistudio.romaniandaily.util.NotificationHelper
 import com.aistudio.romaniandaily.util.TtsManager
 import com.google.firebase.Firebase
@@ -172,8 +173,10 @@ fun RomanianDailyApp(
     var finishedLastCourseDay by remember { mutableStateOf(false) }
 
     // Firebase Auth + Study Buddies state (all Firestore access strictly gated behind currentUser != null)
-    var currentUser by remember { mutableStateOf<FirebaseUser?>(Firebase.auth.currentUser) }
+    val socialReady = remember { SocialConfig.isAvailable(appContext) }
+    var currentUser by remember { mutableStateOf<FirebaseUser?>(if (socialReady) Firebase.auth.currentUser else null) }
     DisposableEffect(Unit) {
+        if (!socialReady) return@DisposableEffect onDispose { }
         val listener = FirebaseAuth.AuthStateListener { auth ->
             currentUser = auth.currentUser
         }
@@ -181,7 +184,7 @@ fun RomanianDailyApp(
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
     LaunchedEffect(Unit) {
-        SocialAuthHelper.attemptAutoSignIn(appContext)
+        if (socialReady) SocialAuthHelper.attemptAutoSignIn(appContext)
     }
 
     val todayIso = remember {

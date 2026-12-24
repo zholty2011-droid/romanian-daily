@@ -192,9 +192,9 @@ service cloud.firestore {
             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'displayName', 'updatedAt']))
         );
 
+      // Either side may end the connection: the buddy can only remove the entry about themselves.
       allow delete: if isSignedIn() && isValidId(userId) && isValidId(buddyId) && (
-        request.auth.uid == userId ||
-        (request.auth.uid == buddyId && existing().status == 'PENDING_OUT')
+        request.auth.uid == userId || request.auth.uid == buddyId
       );
     }
 

@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.google.services)
 }
 
 android {
@@ -65,4 +64,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
+}
+
+// Без google-services.json приложение собирается, но раздел «Друзья» выключен (см. README)
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
 }

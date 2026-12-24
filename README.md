@@ -83,3 +83,18 @@ app/src/test/             юнит-тесты логики (формы слов,
 Прогресс хранится в Room (`romanian_daily.db`). При изменении схемы обязательно
 добавляйте `Migration` в `AppDatabase.kt`: автоматическое стирание базы при обновлении
 отключено, чтобы ученики не теряли прогресс.
+
+## Друзья (Firebase)
+
+Уроки работают без интернета и без входа. Для раздела «Друзья» нужны вход через Google и Firestore:
+
+1. В [консоли Firebase](https://console.firebase.google.com) откройте проект `gen-lang-client-0169725532`.
+2. «Настройки проекта» → Android-приложение `com.aistudio.romaniandaily.vxkp` → добавьте SHA-1 ключа,
+   которым подписан APK.
+3. Authentication → Sign-in method → включите Google.
+4. Скачайте `google-services.json` в папку `app/` (в git он не попадает).
+5. Опубликуйте правила из `firestore.rules`: `npx firebase-tools deploy --only firestore:rules --project gen-lang-client-0169725532`.
+6. Для сборки на GitHub добавьте секреты репозитория: `GOOGLE_SERVICES_JSON` — текст файла,
+   `DEBUG_KEYSTORE_BASE64` — ключ подписи в base64.
+
+Без этих файлов приложение собирается, но раздел «Друзья» выключен.

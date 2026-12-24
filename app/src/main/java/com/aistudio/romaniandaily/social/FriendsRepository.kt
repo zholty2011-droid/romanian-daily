@@ -4,6 +4,7 @@ import android.content.Context
 import com.aistudio.romaniandaily.R
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
@@ -157,10 +158,10 @@ class FriendsRepository(context: Context) {
                     DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
                 )
                 if (profile != null) {
-                    syncMyProgress(snapshot, currentProfile = profile)
+                    // Имя, которое ученик выбрал сам, важнее имени из Google
+                    syncMyProgress(snapshot.copy(displayName = profile.displayName), currentProfile = profile)
                     return Result.success(
                         profile.copy(
-                            displayName = safeName(snapshot.displayName, profile.displayName),
                             currentDay = snapshot.currentDay.coerceIn(1, 500),
                             learnedWordsCount = snapshot.learnedWordsCount.coerceIn(0, 20000),
                             streak = snapshot.streak.coerceIn(0, 10000),
@@ -368,6 +369,9 @@ class FriendsRepository(context: Context) {
             val targetBuddyRef = db.collection("users").document(targetUid).collection("buddies").document(uid)
             val targetNotifRef = db.collection("users").document(targetUid).collection("notifications").document()
 
+            // Старая запись о нас (после отмены или удаления) не даёт отправить запрос снова
+            deleteQuietly(targetBuddyRef)
+
             val batch = db.batch()
             batch.set(
                 myBuddyRef,
@@ -468,6 +472,16 @@ class FriendsRepository(context: Context) {
         }
     }
 
+    private suspend fun deleteQuietly(ref: DocumentReference) {
+        try {
+            ref.delete().await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // Записи может уже не быть
+        }
+    }
+
     suspend fun declineOrRemoveBuddy(buddy: Buddy): Result<Unit> {
         val uid = try {
             requireUserId()
@@ -479,16 +493,10 @@ class FriendsRepository(context: Context) {
             db.collection("users").document(uid).collection("buddies").document(buddy.buddyUid)
                 .delete()
                 .await()
-            // If declining an incoming request, also clean up sender's PENDING_OUT entry when permitted.
-            if (buddy.statusEnum == BuddyStatus.PENDING_IN) {
-                try {
-                    db.collection("users").document(buddy.buddyUid).collection("buddies").document(uid)
-                        .delete()
-                        .await()
-                } catch (_: Exception) {
-                    // Best-effort cleanup if sender already removed their pending entry.
-                }
-            }
+            // Дружба, запрос или его отмена убираются у обоих: иначе друга нельзя добавить снова
+            deleteQuietly(
+                db.collection("users").document(buddy.buddyUid).collection("buddies").document(uid)
+            )
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e

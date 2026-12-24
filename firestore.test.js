@@ -206,9 +206,24 @@ test('buddies: request, accept, notification toggle, decline, remove', async () 
       .update({ shareNotifications: true, updatedAt: ts(-400) })
   );
 
-  // Decline PENDING_OUT cleanup allowed by recipient, NOT after ACCEPTED
+  // A stranger cannot break a friendship; either friend can remove both entries
   await assertFails(
+    eveDb.collection('users').doc('bob').collection('buddies').doc('alice').delete()
+  );
+  await assertSucceeds(
     aliceDb.collection('users').doc('bob').collection('buddies').doc('alice').delete()
+  );
+  await assertSucceeds(
+    aliceDb.collection('users').doc('alice').collection('buddies').doc('bob').delete()
+  );
+
+  // Deleting an entry that is already gone is allowed, and the friend can be added again
+  await assertSucceeds(
+    aliceDb.collection('users').doc('bob').collection('buddies').doc('alice').delete()
+  );
+  await assertSucceeds(
+    aliceDb.collection('users').doc('bob').collection('buddies').doc('alice')
+      .set(makeBuddy('bob', 'alice', 'ALICE1', 'PENDING_IN', true))
   );
 });
 

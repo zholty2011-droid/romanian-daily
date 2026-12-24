@@ -10,3 +10,5 @@ local.properties
 *.iml
 .kotlin/
 *-debug.log
+app/google-services.json
+*.keystore

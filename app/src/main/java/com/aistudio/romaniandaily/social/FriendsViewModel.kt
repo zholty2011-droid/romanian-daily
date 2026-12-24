@@ -51,7 +51,9 @@ class FriendsViewModel(
             emit(emptyMap())
         }
 
-    val uiState: StateFlow<SocialUiState> = combine(
+    private val retries = MutableStateFlow(0)
+
+    private val loadedState = combine(
         repository.observeMyProfile(),
         repository.observeBuddies(),
         buddyProfilesFlow,
@@ -79,6 +81,10 @@ class FriendsViewModel(
                 )
             )
         }
+
+    // После ошибки подписка завершается, поэтому «Повторить» запускает её заново
+    val uiState: StateFlow<SocialUiState> = retries
+        .flatMapLatest { loadedState }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -87,6 +93,11 @@ class FriendsViewModel(
 
     fun clearStatusMessage() {
         _statusMessage.value = null
+    }
+
+    fun retry(snapshot: LocalProgressSnapshot) {
+        retries.value++
+        ensureProfile(snapshot)
     }
 
     fun ensureProfile(snapshot: LocalProgressSnapshot) {

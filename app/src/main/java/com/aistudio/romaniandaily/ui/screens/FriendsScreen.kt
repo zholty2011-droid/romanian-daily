@@ -58,6 +58,7 @@ import com.aistudio.romaniandaily.ui.components.IconBadge
 import com.aistudio.romaniandaily.ui.components.SectionLabel
 import com.aistudio.romaniandaily.ui.components.TopBackButton
 import com.aistudio.romaniandaily.ui.theme.AppPalette
+import com.aistudio.romaniandaily.social.SocialConfig
 import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.launch
 
@@ -119,9 +120,11 @@ fun FriendsScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         if (currentUser == null) {
+            val isConfigured = remember { SocialConfig.isAvailable(context) }
             SignedOutFriendsView(
+                isConfigured = isConfigured,
                 isSigningIn = signingIn,
-                errorMessage = authError,
+                errorMessage = if (isConfigured) authError else "В этой сборке раздел «Друзья» ещё не подключён к серверу.",
                 onSignInClick = {
                     signingIn = true
                     authError = null
@@ -160,6 +163,7 @@ fun FriendsScreen(
 
 @Composable
 private fun SignedOutFriendsView(
+    isConfigured: Boolean,
     isSigningIn: Boolean,
     errorMessage: String?,
     onSignInClick: () -> Unit
@@ -238,7 +242,7 @@ private fun SignedOutFriendsView(
 
                 Button(
                     onClick = onSignInClick,
-                    enabled = !isSigningIn,
+                    enabled = isConfigured && !isSigningIn,
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier
                         .fillMaxWidth()
@@ -353,7 +357,7 @@ private fun SignedInFriendsContent(
                             textAlign = TextAlign.Center
                         )
                         Button(
-                            onClick = { viewModel.ensureProfile(localProgress) },
+                            onClick = { viewModel.retry(localProgress) },
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp)
                         ) {
                             Text("Повторить")

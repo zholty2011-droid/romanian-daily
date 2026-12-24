@@ -11,7 +11,6 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
-import com.aistudio.romaniandaily.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -41,7 +40,7 @@ object SocialAuthHelper {
         if (current != null) return current
 
         val activity = context.findActivity() ?: return null
-        val clientId = context.getString(R.string.default_web_client_id)
+        val clientId = SocialConfig.webClientId(context)
         if (clientId.isBlank()) return null
 
         val option = GetGoogleIdOption.Builder()
@@ -82,7 +81,7 @@ object SocialAuthHelper {
     suspend fun onGoogleSignInClicked(context: Context): Result<FirebaseUser> {
         val activity = context.findActivity()
             ?: return Result.failure(IllegalStateException("Не удалось открыть окно входа Google."))
-        val clientId = context.getString(R.string.default_web_client_id)
+        val clientId = SocialConfig.webClientId(context)
         if (clientId.isBlank()) {
             return Result.failure(IllegalStateException("Не найден идентификатор клиента Google."))
         }
